@@ -1,0 +1,9 @@
+{
+  "checked_at": "2026-10-11T13:23:07.831Z",
+  "token_available": true,
+  "curl_exit": 0,
+  "errcode": null,
+  "wechat_observed_exit_ip": null,
+  "configured_proxy": "socks5h://127.0.0.1:17892",
+  "ssh_host": "120.76.97.192"
+}

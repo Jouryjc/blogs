@@ -1,0 +1,73 @@
+{
+  "images": [
+    {
+      "file": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/imgs/01-vector-card.png",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "opaque": true,
+      "sha256": "f1ec6cbd2549029fdc766d62bbe71ce7edaed82031d29b9a81511edb09fbf9ec",
+      "generator": "codex-image-gen/scripts/generate-image-with-codex.mjs",
+      "success": true,
+      "native_result_paths": [
+        "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/illustrations/generated/01-vector-card/01-vector-card.png"
+      ],
+      "log": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/illustrations/01-vector-card-generation.json"
+    },
+    {
+      "file": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/imgs/02-vector-map.png",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "opaque": true,
+      "sha256": "b4d781aa136d13173597ddcb44f7f47b16c1ba7ab78f44f3664c5a89e645aa0d",
+      "generator": "codex-image-gen/scripts/generate-image-with-codex.mjs",
+      "success": true,
+      "native_result_paths": [
+        "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/illustrations/generated/02-vector-map/02-vector-map.png"
+      ],
+      "log": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/illustrations/02-vector-map-generation.json"
+    },
+    {
+      "file": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/imgs/03-ai-embedding.png",
+      "width": 1586,
+      "height": 992,
+      "mode": "RGB",
+      "opaque": true,
+      "sha256": "6263a61a90044dd0391af9fc74bc0f33b8092c34850b381f43b351ad87ee6378",
+      "generator": "codex-image-gen/scripts/generate-image-with-codex.mjs",
+      "success": true,
+      "native_result_paths": [
+        "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/illustrations/generated/03-ai-embedding/03-ai-embedding.png"
+      ],
+      "log": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/illustrations/03-ai-embedding-generation.json"
+    },
+    {
+      "file": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/imgs/article-cover.png",
+      "width": 1920,
+      "height": 819,
+      "mode": "RGB",
+      "opaque": true,
+      "sha256": "1f9d06f1e05a499b013118e8ecead885ced8973ddb40392644b458934d0f8ec4",
+      "generator": "codex-image-gen/scripts/generate-image-with-codex.mjs",
+      "success": true,
+      "native_result_paths": [
+        "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/cover-image/generated/article-cover.png"
+      ],
+      "log": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/cover-image/article-cover-generation.json"
+    }
+  ],
+  "browser_check": {
+    "viewport_width": 430,
+    "device_pixel_ratio": 1,
+    "image_display_width": 394,
+    "all_images_loaded": true,
+    "screenshot": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/vector-movie-guide/illustrations/qa/394px-image-check-final.png"
+  },
+  "notes": [
+    "All four final PNG files are original native image-generation outputs; copy only, no code drawing, image resizing or editing.",
+    "Vector coordinates and distance labels checked visually; map grid approximately 557x561 pixels, a sub-1-percent hand-drawn aspect variation.",
+    "All important title, labels and numbers readable at 394px image display width. Map explanatory caption and secondary scale labels are small and supported by article prose.",
+    "Cover central-square crop retains complete title, subtitle and core three-card graphic."
+  ]
+}

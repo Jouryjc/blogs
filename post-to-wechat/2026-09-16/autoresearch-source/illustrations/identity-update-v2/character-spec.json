@@ -1,0 +1,20 @@
+{
+  "scope": "autoresearch article only",
+  "identity_reference": "reference-avatar.png",
+  "identity_traits": [
+    "fluffy black hair",
+    "black sunglasses",
+    "toothy smile",
+    "navy hooded jacket with gray and off-white color-block panels"
+  ],
+  "edit_targets": [
+    "article-cover.png: left human engineer",
+    "autoresearch-roles.png: top-left human engineer"
+  ],
+  "semantic_roles": {
+    "human": "Xiao Yu, writes experiment rules",
+    "robot": "external coding Agent"
+  },
+  "retained_asset": "autoresearch-loop.png has no human character",
+  "remote_update": "same existing draft media_id, index 0"
+}

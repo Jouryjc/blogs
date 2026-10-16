@@ -1,0 +1,15 @@
+{
+  "path": "post-to-wechat/2026-09-23/jev-agent-shadow-test/jev-agent-shadow-test.md",
+  "title": "Agent 的小判断交给 Jev，先从影子模式试起",
+  "chinese_chars_excluding_code": 1605,
+  "paragraph_count": 22,
+  "heading_count_h2_to_h4": 4,
+  "link_count": 10,
+  "image_count": 2,
+  "code_block_count": 1,
+  "cta_keyword_hits": [],
+  "ai_smell_hits": [],
+  "warnings": [
+    "CTA/follow-conversion signals are weak."
+  ]
+}

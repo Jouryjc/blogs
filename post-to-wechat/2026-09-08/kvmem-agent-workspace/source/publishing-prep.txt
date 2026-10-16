@@ -1,0 +1,132 @@
+# KVMem 发布与知识库准备
+
+检查日期：2026-09-08。此阶段只读调查，未改主稿、wiki、manifest 或 `_kb_build/inventory.json`。
+
+## 1. 当前发布路径与可复用验收
+
+当前实际脚本：
+
+- `/Users/yjcjour/.agents/skills/baoyu-post-to-wechat/scripts/wechat-api.ts`
+- `/Users/yjcjour/.agents/skills/baoyu-post-to-wechat/scripts/md-to-wechat.ts`
+- `/Users/yjcjour/.agents/skills/baoyu-post-to-wechat/scripts/wechat-extend-config.ts`
+
+本地已核实 `wechat-api.ts` 支持 Markdown 输入、`--theme grace --color '#0F4C81'`、`--cover`、`--summary`、`--author`、`--dry-run` 与 `--update-media-id`。不要发布预渲染 HTML，Markdown 路径会解析并上传内文图片。
+
+最近可复用参考：`post-to-wechat/2026-09-02/cross-model-kv-sharing/`。
+
+- `mobile-preview-check.json`：430px，scrollWidth 430，3 图，0 破图、0 横向溢出、0 placeholder，7 个 H2、0 个 H3，经典蓝 22 处，无旧紫色；另检查有序/无序列表 marker 与双 bullet。
+- `wechat-draft-readback-summary.json`：同 media_id 单篇回读，title/author/digest、cover 均存在，3 张内文图，4/4 远端素材可达，0 placeholder。
+
+### 渲染、dry-run 与发布
+
+将 `<ARTICLE_DIR>` 替换为本次成品目录；以下命令参数均为当前脚本支持的参数。
+
+```sh
+PATH=/Users/yjcjour/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH npx -y bun /Users/yjcjour/.agents/skills/baoyu-post-to-wechat/scripts/md-to-wechat.ts '<ARTICLE_DIR>/article-anti-ai.md' --theme grace --color '#0F4C81' > '<ARTICLE_DIR>/render-result.json'
+```
+
+renderer 返回 `htmlPath`、`contentImages`，每图有 `placeholder`、`localPath`、`originalPath`。做本地 preview 时，要把 HTML 中的每个 placeholder 映射回对应的本地图片（可用 `Path(localPath).as_uri()`），再写到文章目录的 `doocs-wechat-rendered.html`。不做此步会把 WECHATIMGPH_n 当成通过的预览。也可做受限本地服务并转成相对路径。
+
+```sh
+PATH=/Users/yjcjour/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH npx -y bun /Users/yjcjour/.agents/skills/baoyu-post-to-wechat/scripts/wechat-api.ts '<ARTICLE_DIR>/article-anti-ai.md' --theme grace --color '#0F4C81' --author '蒸馏小余' --cover '<ARTICLE_DIR>/imgs/article-cover.png' --dry-run > '<ARTICLE_DIR>/wechat-dry-run.json'
+```
+
+正式发布使用同一条命令去掉 `--dry-run`，保存 `wechat-publish.json`；标题与摘要完整写在 Markdown frontmatter 内即可，需要覆盖时显式传 `--title` / `--summary`。新草稿成功条件为 `success: true` 加新 `media_id`。
+
+### 430px 验收
+
+当前 agent-browser 命令支持 file URL、`--allow-file-access`、viewport 与 full screenshot；连续操作应使用 batch：
+
+```sh
+agent-browser --session kvmem-preview --allow-file-access batch 'set viewport 430 932' 'open file://<ABSOLUTE_ARTICLE_DIR>/doocs-wechat-rendered.html' 'screenshot <ABSOLUTE_ARTICLE_DIR>/mobile-preview-430.png --full'
+```
+
+页面打开后用 `eval --stdin` 获取以下字段：`document.documentElement.scrollWidth`、`document.body.scrollWidth`、`window.innerWidth`、`document.images.length`、`!complete || naturalWidth===0` 的破图数、`document.documentElement.innerHTML.match(/WECHATIMGPH_/g)` 的占位符数。检查图片以外的元素是否超出 viewport，以及 H2/H3 数、主题色和旧色。截屏必须实际看图，封面另看中心 1:1 裁切。
+
+### Bun draft/get：凭据不打印
+
+记忆中的 Bun 路径仍适用，但本次源码核实发现 publisher 现在用 Bun 包装 `curl` 获取 token，而非直接 Node fetch；回读也建议走 Bun + curl。可导入当前脚本的凭据解析器，避免复制 dotenv 逻辑。`loadCredentials(resolveAccount(loadWechatExtendConfig()))` 会依次使用选定账号配置、环境变量、项目 `.baoyu-skills/.env`、`~/.baoyu-skills/.env`，保持与 publisher 一致。
+
+以下代码可作为 `.codex_tmp/kvmem/readback.ts`，再运行 `npx -y bun .codex_tmp/kvmem/readback.ts '<MEDIA_ID>' '<ARTICLE_DIR>'`。这是建议代码，本调查阶段未执行网络回读。
+
+```ts
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { loadCredentials, loadWechatExtendConfig, resolveAccount } from '/Users/yjcjour/.agents/skills/baoyu-post-to-wechat/scripts/wechat-extend-config.ts';
+const [mediaId, outDir] = process.argv.slice(2);
+if (!mediaId || !outDir) throw new Error('Require media_id and output directory');
+const c = loadCredentials(resolveAccount(loadWechatExtendConfig()));
+// URL stays in stdin rather than shell text; never print credentials or token.
+function getJson(url: string, body?: unknown) {
+  let cfg = `url = ${JSON.stringify(url)}\n`;
+  if (body !== undefined) cfg += `request = "POST"\nheader = "Content-Type: application/json"\ndata = ${JSON.stringify(JSON.stringify(body))}\n`;
+  const r = spawnSync('curl', ['-sS', '--connect-timeout', '20', '--max-time', '60', '--config', '-'], { input: cfg, encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`curl transport failed: ${r.status}`);
+  const j = JSON.parse(r.stdout);
+  if (j.errcode) throw new Error(`WeChat API error ${j.errcode}`);
+  return j;
+}
+const tokenResult = getJson('https://api.weixin.qq.com/cgi-bin/token?' + new URLSearchParams({ grant_type:'client_credential', appid:c.appId, secret:c.appSecret }));
+if (!tokenResult.access_token) throw new Error('No access token');
+const draft = getJson('https://api.weixin.qq.com/cgi-bin/draft/get?' + new URLSearchParams({access_token:tokenResult.access_token}), {media_id:mediaId});
+const articles = draft.news_item || [];
+const a = articles[0] || {};
+const content = a.content || '';
+const imageUrls = [...content.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m => m[1].replaceAll('&amp;', '&'));
+const summary = {
+  success:true, media_id:mediaId, article_count:articles.length,
+  title:a.title, author:a.author, digest:a.digest,
+  thumb_media_id_present:!!a.thumb_media_id, thumb_url_present:!!a.thumb_url,
+  inline_img_tag_count:(content.match(/<img\b/gi)||[]).length,
+  content_length:content.length,
+  placeholder_count:(content.match(/WECHATIMGPH_/g)||[]).length,
+  primary_color_count:(content.match(/#0F4C81/gi)||[]).length,
+  legacy_color_count:(content.match(/#92617E/gi)||[]).length,
+  need_open_comment:a.need_open_comment, only_fans_can_comment:a.only_fans_can_comment,
+  assets:[a.thumb_url,...imageUrls].filter(Boolean)
+};
+fs.writeFileSync(path.join(outDir,'wechat-draft-readback.json'),JSON.stringify(draft,null,2));
+fs.writeFileSync(path.join(outDir,'wechat-draft-readback-summary.json'),JSON.stringify(summary,null,2));
+console.log(JSON.stringify(summary,null,2));
+```
+
+已核实 `LoadedCredentials` 实际字段为 `appId` / `appSecret`；本文未调用凭据 loader，未读出任何密钥。回读完成后，取 summary 的每个 assets URL 实际 GET，记录 HTTP 200 和图片 MIME；不要只检查 URL 存在。也应追加本稿关键论点存在性检查。
+
+## 2. KB schema 与 baseline
+
+`_kb_build/manifest.json` 顶层是对象：键为完整仓库相对 `.md` 路径，值为 `tags` / `moc` / `related` 数组，可选 `title`。`moc` / `related` 保存不带双括号、不带 `.md` 的目标，`apply_tags.py` 自动包成 wikilink。
+
+建议本次主文 topics：`prompt-caching`、`agent-runtime`、`context-engineering`，视文章是否聚焦持久化记忆再加 `agent-memory`。成品 `type/article` + `platform/wechat`，raw 源 `type/source`。成品主文件必须为 `<slug>/<slug>.md`，review / anti-ai 文件仍按附件保留。
+
+当前脚本的重要行为：`apply_tags.py` 一旦现有 frontmatter 有 `type/` 就直接 skip，不会补 `related`。因此已有姊妹篇的 related 需手动**增补**对应列表，保留其他键值和顺序。新 raw 只补允许的 tags/title/source；不要给 raw 追加 moc/related，溯源关系放成品和 wiki。
+
+baseline 保存：
+
+- `.codex_tmp/kvmem/inventory-baseline.log`
+- `.codex_tmp/kvmem/inventory-baseline.json`
+- `.codex_tmp/kvmem/link-check-baseline.log`
+
+inventory 原脚本会改 `_kb_build/inventory.json`，本次只在内存将其输出目标改到 `.codex_tmp/kvmem/inventory-baseline.json`，其余逻辑原样执行。结果：223 first-class、462 attachments、123 unclassified，全部 123 个都位于 `site/`（含 site README 与 site/node_modules）。
+
+link check：730 篇扫描、86 篇 verbatim skipped、1450 wikilinks；1 unresolved，0 ambiguous。唯一历史死链为 `reports/x-hot-ai-agent-engineering/2026-07-12.md` 指向 `wechat-drafts/2026-06-18-skill-self-improvement-loop`（真实文章有 `/article` 后缀）。本次不修无关历史问题。
+
+注意 `.codex_tmp` 当前没有被 inventory 的 skip 排除，因此本准备笔记以及随后新增临时 Markdown 可能让 unclassified 增加，应在最终 diff 区分临时附件与本次一级笔记，不把这些生产材料加入知识网络。
+
+## 3. 已有文章与本篇差异
+
+1. `post-to-wechat/2026-08-21/lmcache-kv-cache/article-anti-ai.md`：标题“Agent 上下文越跑越贵，先把 KV Cache 从推理进程里拆出来”。已讲清独立 KV 服务、GPU/CPU/SSD 分层、跨进程共享，CacheBlend 解决文档重新组合；强调取回成本与重算成本比较。KVMem 不宜再主打“把缓存从进程拆出来”，应从“缓存怎么成为 Agent 可反复访问的记忆”及本论文具体读写机制进入。
+
+2. `post-to-wechat/2026-08-30/llm-cache-four-layers/article-anti-ai.md`：标题“同样叫 Cache：前三层失效会变贵，最后一层命中却可能答错”。已有 KV/Prefix/Prompt/Semantic 四层分类、前缀失效、费用与错误命中边界。KVMem 应避免大篇幅缓存入门，明确它的检索对象、恢复状态方式与答案级 Semantic Cache 的区别即可。
+
+3. `post-to-wechat/2026-09-02/cross-model-kv-sharing/article-anti-ai.md`：标题“模型切换别再重算长上下文：KV Cache 开始跨模型接力”。已有学习式 KV 翻译与固定模型对迁移、增量成本边界。KVMem 应聚焦跨轮次/记忆段的选择与重用；不要让“KV 记忆”听起来已经能随意跨模型迁移，模型兼容性应按本论文证据明确限定。
+
+上述 KVMem 角度为编辑建议，论文机制与实测边界由主研究流程确认。
+
+## 4. 本次用到的记忆证据
+
+- MEMORY.md:865-867：LMCache 发布流程与事实边界；本次已用现有代码和文件重新验证。
+- MEMORY.md:907-913：placeholder、本底死链、Bun 回读路线；当前源码已进一步核实 token 采用 Bun 子进程 curl。
+- memories/skills/wechat-draft-review-update/SKILL.md：核实完整交付门槛与不打印 secrets 的回读要求。
+
+对应 rollout：`01a022c1-48fa-79e3-972c-25d1c3cdbc2f`，`01a050a6-1820-7d71-963b-1056fd2e9ca2`。

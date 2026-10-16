@@ -1,0 +1,14 @@
+{
+  "title": "Uber 的 Agent 降本方法：先找出白花的 Token",
+  "author": "蒸馏小余",
+  "summary": "Uber 的 Agent 请求量增长 9.4 倍，总 AI 支出自 4 月起相对稳定。拆开成本公式，看看工具调用、缓存和任务评测能怎么改。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-zQdOzw/temp-article.html",
+  "contentImages": [
+    {
+      "alt": "把重复等待留在程序里，模型接收结果并作出判断",
+      "originalPath": "illustrations/uber-agent-cost/code-mode.png",
+      "placeholder": "WECHATIMGPH_1",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-09/uber-agent-cost/illustrations/uber-agent-cost/code-mode.png"
+    }
+  ]
+}

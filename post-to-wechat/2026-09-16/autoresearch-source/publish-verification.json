@@ -1,0 +1,41 @@
+{
+  "verified_at": "2026-09-17T01:48:54.181Z",
+  "media_id": "GHixSPLvYVluGTAOLz6FeU98OsPyfBnLF10_zFQn8qExoN6I8t3l6CrnJwh65V97",
+  "success": true,
+  "title": "让 Agent 自己改代码做实验：autoresearch 源码拆解",
+  "author": "蒸馏小余",
+  "digest": "读懂 autoresearch 的三个文件：外部编码 Agent 怎样修改训练代码、比较验证分数，再用 Git 保留改进、回退失败。",
+  "inline_image_count": 2,
+  "thumb_media_id": "GHixSPLvYVluGTAOLz6Fed7xpBAWYGkitEX4YsB6zeDPw7yfkiuG8ob0CCNRgQfb",
+  "checks": {
+    "one_article": true,
+    "title_matches": true,
+    "author_matches": true,
+    "digest_matches": true,
+    "cover_present": true,
+    "exactly_two_inline_images": true,
+    "no_placeholders_or_local_paths": true,
+    "pinned_source_commit_present": true,
+    "key_sections_present": true,
+    "classic_blue_present": true,
+    "legacy_purple_absent": true,
+    "assets_accessible": true
+  },
+  "assets": [
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9o6MvZic65dnVMGyg3JT3M4rwaJp1fq4ZxibRrdZhExibibeAVcY4HBOe0R86dIFXofN2Ad6kPMiamMSCP0uVC3naibKVRTMhsFbFuS4/640?from=appmsg",
+      "http_status": 200,
+      "success": true
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9rEk1AymdZZz14JibG3AiaZQDiao9h8Ak8RHg0jAJ0oTqicrjCBJBxSjenEeeweczI78ggFtmGNVbGvPUen8cfrfJHVhIYoseZgkqw/640?from=appmsg",
+      "http_status": 200,
+      "success": true
+    },
+    {
+      "url": "http://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9pDoJ271z0ZLpUSTnphdhPhdfsv6kQLgq0l7cIW1xL49eicfcvphFwIG23S61Wibdk89KOaOtxqTpFgsgOphghib6dTNdpYnjVuics/0?wx_fmt=jpeg",
+      "http_status": 200,
+      "success": true
+    }
+  ]
+}

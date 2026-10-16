@@ -1,0 +1,24 @@
+{
+  "observed_on": "2026-09-17",
+  "source_profile": "sg-weixin-cnix",
+  "source_rule": "DOMAIN,api.weixin.qq.com,WeChat API",
+  "source_group_chain": [
+    "WeChat API",
+    "sg-2c4g-reality"
+  ],
+  "runtime_mode": "rule",
+  "enableSmartCore": true,
+  "enableSmartOverride": true,
+  "runtime_rule": "DOMAIN,api.weixin.qq.com,Smart Group",
+  "observed_connection_chain": [
+    "Smart Group",
+    "新加坡 A06 移动优化"
+  ],
+  "scope": "Read-only diagnosis of Clash Party; dedicated per-task route used for explicit SG node verification, without changing global application selection.",
+  "resolved": true,
+  "resolution": "Used an isolated local Mihomo instance whose only outbound node was sg-2c4g-reality for token retrieval, draft creation and readback.",
+  "dedicated_route_token_request_ok": true,
+  "publish_verified": true,
+  "media_id": "GHixSPLvYVluGTAOLz6FeYCDtMzqx1XPGvQd9MNg84MqgNDnyT6l9qy5P_EK7e4y",
+  "global_clash_config_modified": false
+}

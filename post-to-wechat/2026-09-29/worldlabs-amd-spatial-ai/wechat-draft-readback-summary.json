@@ -1,0 +1,17 @@
+{
+  "media_id": "GHixSPLvYVluGTAOLz6FeQI6cLlbY0YIbkgeWRkX_t8BuCGvL_AH_i3R2HPK9PxE",
+  "article_count": 1,
+  "title": "李飞飞宣布 World Labs 拟加入 AMD：世界模型要贴近 GPU",
+  "author": "蒸馏小余",
+  "digest": "AMD 拟以约 82 亿美元全股票收购 World Labs。看 Atlas 的空间上下文为何需要模型与 GPU 协同，以及开发者该验证哪些应用边界。",
+  "thumb_media_id": "GHixSPLvYVluGTAOLz6FeWP_dq26_Witp7hlnuZbOO7DMuG2KypO4LxJ6OHOfEN_",
+  "thumb_url": "http://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9o9BMy45lg8helK4SK0UPUEpBBsVv3A3ap42JzJOibRoXMUHBFa057zahyHXUS6viaiaAcZpYe8ETp2UPs1vKS0bHicRe3ZuicUBqYs/0?wx_fmt=jpeg",
+  "inline_image_count": 2,
+  "inline_image_urls": [
+    "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9oCeqxKS9iaSLbA0kXxnINwnVicUa0w5jQKicJaAKAq9PwqSTokSCnTbeSKgKCOn5b05dyGZiatr7jdbbuwLH1ibmMyNGNRSqQX2hDY/640?from=appmsg",
+    "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9qm0mbMq9mSCFPEiacYJesel4QDlt0Xm4FTqribhDiaavAHjxAvx4urlU5Wn6aMYyync2ew5I7uPsjXTOt2qv48qmAIRA0xMO57w8/640?from=appmsg"
+  ],
+  "contains_amd_announcement": true,
+  "contains_atlas_boundary": true,
+  "content_chars": 8442
+}

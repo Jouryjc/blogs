@@ -1,4 +1,64 @@
 {
+  "post-to-wechat/2026-10-15/portable-skills-agentic-rag/portable-skills-agentic-rag.md": {
+    "tags": [
+      "type/article",
+      "topic/rag",
+      "topic/agent-skills",
+      "platform/wechat"
+    ],
+    "moc": [
+      "rag",
+      "agent-skills"
+    ],
+    "related": [
+      "portable-skills-2610-14428",
+      "post-to-wechat/2026-10-15/portable-skills-agentic-rag/research-notes"
+    ]
+  },
+  "raw/portable-skills-2610-14428.md": {
+    "tags": [
+      "type/source",
+      "topic/rag",
+      "topic/agent-skills"
+    ]
+  },
+  "post-to-wechat/2026-10-15/portable-skills-agentic-rag/research-notes.md": {
+    "tags": [
+      "type/source",
+      "topic/rag",
+      "topic/agent-skills"
+    ],
+    "moc": [
+      "rag",
+      "agent-skills"
+    ],
+    "related": [
+      "portable-skills-agentic-rag",
+      "portable-skills-2610-14428"
+    ]
+  },
+  "post-to-wechat/2026-09-16/autoresearch-source/autoresearch-source.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-design",
+      "topic/agent-runtime",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-design",
+      "agent-runtime"
+    ],
+    "related": [
+      "autoresearch-228791f-source"
+    ]
+  },
+  "raw/autoresearch-228791f-source.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-design",
+      "topic/agent-runtime"
+    ]
+  },
   "outputs/agent-memory-never-forget.md": {
     "tags": [
       "type/article",
@@ -1918,7 +1978,8 @@
       "agent-design"
     ],
     "related": [
-      "post-to-wechat/2026-07-30/backend-context-engineering/research-notes"
+      "post-to-wechat/2026-07-30/backend-context-engineering/research-notes",
+      "uber-agent-cost"
     ]
   },
   "post-to-wechat/2026-07-30/backend-context-engineering/research-notes.md": {
@@ -2143,7 +2204,8 @@
     ],
     "related": [
       "x-to-markdown/akshay_pachaar/2074502882812952666/your-kv-caching-is-broken",
-      "post-to-wechat/2026-08-21/lmcache-kv-cache/source/research-notes"
+      "post-to-wechat/2026-08-21/lmcache-kv-cache/source/research-notes",
+      "post-to-wechat/2026-09-08/kvmem-agent-workspace/kvmem-agent-workspace"
     ]
   },
   "post-to-wechat/2026-08-21/lmcache-kv-cache/source/research-notes.md": {
@@ -2334,7 +2396,8 @@
     "related": [
       "x-to-markdown/avichawla/2093265776266637739/kv-prefix-prompt-and-semantic-caching-in-llms-clearly-exp",
       "post-to-wechat/2026-08-30/llm-cache-four-layers/source/research-notes",
-      "post-to-wechat/2026-08-21/lmcache-kv-cache/lmcache-kv-cache"
+      "post-to-wechat/2026-08-21/lmcache-kv-cache/lmcache-kv-cache",
+      "uber-agent-cost"
     ]
   },
   "post-to-wechat/2026-08-30/llm-cache-four-layers/source/research-notes.md": {
@@ -2485,7 +2548,8 @@
       "post-to-wechat/2026-09-02/cross-model-kv-sharing/source/paper-source",
       "post-to-wechat/2026-09-02/cross-model-kv-sharing/source/research-notes",
       "post-to-wechat/2026-08-21/lmcache-kv-cache/lmcache-kv-cache",
-      "post-to-wechat/2026-08-30/llm-cache-four-layers/llm-cache-four-layers"
+      "post-to-wechat/2026-08-30/llm-cache-four-layers/llm-cache-four-layers",
+      "post-to-wechat/2026-09-08/kvmem-agent-workspace/kvmem-agent-workspace"
     ]
   },
   "post-to-wechat/2026-09-02/cross-model-kv-sharing/source/paper-source.md": {
@@ -2538,6 +2602,350 @@
     "related": [
       "post-to-wechat/2026-08-22/codex-harness/codex-harness",
       "post-to-wechat/2026-06-11/agent-loop-engineering/agent-loop-engineering"
+    ]
+  },
+  "post-to-wechat/2026-09-08/kvmem-agent-workspace/kvmem-agent-workspace.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-memory",
+      "topic/context-engineering",
+      "topic/prompt-caching",
+      "topic/agent-runtime",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-memory",
+      "context-engineering",
+      "prompt-caching",
+      "agent-runtime"
+    ],
+    "related": [
+      "kvmem-2609-04852",
+      "post-to-wechat/2026-08-21/lmcache-kv-cache/lmcache-kv-cache",
+      "post-to-wechat/2026-09-02/cross-model-kv-sharing/cross-model-kv-sharing",
+      "post-to-wechat/2026-09-08/kvmem-agent-workspace/source/research-notes"
+    ]
+  },
+  "raw/kvmem-2609-04852.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-memory",
+      "topic/context-engineering",
+      "topic/prompt-caching",
+      "topic/agent-runtime"
+    ]
+  },
+  "post-to-wechat/2026-09-08/kvmem-agent-workspace/source/research-notes.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-memory",
+      "topic/context-engineering",
+      "topic/prompt-caching",
+      "topic/agent-runtime"
+    ],
+    "moc": [
+      "agent-memory",
+      "context-engineering",
+      "prompt-caching",
+      "agent-runtime"
+    ],
+    "related": [
+      "kvmem-2609-04852",
+      "kvmem-agent-workspace"
+    ]
+  },
+  "post-to-wechat/2026-09-09/uber-agent-cost/uber-agent-cost.md": {
+    "tags": [
+      "type/article",
+      "topic/managed-agents",
+      "topic/context-engineering",
+      "topic/prompt-caching",
+      "platform/wechat"
+    ],
+    "moc": [
+      "managed-agents",
+      "context-engineering",
+      "prompt-caching"
+    ],
+    "related": [
+      "uber-software-factory-20260827",
+      "running-a-software-factory-efficiently-at-uber-scale",
+      "backend-context-engineering",
+      "llm-cache-four-layers"
+    ]
+  },
+  "raw/uber-software-factory-20260827.md": {
+    "tags": [
+      "type/source",
+      "topic/managed-agents",
+      "topic/context-engineering",
+      "topic/prompt-caching"
+    ]
+  },
+  "x-to-markdown/UberEng/2093444169037762840/running-a-software-factory-efficiently-at-uber-scale.md": {
+    "tags": [
+      "type/thread",
+      "topic/managed-agents",
+      "topic/context-engineering",
+      "topic/prompt-caching"
+    ],
+    "moc": [
+      "managed-agents",
+      "context-engineering",
+      "prompt-caching"
+    ],
+    "related": [
+      "uber-agent-cost",
+      "uber-software-factory-20260827"
+    ]
+  },
+  "raw/xuanyuan-math-01-vector.md": {
+    "tags": [
+      "type/source",
+      "topic/rag"
+    ]
+  },
+  "post-to-wechat/2026-09-11/vector-movie-guide/vector-movie-guide.md": {
+    "tags": [
+      "type/article",
+      "topic/rag",
+      "platform/wechat"
+    ],
+    "moc": [
+      "rag"
+    ],
+    "related": [
+      "xuanyuan-math-01-vector"
+    ]
+  },
+  "raw/chyd-2609-10046.md": {
+    "tags": [
+      "type/source",
+      "topic/rag",
+      "topic/agent-safety"
+    ]
+  },
+  "post-to-wechat/2026-09-11/chyd-faithful-rag/chyd-faithful-rag.md": {
+    "tags": [
+      "type/article",
+      "topic/rag",
+      "topic/agent-safety",
+      "platform/wechat"
+    ],
+    "moc": [
+      "rag",
+      "agent-safety"
+    ],
+    "related": [
+      "chyd-2609-10046"
+    ]
+  },
+  "post-to-wechat/2026-09-16/kv-cache-engineering/kv-cache-engineering.md": {
+    "tags": [
+      "type/article",
+      "topic/prompt-caching",
+      "topic/agent-runtime",
+      "platform/wechat"
+    ],
+    "moc": [
+      "prompt-caching",
+      "agent-runtime"
+    ],
+    "related": [
+      "kv-cache-engineering-for-llm-serving-clearly-explained"
+    ]
+  },
+  "x-to-markdown/avichawla/2096491130489872479/kv-cache-engineering-for-llm-serving-clearly-explained.md": {
+    "tags": [
+      "type/thread",
+      "topic/prompt-caching",
+      "topic/agent-runtime"
+    ],
+    "moc": [
+      "prompt-caching",
+      "agent-runtime"
+    ],
+    "related": [
+      "kv-cache-engineering"
+    ]
+  },
+  "post-to-wechat/2026-09-16/gavel-native-skill-routing/gavel-native-skill-routing.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-skills",
+      "topic/agent-runtime",
+      "topic/context-engineering",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-skills",
+      "agent-runtime",
+      "context-engineering"
+    ],
+    "related": [
+      "gavel-2609-15982"
+    ]
+  },
+  "raw/gavel-2609-15982.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-skills",
+      "topic/agent-runtime",
+      "topic/context-engineering"
+    ]
+  },
+  "x-to-markdown/sydneyrunkle/2100754364545761643/typesafe-jev-system-one-models.md": {
+    "tags": [
+      "type/thread",
+      "topic/agent-design",
+      "topic/ai-industry"
+    ],
+    "moc": [
+      "agent-design"
+    ],
+    "related": [
+      "jev-system-one-model"
+    ]
+  },
+  "post-to-wechat/2026-09-19/jev-system-one-model/jev-system-one-model.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-design",
+      "topic/ai-industry",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-design"
+    ],
+    "related": [
+      "typesafe-jev-system-one-models"
+    ]
+  },
+  "x-to-markdown/akshay_pachaar/2101037514945597645/jev-clearly-explained.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-design",
+      "topic/agent-safety"
+    ],
+    "moc": [
+      "agent-design",
+      "agent-safety"
+    ],
+    "related": [
+      "jev-agent-shadow-test",
+      "jev-system-one-model"
+    ]
+  },
+  "post-to-wechat/2026-09-23/jev-agent-shadow-test/jev-agent-shadow-test.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-design",
+      "topic/agent-safety",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-design",
+      "agent-safety"
+    ],
+    "related": [
+      "jev-clearly-explained",
+      "jev-system-one-model"
+    ]
+  },
+  "x-to-markdown/drfeifei/2104664403681632453/to-seek-a-newer-world.md": {
+    "tags": [
+      "type/source",
+      "topic/ai-industry",
+      "topic/agent-design"
+    ],
+    "moc": [
+      "ai-industry",
+      "agent-design"
+    ],
+    "related": [
+      "worldlabs-amd-spatial-ai"
+    ]
+  },
+  "post-to-wechat/2026-09-29/worldlabs-amd-spatial-ai/worldlabs-amd-spatial-ai.md": {
+    "tags": [
+      "type/article",
+      "topic/ai-industry",
+      "topic/agent-design",
+      "platform/wechat"
+    ],
+    "moc": [
+      "ai-industry",
+      "agent-design"
+    ],
+    "related": [
+      "to-seek-a-newer-world"
+    ]
+  },
+  "post-to-wechat/2026-09-29/autojev-source-analysis/autojev-source-analysis.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-runtime",
+      "topic/agent-design",
+      "topic/agent-safety",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-runtime",
+      "agent-design",
+      "agent-safety"
+    ],
+    "related": [
+      "jev-agent-shadow-test"
+    ]
+  },
+  "post-to-wechat/2026-10-11/llm-agent-control-loop/llm-agent-control-loop.md": {
+    "tags": [
+      "type/article",
+      "platform/wechat",
+      "topic/agent-design",
+      "topic/agent-runtime",
+      "topic/agent-memory",
+      "topic/agent-safety"
+    ],
+    "moc": [
+      "agent-design",
+      "agent-runtime",
+      "agent-memory",
+      "agent-safety"
+    ],
+    "related": [
+      "maarten-llm-agents-20250317",
+      "agent-loop-engineering",
+      "multi-agent-team"
+    ]
+  },
+  "raw/maarten-llm-agents-20250317.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-design",
+      "topic/agent-runtime",
+      "topic/agent-memory"
+    ]
+  },
+  "post-to-wechat/2026-10-11/llm-agent-control-loop/article-anti-ai.md": {
+    "tags": [
+      "type/article",
+      "platform/wechat",
+      "topic/agent-design",
+      "topic/agent-runtime",
+      "topic/agent-memory",
+      "topic/agent-safety"
+    ],
+    "moc": [
+      "agent-design",
+      "agent-runtime",
+      "agent-memory",
+      "agent-safety"
+    ],
+    "related": [
+      "maarten-llm-agents-20250317",
+      "agent-loop-engineering",
+      "multi-agent-team"
     ]
   }
 }

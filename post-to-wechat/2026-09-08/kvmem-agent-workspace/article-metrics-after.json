@@ -1,0 +1,18 @@
+{
+  "path": "post-to-wechat/2026-09-08/kvmem-agent-workspace/article-anti-ai.md",
+  "title": "Agent 压缩丢了细节，KVMem 把旧上下文存成 KV",
+  "chinese_chars_excluding_code": 2079,
+  "paragraph_count": 47,
+  "heading_count_h2_to_h4": 6,
+  "link_count": 5,
+  "image_count": 0,
+  "code_block_count": 0,
+  "cta_keyword_hits": [
+    "收藏",
+    "清单"
+  ],
+  "ai_smell_hits": [],
+  "warnings": [
+    "No images found; WeChat technical articles often need at least one visual anchor."
+  ]
+}

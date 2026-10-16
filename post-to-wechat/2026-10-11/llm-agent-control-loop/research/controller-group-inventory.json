@@ -1,0 +1,80 @@
+{
+  "controller_socket": "/tmp/mihomo-party-501-2613.sock",
+  "group_count": 12,
+  "groups": [
+    {
+      "name": "GLOBAL",
+      "type": "Selector",
+      "now": "DIRECT",
+      "member_count": 183
+    },
+    {
+      "name": "Smart Group",
+      "type": "Smart",
+      "now": "台湾 A22 电信优化",
+      "member_count": 170
+    },
+    {
+      "name": "Ⓜ️ Microsoft",
+      "type": "Selector",
+      "now": "🎯 Direct",
+      "member_count": 172
+    },
+    {
+      "name": "🌍 主流媒体",
+      "type": "Selector",
+      "now": "🔰 手动选择",
+      "member_count": 172
+    },
+    {
+      "name": "🍎 Apple",
+      "type": "Selector",
+      "now": "🎯 Direct",
+      "member_count": 172
+    },
+    {
+      "name": "🎥 Netflix",
+      "type": "Selector",
+      "now": "🔰 手动选择",
+      "member_count": 171
+    },
+    {
+      "name": "🎯 Direct",
+      "type": "Selector",
+      "now": "DIRECT",
+      "member_count": 1
+    },
+    {
+      "name": "🐟 漏网之鱼",
+      "type": "Selector",
+      "now": "🔰 手动选择",
+      "member_count": 172
+    },
+    {
+      "name": "📲 Telegram",
+      "type": "Selector",
+      "now": "🔰 手动选择",
+      "member_count": 171
+    },
+    {
+      "name": "📺 BiliBili",
+      "type": "Selector",
+      "now": "🎯 Direct",
+      "member_count": 172
+    },
+    {
+      "name": "🔰 手动选择",
+      "type": "Selector",
+      "now": "日本 A01 移动路由 高带宽优化",
+      "member_count": 170
+    },
+    {
+      "name": "🛑 Block",
+      "type": "Selector",
+      "now": "REJECT",
+      "member_count": 2
+    }
+  ],
+  "wechat_api_group_present": false,
+  "sg_2c4g_node_present": false
+}

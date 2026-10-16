@@ -1,0 +1,75 @@
+bun test v1.3.14 (0d9b296a)
+
+../../../../../.agents/skills/baoyu-post-to-wechat/scripts/wechat-api-proxy.test.ts:
+(pass) pure WeChat curl request builder > routes exact API hostname api.weixin.qq.com through the configured SOCKS proxy [0.56ms]
+(pass) pure WeChat curl request builder > routes exact API hostname api2.weixin.qq.com through the configured SOCKS proxy [0.04ms]
+(pass) pure WeChat curl request builder > routes exact API hostname API.WEIXIN.QQ.COM through the configured SOCKS proxy [0.02ms]
+(pass) pure WeChat curl request builder > keeps unrelated or lookalike hostname api.weixin.qq.com.evil.test outside the proxy scope [0.03ms]
+(pass) pure WeChat curl request builder > keeps unrelated or lookalike hostname evilapi.weixin.qq.com outside the proxy scope
+(pass) pure WeChat curl request builder > keeps unrelated or lookalike hostname api2.weixin.qq.com.evil.test outside the proxy scope
+(pass) pure WeChat curl request builder > keeps unrelated or lookalike hostname api.weixin.qq.com. outside the proxy scope
+(pass) pure WeChat curl request builder > keeps unrelated or lookalike hostname mmbiz.qpic.cn outside the proxy scope
+(pass) pure WeChat curl request builder > keeps unrelated or lookalike hostname res.wx.qq.com outside the proxy scope
+(pass) pure WeChat curl request builder > keeps unrelated or lookalike hostname example.com outside the proxy scope
+(pass) pure WeChat curl request builder > credentials stay in stdin, never in process argv [0.06ms]
+(pass) pure WeChat curl request builder > escapes curl configuration quotes and backslashes without injecting a second option [0.06ms]
+(pass) pure WeChat curl request builder > overrides NO_PROXY=* locally and preserves caller arrays and global environment [0.09ms]
+(pass) pure WeChat curl request builder > default configuration preserves existing curl flags and proxy environment [0.03ms]
+(pass) pure WeChat curl request builder > preserves CDN redirect flag -L without using the WeChat proxy [0.02ms]
+(pass) pure WeChat curl request builder > preserves CDN redirect flag --location without using the WeChat proxy
+(pass) pure WeChat curl request builder > preserves CDN redirect flag -sSL without using the WeChat proxy
+(pass) pure WeChat curl request builder > accepts an IPv6 loopback listener [0.04ms]
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration http://127.0.0.1:17892 [0.07ms]
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration socks5://127.0.0.1:17892
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration socks5h://remote.example:17892
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration socks5h://120.76.97.192:17892
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration socks5h://127.0.0.1
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration socks5h://127.0.0.1:0
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration socks5h://127.0.0.1:65536
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration socks5h://user:secret@127.0.0.1:17892
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration socks5h://127.0.0.1:17892/path
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration socks5h://127.0.0.1:17892?x=1
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration 
+(pass) pure WeChat curl request builder > rejects unsafe proxy configuration  socks5h://127.0.0.1:17892
+(pass) pure WeChat curl request builder > rejects unsafe SSH alias -host [0.04ms]
+(pass) pure WeChat curl request builder > rejects unsafe SSH alias root@host
+(pass) pure WeChat curl request builder > rejects unsafe SSH alias host
+-oProxyCommand=bad
+(pass) pure WeChat curl request builder > rejects unsafe SSH alias host;command
+(pass) pure WeChat curl request builder > rejects unsafe SSH alias 
+(pass) pure WeChat curl request builder > rejects unsafe SSH alias host name
+(pass) pure WeChat curl request builder > rejects unsafe control path relative.sock [0.03ms]
+(pass) pure WeChat curl request builder > rejects unsafe control path /tmp/../escaped.sock [0.01ms]
+(pass) pure WeChat curl request builder > rejects unsafe control path /tmp/new
+line.sock
+(pass) pure WeChat curl request builder > rejects unsafe control path /tmp/-socket
+(pass) pure WeChat curl request builder > rejects incomplete SSH settings instead of silently routing directly [0.06ms]
+(pass) pure WeChat curl request builder > rejects malformed or config-injecting request URL not-a-url [0.05ms]
+(pass) pure WeChat curl request builder > rejects malformed or config-injecting request URL file:///tmp/secret
+(pass) pure WeChat curl request builder > rejects malformed or config-injecting request URL https://api.weixin.qq.com/
+proxy=evil
+(pass) pure WeChat curl request builder > rejects extra transfers, caller-owned routing and redirects "--url" [0.03ms]
+(pass) pure WeChat curl request builder > rejects extra transfers, caller-owned routing and redirects "https://api.weixin.qq.com/cgi-bin/token?appid=test-app&secret=test-secret"
+(pass) pure WeChat curl request builder > rejects extra transfers, caller-owned routing and redirects "--config"
+(pass) pure WeChat curl request builder > rejects extra transfers, caller-owned routing and redirects "-Kother"
+(pass) pure WeChat curl request builder > rejects extra transfers, caller-owned routing and redirects "--proxy=other"
+(pass) pure WeChat curl request builder > rejects extra transfers, caller-owned routing and redirects "--next" [0.01ms]
+(pass) pure WeChat curl request builder > rejects extra transfers, caller-owned routing and redirects "-L"
+(pass) pure WeChat curl request builder > rejects extra transfers, caller-owned routing and redirects "--location"
+(pass) pure WeChat curl request builder > rejects extra transfers, caller-owned routing and redirects "-sSL"
+(pass) SSH tunnel lifecycle and curl dispatch > reuses a healthy master, creates a 700 directory, and keeps credentials out of argv [1.32ms]
+(pass) SSH tunnel lifecycle and curl dispatch > starts a missing master with strict options, verifies it, then invokes curl [0.81ms]
+(pass) SSH tunnel lifecycle and curl dispatch > restores the configured listener port through an existing master without starting another [0.89ms]
+(pass) SSH tunnel lifecycle and curl dispatch > a healthy master with a failed forward request prevents curl and does not restart SSH [0.70ms]
+(pass) SSH tunnel lifecycle and curl dispatch > a newly started master also requires a successful forward request before curl [0.75ms]
+(pass) SSH tunnel lifecycle and curl dispatch > does not issue curl or disclose subprocess output after SSH startup fails [0.77ms]
+(pass) SSH tunnel lifecycle and curl dispatch > fails closed when the started master cannot be verified [0.65ms]
+(pass) SSH tunnel lifecycle and curl dispatch > unrelated origins never inspect SSH configuration or launch SSH [0.07ms]
+(pass) SSH tunnel lifecycle and curl dispatch > an existing standalone SOCKS listener does not require SSH [0.06ms]
+(pass) SSH tunnel lifecycle and curl dispatch > default behavior invokes curl without SSH [0.04ms]
+(pass) SSH tunnel lifecycle and curl dispatch > refuses a symlink control directory before invoking any subprocess [0.83ms]
+
+ 64 pass
+ 0 fail
+ 122 expect() calls
+Ran 64 tests across 1 file. [26.00ms]

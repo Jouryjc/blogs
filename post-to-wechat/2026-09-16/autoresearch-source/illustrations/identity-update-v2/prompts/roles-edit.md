@@ -1,0 +1,9 @@
+Edit the first image (the existing autoresearch three-file roles infographic) using the second image (the user's original 蒸馏小余 avatar) as the authoritative HUMAN CHARACTER IDENTITY reference.
+
+Change ONLY the small human engineer at the TOP LEFT beside program.md. Replace the generic short-haired blue-shirt boy with the SAME recognizable character from the avatar: fluffy/tousled dense BLACK hair with natural spikes, BLACK thick-framed sunglasses with dark lenses, cheerful toothy smile, youthful masculine cartoon face, navy hooded outdoor jacket with broad gray and off-white color-block panels. Preserve distinctive facial proportions, hair silhouette, sunglasses and hood/jacket. The sunglasses are mandatory. Keep a compact seated-at-laptop pose and approximately the same placement/footprint as the original human. It is okay to simplify tiny jacket details for the small size, but keep the gray/off-white blocks and navy hood visible so this reads as the supplied Xiao Yu avatar.
+
+Blend the reference's hand-drawn ink/watercolor character into the current cream paper sketchnote. Do NOT copy the reference's mountain, flags, snowflakes, circular background or “小余” lettering.
+
+Preserve EVERYTHING ELSE exactly: the AI robot in the top right remains a robot; the files, document icons, arrows, all Chinese and English labels, dashed boundary, cards, layout and colors remain unchanged. Keep 1536×1024 and 3:2 landscape. Do not shift program.md or its text. Important relationship invariants: program.md arrow points to the external Agent; the Agent modification arrow points to train.py; the data/evaluation arrow points from prepare.py LEFT to train.py. Keep the instruction-agreement wording “按约定固定” and “固定边界来自指令约定”. Do not add locks, new nodes, or change any technical meaning.
+
+Return a final raster PNG edit, not an SVG or programmatically drawn replacement.

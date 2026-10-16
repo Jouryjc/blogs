@@ -1,0 +1,65 @@
+{
+  "verified_at": "2026-10-11T13:15:35.839797+00:00",
+  "success": true,
+  "browser": "Google Chrome headless through Playwright",
+  "html": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-11/llm-agent-control-loop/doocs-wechat-rendered.html",
+  "viewport": {
+    "width": 430,
+    "height": 920
+  },
+  "checks": {
+    "viewport_430px": true,
+    "no_document_overflow": true,
+    "no_body_overflow": true,
+    "no_overflowing_content_elements": true,
+    "three_inline_images": true,
+    "all_inline_images_loaded": true,
+    "no_placeholders": true
+  },
+  "metrics": {
+    "viewport_width": 430,
+    "document_scroll_width": 430,
+    "body_scroll_width": 430,
+    "content_width": 382,
+    "page_height": 7504,
+    "overflowing_elements": [],
+    "inline_images": [
+      {
+        "src": "imgs/memory-three-jobs.png",
+        "alt": "记忆分别回答三个问题",
+        "loaded": true,
+        "natural_width": 1536,
+        "natural_height": 1024,
+        "rendered_width": 366,
+        "rendered_height": 244
+      },
+      {
+        "src": "imgs/loop-result-gate.png",
+        "alt": "下一步跟着结果走",
+        "loaded": true,
+        "natural_width": 1536,
+        "natural_height": 1024,
+        "rendered_width": 366,
+        "rendered_height": 244
+      },
+      {
+        "src": "imgs/multi-agent-handoff.png",
+        "alt": "拆分任务，也要交接证据",
+        "loaded": true,
+        "natural_width": 1536,
+        "natural_height": 1024,
+        "rendered_width": 366,
+        "rendered_height": 244
+      }
+    ],
+    "unresolved_placeholders": false
+  },
+  "screenshots": [
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-11/llm-agent-control-loop/research/mobile-first-screen.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-11/llm-agent-control-loop/research/mobile-full.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-11/llm-agent-control-loop/research/mobile-image-1.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-11/llm-agent-control-loop/research/mobile-image-2.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-11/llm-agent-control-loop/research/mobile-image-3.png"
+  ],
+  "visual_review": "Screenshots require visual inspection before delivery."
+}

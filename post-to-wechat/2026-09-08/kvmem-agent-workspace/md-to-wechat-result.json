@@ -1,0 +1,20 @@
+{
+  "title": "Agent 压缩丢了细节，KVMem 把旧上下文存成 KV",
+  "author": "蒸馏小余",
+  "summary": "历史超过上下文窗口后，摘要可能漏细节，检索原文又要重新计算。KVMem 把已处理历史存成 KV，按需调回。拆解百万 token 工作区的机制、实验边界和接入代价。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-mq0GPg/temp-article.html",
+  "contentImages": [
+    {
+      "alt": "",
+      "originalPath": "illustrations/kvmem-agent-workspace/01-workspace-capacity.png",
+      "placeholder": "WECHATIMGPH_1",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-08/kvmem-agent-workspace/illustrations/kvmem-agent-workspace/01-workspace-capacity.png"
+    },
+    {
+      "alt": "",
+      "originalPath": "illustrations/kvmem-agent-workspace/02-kv-recall.png",
+      "placeholder": "WECHATIMGPH_2",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-08/kvmem-agent-workspace/illustrations/kvmem-agent-workspace/02-kv-recall.png"
+    }
+  ]
+}

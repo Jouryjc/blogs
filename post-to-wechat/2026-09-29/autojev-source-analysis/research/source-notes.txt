@@ -1,0 +1,23 @@
+AutoJev source review, 2026-09-29
+Repository: https://github.com/thinkany-ai/autojev
+Pinned main: 3676133e7337227f69a467a68e8f722463a254f2 (2026-09-28T12:00:04Z)
+Package version: 0.1.2. Author: ThinkAny, LLC. Project calls itself early development.
+
+Main reader decision: A local gateway can centralize provider config and routing for several agents, but evaluation must cover request semantics, streaming failure, local trust, and config restoration, not only the model selection score.
+
+Confirmed from source:
+- lib.rs:758-799 loads the app and services; proxy.rs:50-80 binds 127.0.0.1 and exposes Chat, Responses, Messages (plus Gemini bridge).
+- agents.rs:150-201 writes Codex's Responses provider and catalog, disables hosted web search; agents.rs:208-267 writes Claude settings; ownership.rs:153-193 reverts only unchanged injected values, preserving later edits.
+- proxy.rs:211-255 bounds multi-candidate retry; :262-320 filters cooldown and preflights real request protocol conversion; :321-368 session lookup and selection; :369-501 converts request, attaches provider credentials, forwards and converts response.
+- proxy.rs:533-622 derives approximate tokens/capability flags and local latest-user-text classifier; router.rs:374-483 locally scores task complexity from keywords and metadata.
+- router.rs:121-192 chooses direct model or named route; :143-161 speed preference selects from local measurements; :244-269 calls Jev only in eligible modes and falls back on invalid/low confidence; :273-300 cost preference makes final local estimated-price comparison and keeps incumbent without >20% confirmed saving.
+- router.rs:636-719 sends task features and candidate price/performance/capability metadata to Jev, not raw prompt; :760-789 validates candidate ID and confidence.
+- protocol/request.rs:364-375 native protocol changes only model; cross-protocol conversion has explicit exclusions, while namespace tools are flattened as hash aliases in :10-51. protocol/stream.rs has SSE limits and bridging.
+- resilience.rs:21-32 defaults max 4 attempts, threshold 3, cooldown 30 seconds; :169-214 retryable statuses/circuit handling. Streaming output already begun is not replayed if it fails.
+- config.rs:253-268 protects Unix directory 0700 and DB 0600, but secrets are plaintext in credentials table :323-339, :381-392.
+- proxy.rs:50-80 has no HTTP auth middleware; traffic.rs:79-89 says local placeholder keys are for agent identification, not auth. Localhost is a host trust boundary, not application-level authentication.
+- proxy.rs:328-355 session cache has 4096-entry full clear and selection outside lock; simultaneous cold requests may choose different models. Static source inference; no live benchmark.
+- lib.rs:697-716 validates provider HTTP URLs by string prefix, not parsed loopback host. Avoid claiming an incident; custom endpoint deserves manual validation.
+- docs/model-speed-routing.md and docs/protocol-conversion.md explain stated capability limits, but current code overrides some stale doc phrasing. Use pinned source for current behavior.
+
+Verification limit: static review of pinned code and repository tests. No paid provider, live Jev, desktop restart, or real Codex/Claude end-to-end session was executed.

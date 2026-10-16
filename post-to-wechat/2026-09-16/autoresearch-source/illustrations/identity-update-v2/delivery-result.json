@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "old_draft_status": "draft/get returned 40007; no matching draft found across all 52 drafts",
+  "previous_media_id": "GHixSPLvYVluGTAOLz6FeYCDtMzqx1XPGvQd9MNg84MqgNDnyT6l9qy5P_EK7e4y",
+  "new_media_id": "GHixSPLvYVluGTAOLz6FeU98OsPyfBnLF10_zFQn8qExoN6I8t3l6CrnJwh65V97",
+  "changed_assets": {
+    "new_cover_confirmed": true,
+    "new_roles_image_confirmed": true
+  },
+  "route": "sg-2c4g-reality",
+  "scope": "cover and first inline diagram human character replacement"
+}

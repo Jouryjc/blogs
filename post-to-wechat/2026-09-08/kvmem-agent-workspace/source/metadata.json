@@ -1,0 +1,18 @@
+{
+  "id": "2609.04852",
+  "version": "v1",
+  "title": "KVMem: Virtualizing Million-Token Agent Workspaces on a Consumer GPU",
+  "authors": [
+    "Di Chai",
+    "Leye Wang",
+    "Zeshen Su",
+    "Zhiguo Xia",
+    "Zhihang Yu"
+  ],
+  "submitted": "2026-09-04T08:09:59Z",
+  "category": "cs.LG",
+  "url": "https://arxiv.org/abs/2609.04852",
+  "html": "https://arxiv.org/html/2609.04852v1",
+  "code": "https://github.com/kvmem/kvmem-qw3",
+  "fetched_at": "2026-09-08"
+}

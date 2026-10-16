@@ -1,0 +1,9 @@
+{
+  "articleType": "news",
+  "title": "让 Agent 自己改代码做实验：autoresearch 源码拆解",
+  "author": "蒸馏小余",
+  "digest": "读懂 autoresearch 的三个文件：外部编码 Agent 怎样修改训练代码、比较验证分数，再用 Git 保留改进、回退失败。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-7ru5tq/temp-article.html",
+  "contentLength": 28655,
+  "placeholderImageCount": 2
+}

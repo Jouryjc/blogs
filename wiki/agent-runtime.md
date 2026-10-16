@@ -11,6 +11,16 @@ tags:
 
 ## 文章
 
+- [[llm-agent-control-loop|Agent 任务跑不完，先把记忆、工具和验收接成闭环]] · 2026-10-11
+- [[autojev-source-analysis|Agent 接多个模型，先把路由、协议和回退接稳：AutoJev 源码拆解]] · 见 [[agent-design]] / [[agent-safety]]
+
+- [[autoresearch-source|让 Agent 自己改代码做实验：autoresearch 源码拆解]] · 见 [[agent-design]]
+
+- [[gavel-native-skill-routing|Agent 选不准 Skill？Gavel 把路由搬出主上下文]] · 2026-09-16
+
+- [[kv-cache-engineering|KV Cache 越用越大：12 类优化分别省在哪里]] · 见 [[prompt-caching]]
+
+- [[kvmem-agent-workspace|Agent 压缩丢了细节，KVMem 把旧上下文存成 KV]] · 见 [[agent-memory]] / [[context-engineering]] / [[prompt-caching]]
 - [[post-to-wechat/2026-09-04/gpt-6-astra/gpt-6-astra|GPT‑6 Astra学会边等边干]] · 见 [[ai-industry]]
 - [[post-to-wechat/2026-09-02/cross-model-kv-sharing/cross-model-kv-sharing|模型切换别再重算长上下文：KV Cache 开始跨模型接力]] · 见 [[prompt-caching]] / [[context-engineering]]
 - [[post-to-wechat/2026-08-30/webmcp-browser-tools/webmcp-browser-tools|别再让 Agent 猜按钮：WebMCP 把网页能力变成工具]] · 见 [[agent-design]]
@@ -46,6 +56,13 @@ tags:
 
 ## 原始素材
 
+- [[maarten-llm-agents-20250317|Maarten：A Visual Guide to LLM Agents（原文）]] · 解读 [[llm-agent-control-loop]]
+- [[autoresearch-228791f-source|autoresearch 源码事实与写作依据（228791f）]] · 见 [[agent-design]]
+
+- [[gavel-2609-15982|Gavel 论文与原文存档]]
+
+- [[post-to-wechat/2026-09-08/kvmem-agent-workspace/source/research-notes|KVMem 机制、实验边界与发布研究笔记]] · 解读 [[kvmem-agent-workspace]]
+- [[kvmem-2609-04852|KVMem：消费级 GPU 上的百万 token Agent 工作区（论文原文）]] · 解读 [[kvmem-agent-workspace]]
 - [[post-to-wechat/2026-09-02/cross-model-kv-sharing/source/paper-source|跨模型 KV 共享论文事实快照]] · 见 [[prompt-caching]] / [[context-engineering]]
 - [[post-to-wechat/2026-09-02/cross-model-kv-sharing/source/research-notes|跨模型 KV 共享工程解读研究笔记]] · 见 [[prompt-caching]] / [[context-engineering]]
 - [[x-to-markdown/akshay_pachaar/2093452397402317239/webmcp-clearly-explained|Akshay: WebMCP Clearly Explained (X Article)]] · 见 [[agent-design]]

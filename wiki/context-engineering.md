@@ -11,6 +11,9 @@ tags:
 
 ## 文章
 
+- [[gavel-native-skill-routing|Agent 选不准 Skill？Gavel 把路由搬出主上下文]] · 2026-09-16
+
+- [[kvmem-agent-workspace|Agent 压缩丢了细节，KVMem 把旧上下文存成 KV]] · 见 [[agent-memory]] / [[prompt-caching]] / [[agent-runtime]]
 - [[post-to-wechat/2026-09-02/cross-model-kv-sharing/cross-model-kv-sharing|模型切换别再重算长上下文：KV Cache 开始跨模型接力]] · 见 [[agent-runtime]] / [[prompt-caching]]
 - [[post-to-wechat/2026-08-30/llm-cache-four-layers/llm-cache-four-layers|同样叫 Cache：前三层失效会变贵，最后一层命中却可能答错]] · 见 [[agent-runtime]] / [[prompt-caching]] / [[rag]]
 - [[post-to-wechat/2026-08-22/codex-harness/codex-harness|别只盯着模型：Codex 难抄的是这套 Harness]] · 见 [[agent-runtime]] / [[agent-design]]
@@ -30,6 +33,10 @@ tags:
 
 ## 原始素材
 
+- [[gavel-2609-15982|Gavel 论文与原文存档]]
+
+- [[post-to-wechat/2026-09-08/kvmem-agent-workspace/source/research-notes|KVMem 机制、实验边界与发布研究笔记]] · 解读 [[kvmem-agent-workspace]]
+- [[kvmem-2609-04852|KVMem：消费级 GPU 上的百万 token Agent 工作区（论文原文）]] · 解读 [[kvmem-agent-workspace]]
 - [[post-to-wechat/2026-09-02/cross-model-kv-sharing/source/paper-source|跨模型 KV 共享论文事实快照]] · 见 [[agent-runtime]] / [[prompt-caching]]
 - [[post-to-wechat/2026-09-02/cross-model-kv-sharing/source/research-notes|跨模型 KV 共享工程解读研究笔记]] · 见 [[agent-runtime]] / [[prompt-caching]]
 - [[x-to-markdown/avichawla/2093265776266637739/kv-prefix-prompt-and-semantic-caching-in-llms-clearly-exp|Avi：KV、Prefix、Prompt 与 Semantic Cache（X Article）]] · 见 [[agent-runtime]] / [[prompt-caching]] / [[rag]]
@@ -58,3 +65,9 @@ tags:
 ## 相关主题
 
 [[claude-code]] · [[prompt-caching]] · [[rag]] · [[agent-memory]]
+
+## Uber 软件工厂降本实践
+
+- [[uber-agent-cost|Uber 的 Agent 降本方法：先找出白花的 Token]] · 中文编译摘要与工程解读，2026-09-09
+- [[uber-software-factory-20260827|Uber 官方来源索引]]
+- [[running-a-software-factory-efficiently-at-uber-scale|Uber Engineering：软件工厂效率实践原文]]

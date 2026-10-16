@@ -1,0 +1,48 @@
+{
+  "documentWidth": 430,
+  "h2Count": 6,
+  "horizontalOverflow": false,
+  "images": [
+    {
+      "loaded": true,
+      "naturalHeight": 819,
+      "naturalWidth": 1920,
+      "src": "imgs/article-cover.png",
+      "width": 394
+    },
+    {
+      "loaded": true,
+      "naturalHeight": 992,
+      "naturalWidth": 1586,
+      "src": "imgs/01-vector-card.png",
+      "width": 377.984375
+    },
+    {
+      "loaded": true,
+      "naturalHeight": 992,
+      "naturalWidth": 1586,
+      "src": "imgs/02-vector-map.png",
+      "width": 377.984375
+    },
+    {
+      "loaded": true,
+      "naturalHeight": 992,
+      "naturalWidth": 1586,
+      "src": "imgs/03-ai-embedding.png",
+      "width": 377.984375
+    }
+  ],
+  "overflowElements": [],
+  "placeholders": false,
+  "viewportWidth": 430,
+  "standalone_html_all_images_embedded": true,
+  "standalone_html_image_count": 4,
+  "standalone_html_no_overflow": true,
+  "reviewed_images": [
+    "01-vector-card.png",
+    "02-vector-map.png",
+    "03-ai-embedding.png",
+    "article-cover.png"
+  ],
+  "visual_verdict": "标题、主标签和主要数字可辨认；图2位置与距离正确；方形封面保留中心主内容"
+}

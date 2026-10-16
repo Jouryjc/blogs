@@ -1,0 +1,19 @@
+{
+  "path": "post-to-wechat/2026-09-16/gavel-native-skill-routing/gavel-native-skill-routing.md",
+  "title": "Agent 选不准 Skill？Gavel 把路由搬出主上下文",
+  "chinese_chars_excluding_code": 2441,
+  "paragraph_count": 51,
+  "heading_count_h2_to_h4": 6,
+  "link_count": 3,
+  "image_count": 0,
+  "code_block_count": 0,
+  "cta_keyword_hits": [],
+  "ai_smell_hits": [
+    "核心",
+    "真正"
+  ],
+  "warnings": [
+    "CTA/follow-conversion signals are weak.",
+    "No images found; WeChat technical articles often need at least one visual anchor."
+  ]
+}

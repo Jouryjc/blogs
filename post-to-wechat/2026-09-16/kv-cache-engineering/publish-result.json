@@ -1,0 +1,15 @@
+{
+  "success": false,
+  "stage": "access_token",
+  "draft_created": false,
+  "media_id": null,
+  "errcode": 40164,
+  "reason": "Outbound IP not in WeChat API allowlist",
+  "default_api_egress": "104.251.232.224",
+  "direct_api_egress": "121.32.254.149",
+  "local_draft": "article-anti-ai.md",
+  "local_preview": "doocs-wechat-rendered.html",
+  "dry_run": "passed",
+  "mobile_430px": "passed",
+  "next_step": "Add default API egress 104.251.232.224 to official account IP allowlist, then rerun the API publishing command and verify draft/get."
+}

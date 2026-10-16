@@ -1,0 +1,11 @@
+{
+  "tested_at": "2026-09-29",
+  "browser": "Google Chrome headless",
+  "content_width_css_px": 430,
+  "body_scroll_width_css_px": 430,
+  "overflowing_elements": 0,
+  "inline_images_loaded": 2,
+  "inline_images_natural_width_px": [1513, 1513],
+  "inline_images_rendered_width_css_px": [366, 366],
+  "notes": "Local Doocs-compatible HTML preview constrained to a 430px body; first screen visually inspected. Chrome headless macOS enforces a 500px viewport minimum, so CSS constrained the content to 430px for this check."
+}

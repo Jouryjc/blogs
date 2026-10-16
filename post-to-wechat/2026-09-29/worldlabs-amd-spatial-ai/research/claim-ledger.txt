@@ -1,0 +1,25 @@
+Checked 2026-09-29 (Asia/Singapore). Primary sources only.
+
+1. Fei-Fei Li X post and Substack, To Seek a Newer World:
+   https://x.com/drfeifei/status/2104664403681632453
+   https://drfeifei.substack.com/p/worldlabs-joining-amd
+   Author announces World Labs joining AMD; says cooperation began with AMD GPU training and inference optimization. Frames motive as scaling research and proximity to hardware. Her claims that Atlas essentially solves sparse reconstruction are attributed to her, not independent verification.
+
+2. AMD newsroom, 2026-09-28:
+   https://newsroom.amd.com/news/amd-acquire-world-labs/
+   Definitive agreement to acquire World Labs; all-stock transaction approximately USD 8.2 billion; expected close by end 2026, subject to regulatory approvals and customary conditions. After close, Li will be EVP and Chief Scientist reporting to Lisa Su. AMD says model expertise will inform future technology roadmaps. Do not present close or future benefit as completed fact.
+
+3. World Labs announcement, 2026-09-28:
+   https://www.worldlabs.ai/blog/amd-announcement
+   Confirms signed definitive agreement and GPU collaboration. Li, Justin Johnson, and Ben Mildenhall expected to continue leading World Labs team. Pledges end-to-end open ecosystem and widely accessible open models. No weight release date, license, or product disposition given.
+
+4. World Labs Atlas technical post, 2026-09-01:
+   https://www.worldlabs.ai/blog/atlas
+   Multimodal autoregressive diffusion transformer, shared spatial context using text/images/camera poses/depth. Camera-controlled image/video generation, sparse reconstruction, point clouds and 3D Gaussian splats, space-time simulation. Benchmarks are company results. Unobserved areas are plausibly imagined; not exact measurements. Atlas is in early access with select partners.
+
+5. Prior collaboration and API:
+   https://www.amd.com/en/ventures/insights/investing-in-world-labs.html
+   https://www.worldlabs.ai/blog/announcing-the-world-api
+   AMD investment and Instinct GPU collaboration predate agreement. World API for Marble was publicly announced in January 2026. This does not establish Atlas API general availability.
+
+Editorial inference: Close model/GPU/software collaboration may help identify and optimize actual multimodal training and inference bottlenecks. No published quantified benefit, new chip specification, or schedule is established by announcement.

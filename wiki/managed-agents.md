@@ -29,3 +29,9 @@ Anthropic 把 Agent 从"一段提示词 + 一层脚本"做成了托管运行时�
 ## 相关主题
 
 [[rag]] · [[agent-runtime]] · [[claude-code]] · [[agent-design]]
+
+## Uber 软件工厂降本实践
+
+- [[uber-agent-cost|Uber 的 Agent 降本方法：先找出白花的 Token]] · 中文编译摘要与工程解读，2026-09-09
+- [[uber-software-factory-20260827|Uber 官方来源索引]]
+- [[running-a-software-factory-efficiently-at-uber-scale|Uber Engineering：软件工厂效率实践原文]]

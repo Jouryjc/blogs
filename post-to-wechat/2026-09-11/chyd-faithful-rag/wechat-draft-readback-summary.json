@@ -1,0 +1,49 @@
+{
+  "success": true,
+  "media_id": "GHixSPLvYVluGTAOLz6FefPmZipt8JfA2pUiYM-qGwVjdVy0pi3fuC8ohFZG8KEV",
+  "article_count": 1,
+  "title": "RAG 引用也会编：CHyD 把原文约束写进解码",
+  "author": "蒸馏小余",
+  "digest": "RAG 找对资料，也可能把引用改写错。CHyD 在摘录阶段限制可生成的 token，让引文沿原文连续片段输出。拆解机制、实验结果，以及引用忠实仍不等于回答正确的边界。",
+  "article_type": "news",
+  "thumb_media_id_present": true,
+  "thumb_url_present": true,
+  "inline_img_tag_count": 2,
+  "wechat_image_url_count": 2,
+  "content_length": 18413,
+  "placeholder_count": 0,
+  "primary_color_count": 25,
+  "legacy_color_count": 0,
+  "need_open_comment": 1,
+  "only_fans_can_comment": 0,
+  "has_chyd": true,
+  "has_efa": true,
+  "has_37_1": true,
+  "has_99_2": true,
+  "has_em_counterexample": true,
+  "has_latency": true,
+  "has_trigger_boundary": true,
+  "has_dataset_boundary": true,
+  "reachable_asset_count": 3,
+  "total_asset_count": 3,
+  "assets": [
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9qYF5fqiaIXia4chUMPicZ83ejqqUx2nh4rEZYU9jbNnJ8yBNJlEwMRQbiarOsibG6qr3HBhMSk2JuB7InyD85dqX8SDJsCPct6ibXCk/0?wx_fmt=jpeg",
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "transport_ok": true
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9qTDCfVdFM5vb6PZjTOPhBa54N73TzYSHpCXgWLgXGgVuR8xIrtWaMxFjBaq5Tp3TOFUAjhCagCicO992nIMuCXpxQU5gQiaicSds/640?from=appmsg",
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "transport_ok": true
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9qDbjkyic43CEobKHm1dAmuqdW6rSAMAYicz1pUlutkBviawtqvSO5r6noh3UvXTjDDVlODwyl6OelsH2GtPWoNvo3SbG2QicWL3ZI/640?from=appmsg",
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "transport_ok": true
+    }
+  ]
+}

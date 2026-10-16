@@ -1,0 +1,11 @@
+[wechat-api] Theme: grace, color: #0F4C81, citeStatus: true
+[wechat-api] Rendering markdown with placeholders via md-to-wechat: grace, color: #0F4C81, citeStatus: true
+[wechat-api] HTML generated: /var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-e6CiQD/temp-article.html
+[wechat-api] Placeholder images: 1
+[wechat-api] Title: KV Cache 越用越大：12 类优化分别省在哪里
+[wechat-api] Author: 蒸馏小余
+[wechat-api] Digest: 保留原文 12 类 KV Cache 优化方法，分清容量、读取、分配与搬运，以及训练依赖和质量代价。...
+[wechat-api] Type: news
+[wechat-api] Credentials source: ~/.baoyu-skills/.env
+[wechat-api] Fetching access token...
+Error: Access token error 40164: invalid ip 104.251.232.224 ipv6 ::ffff:104.251.232.224, not in whitelist rid: 6aa9dd87-03221c01-425a8dd0

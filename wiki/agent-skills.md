@@ -11,6 +11,10 @@ tags:
 
 ## 文章
 
+- [[portable-skills-agentic-rag|RAG 维护太重？Airbnb 用 Skill 简化客服流程]] · 2026-10-15
+
+- [[gavel-native-skill-routing|Agent 选不准 Skill？Gavel 把路由搬出主上下文]] · 2026-09-16
+
 - [[post-to-wechat/2026-07-01/claude-code-from-scratch/article|别硬啃 50 万行源码：先读这本 Claude Code 小书]] · 见 [[claude-code]] / [[agent-runtime]] / [[context-engineering]]
 - [[wechat-drafts/2026-06-30-multi-agent-skills-management/article|多 Agent 最大坑不在数量，而在 Skill 边界]]〔草稿〕· 见 [[managed-agents]] / [[agent-design]]
 - [[post-to-wechat/2026-06-25/skill-hidden-configs/article|Skill 老是不听话？先看这 5 个冷门配置]] · 见 [[agent-runtime]] / [[context-engineering]]
@@ -25,6 +29,11 @@ tags:
 - [[agent-skills-engineering-workflow.xiaoyu|Agent Skills 工程化工作流(蒸馏小余版)]]
 
 ## 原始素材
+
+- [[portable-skills-2610-14428|Portable Skills：Airbnb 客服 Agentic RAG 论文原文]] · arXiv:2610.14428
+- [[post-to-wechat/2026-10-15/portable-skills-agentic-rag/research-notes|Portable Skills Agentic RAG 研究笔记]]
+
+- [[gavel-2609-15982|Gavel 论文与原文存档]]
 
 - [[post-to-wechat/2026-07-01/claude-code-from-scratch/research-notes|Claude Code From Scratch 研究笔记]] · 见 [[claude-code]] / [[agent-runtime]] / [[context-engineering]]
 - [[post-to-wechat/2026-06-25/skill-hidden-configs/research-notes|Skill 冷门配置研究笔记]] · 见 [[agent-runtime]] / [[context-engineering]]

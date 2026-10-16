@@ -1,0 +1,19 @@
+[wechat-api] Theme: grace, color: #0F4C81, citeStatus: true
+[wechat-api] Rendering markdown with placeholders via md-to-wechat: grace, color: #0F4C81, citeStatus: true
+[wechat-api] HTML generated: /var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-bQ2NQK/temp-article.html
+[wechat-api] Placeholder images: 2
+[wechat-api] Title: Agent 的小判断交给 Jev，先从影子模式试起
+[wechat-api] Author: 蒸馏小余
+[wechat-api] Digest: Jev 用固定选项和概率处理 Agent 工作流里的路由、分类与风险判断。看清类型安全和判断正确的边...
+[wechat-api] Type: news
+[wechat-api] Credentials source: ~/.baoyu-skills/.env
+[wechat-api] Fetching access token...
+[wechat-api] Uploading body images...
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-23/jev-agent-shadow-test/imgs/jev-decision-flow.png
+[wechat-api] Processed jev-decision-flow.png for body upload: compressed 1.64MB source below 1MB, encoded as JPEG (82 quality)
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-23/jev-agent-shadow-test/imgs/jev-shadow-rollout.png
+[wechat-api] Processed jev-shadow-rollout.png for body upload: compressed 1.54MB source below 1MB, encoded as JPEG (82 quality)
+[wechat-api] Uploading cover: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-23/jev-agent-shadow-test/imgs/article-cover.png
+[wechat-api] Cover uploaded successfully, media_id: GHixSPLvYVluGTAOLz6FeePZBdibt0nVFROQXwb8Uvk-O9owe_Wy6JtrAiK475o9
+[wechat-api] Publishing to draft...
+[wechat-api] Published successfully! media_id: GHixSPLvYVluGTAOLz6FefPdhe88F01a-UOQPp3F6on6C2InX5LHF4sJhOjjq356

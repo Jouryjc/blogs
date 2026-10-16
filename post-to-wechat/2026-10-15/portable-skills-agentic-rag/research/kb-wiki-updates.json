@@ -1,0 +1,27 @@
+{
+  "wiki/rag.md": {
+    "sha256_before": "ce7874377912a6a49207cc545c6e41af24deb860a789dd66c16b195bfa406575",
+    "sha256_after": "e7d1519e0ab4f51a452606679846be1acbff328b60cc8c5a4bc76cef1cb6704a",
+    "added_lines": [
+      "- [[portable-skills-agentic-rag|RAG 维护太重？Airbnb 用 Skill 简化客服流程]] · 2026-10-15",
+      "- [[portable-skills-2610-14428|Portable Skills：Airbnb 客服 Agentic RAG 论文原文]] · arXiv:2610.14428",
+      "- [[post-to-wechat/2026-10-15/portable-skills-agentic-rag/research-notes|Portable Skills Agentic RAG 研究笔记]]"
+    ]
+  },
+  "wiki/agent-skills.md": {
+    "sha256_before": "26af43721037e3e398cdc852688b3daa522b4f7630ccad64725160e14670cff6",
+    "sha256_after": "704360ff36e84ce49569c240b2e28d1986d1fc614b0c4b1823ff4ee79058b08e",
+    "added_lines": [
+      "- [[portable-skills-agentic-rag|RAG 维护太重？Airbnb 用 Skill 简化客服流程]] · 2026-10-15",
+      "- [[portable-skills-2610-14428|Portable Skills：Airbnb 客服 Agentic RAG 论文原文]] · arXiv:2610.14428",
+      "- [[post-to-wechat/2026-10-15/portable-skills-agentic-rag/research-notes|Portable Skills Agentic RAG 研究笔记]]"
+    ]
+  },
+  "wiki/INDEX.md": {
+    "sha256_before": "b3f94622522e36b1dd306cea440665ee99ef6ddedb378f6c7f7a07ddd3016376",
+    "sha256_after": "695ce7da335e6cdc76f54e8f53c8bbe17222455a701496be6858341054739ea5",
+    "added_lines": [
+      "- [[portable-skills-agentic-rag|RAG 维护太重？Airbnb 用 Skill 简化客服流程]] · 2026-10-15 · [[portable-skills-2610-14428|Portable Skills：Airbnb 客服 Agentic RAG 论文原文]]"
+    ]
+  }
+}

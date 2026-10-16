@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "images": [
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-16/autoresearch-source/imgs/article-cover-xiaoyu-v2.png"
+  ],
+  "width": 1922,
+  "height": 818,
+  "aspect_ratio": 2.3496332518,
+  "generation_method": "native image_gen tool, identity-preserving edit",
+  "source_image": "/Users/yjcjour/.codex/generated_images/01a0a7c7-474c-7f90-92bc-0f1ac82b8057/exec-1de1c26e-1b20-4c86-bea7-969cbeab9950.png",
+  "prompt_file": "prompts/cover-edit.md",
+  "edit_target": "../../imgs/article-cover.png",
+  "identity_reference": "reference-avatar.png",
+  "visual_qa": {
+    "checked_with_view_image": true,
+    "identity_features_preserved": [
+      "fluffy black hair",
+      "thick black sunglasses with dark lenses",
+      "cheerful toothy smile",
+      "navy hooded jacket with gray and off-white color-block panels"
+    ],
+    "human_position": "left wing seated behind existing laptop",
+    "text_legible_and_unchanged": true,
+    "headline": ["让 Agent", "自己做实验"],
+    "workflow": ["改代码", "跑实验", "看结果"],
+    "other_text": ["autoresearch", "源码拆解"],
+    "robot_and_central_layout_visually_preserved": true,
+    "central_square_safe": true,
+    "central_square_x": [552, 1370],
+    "notes": "Reference character replaces the left human while the right robot and central text/workflow retain their prior visual layout. Original cover retained. Dimensions differ by one pixel in width from the original, with the requested 2.35:1 ratio retained."
+  }
+}

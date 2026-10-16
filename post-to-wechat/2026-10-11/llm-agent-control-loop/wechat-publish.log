@@ -1,0 +1,21 @@
+[wechat-api] Theme: grace, color: #0F4C81, citeStatus: true
+[wechat-api] Rendering markdown with placeholders via md-to-wechat: grace, color: #0F4C81, citeStatus: true
+[wechat-api] HTML generated: /var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-WpRmzy/temp-article.html
+[wechat-api] Placeholder images: 3
+[wechat-api] Title: Agent 任务跑不完，先把记忆、工具和验收接成闭环
+[wechat-api] Author: 蒸馏小余
+[wechat-api] Digest: 从记忆、工具、规划到多 Agent 协作，用一个报告任务讲清状态怎么存、结果怎么验、何时值得拆分。...
+[wechat-api] Type: news
+[wechat-api] Credentials source: ~/.baoyu-skills/.env
+[wechat-api] Fetching access token...
+[wechat-api] Uploading body images...
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-11/llm-agent-control-loop/imgs/memory-three-jobs.png
+[wechat-api] Processed memory-three-jobs.png for body upload: compressed 1.69MB source below 1MB, encoded as JPEG (82 quality)
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-11/llm-agent-control-loop/imgs/loop-result-gate.png
+[wechat-api] Processed loop-result-gate.png for body upload: compressed 1.64MB source below 1MB, encoded as JPEG (82 quality)
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-11/llm-agent-control-loop/imgs/multi-agent-handoff.png
+[wechat-api] Processed multi-agent-handoff.png for body upload: compressed 1.81MB source below 1MB, encoded as JPEG (82 quality)
+[wechat-api] Uploading cover: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-11/llm-agent-control-loop/imgs/article-cover.png
+[wechat-api] Cover uploaded successfully, media_id: GHixSPLvYVluGTAOLz6FeVx5Ezlg0DhAC5RTAbV6lmGb40j8d5970FTT_G42jzUS
+[wechat-api] Publishing to draft...
+[wechat-api] Published successfully! media_id: GHixSPLvYVluGTAOLz6FeXxGjYnx674gKHQPP-ZZArq4nnRS5y4ZOxOSfCILupVr

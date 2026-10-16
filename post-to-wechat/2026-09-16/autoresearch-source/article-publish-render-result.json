@@ -1,0 +1,20 @@
+{
+  "title": "让 Agent 自己改代码做实验：autoresearch 源码拆解",
+  "author": "",
+  "summary": "读懂 autoresearch 的三个文件：外部编码 Agent 怎样修改训练代码、比较验证分数，再用 Git 保留改进、回退失败。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-mNx0ZK/temp-article.html",
+  "contentImages": [
+    {
+      "alt": "autoresearch 的三个文件与外部编码 Agent 的分工",
+      "originalPath": "imgs/autoresearch-roles.png",
+      "placeholder": "WECHATIMGPH_1",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-16/autoresearch-source/imgs/autoresearch-roles.png"
+    },
+    {
+      "alt": "autoresearch 从代码修改到训练评估、记录和回退的实验循环",
+      "originalPath": "imgs/autoresearch-loop.png",
+      "placeholder": "WECHATIMGPH_2",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-16/autoresearch-source/imgs/autoresearch-loop.png"
+    }
+  ]
+}

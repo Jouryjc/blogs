@@ -12,6 +12,7 @@ tags:
 
 ## 文章
 
+- [[worldlabs-amd-spatial-ai|李飞飞宣布 World Labs 拟加入 AMD：世界模型要贴近 GPU]] · 见 [[agent-design]]
 - [[post-to-wechat/2026-09-04/gpt-6-astra/gpt-6-astra|GPT‑6 Astra学会边等边干]] · 见 [[agent-runtime]]
 - [[post-to-wechat/2026-08-02/fde-career-guide/article|AI 项目不缺 Demo，缺能把它送进生产的 FDE]] · 见 [[agent-runtime]]
 - [[claude-fable-5-programmers|Claude 5来了，程序员该交出去哪些任务]]
@@ -24,6 +25,7 @@ tags:
 
 ## 原始素材
 
+- [[to-seek-a-newer-world|李飞飞：To Seek a Newer World（X 长文）]]
 - [[post-to-wechat/2026-08-02/fde-career-guide/research-notes|FDE 岗位与转型研究笔记]] · 见 [[agent-runtime]]
 - [[post-to-wechat/2026-06-10/claude-fable-5-programmers/source/research-notes|Claude Fable 5 / Mythos 5 研究笔记]]
 - [[claude-opus-4-7-source-notes|Claude Opus 4.7 资料笔记]]

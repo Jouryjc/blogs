@@ -1,0 +1,14 @@
+{
+  "viewport": 430,
+  "width": 430,
+  "images": [
+    {
+      "ok": true,
+      "width": 1448
+    }
+  ],
+  "h2": 5,
+  "placeholder": false,
+  "horizontal_overflow": false,
+  "cover_center_crop_visual_check": "passed"
+}

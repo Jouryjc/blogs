@@ -23,6 +23,7 @@ related:
   - "[[kv-prefix-prompt-and-semantic-caching-in-llms-clearly-exp]]"
   - "[[post-to-wechat/2026-08-30/llm-cache-four-layers/source/research-notes]]"
   - "[[post-to-wechat/2026-08-21/lmcache-kv-cache/lmcache-kv-cache]]"
+  - "[[uber-agent-cost]]"
 ---
 
 # 同样叫 Cache：前三层失效会变贵，最后一层命中却可能答错

@@ -1,0 +1,19 @@
+[wechat-api] Theme: grace, color: #0F4C81, citeStatus: true
+[wechat-api] Rendering markdown with placeholders via md-to-wechat: grace, color: #0F4C81, citeStatus: true
+[wechat-api] HTML generated: /var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-1Xk3wQ/temp-article.html
+[wechat-api] Placeholder images: 2
+[wechat-api] Title: RAG 引用也会编：CHyD 把原文约束写进解码
+[wechat-api] Author: 蒸馏小余
+[wechat-api] Digest: RAG 找对资料，也可能把引用改写错。CHyD 在摘录阶段限制可生成的 token，让引文沿原文连续...
+[wechat-api] Type: news
+[wechat-api] Credentials source: ~/.baoyu-skills/.env
+[wechat-api] Fetching access token...
+[wechat-api] Uploading body images...
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/chyd-faithful-rag/illustrations/chyd-switch.png
+[wechat-api] Processed chyd-switch.png for body upload: compressed 1.55MB source below 1MB, encoded as JPEG (82 quality)
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/chyd-faithful-rag/illustrations/chyd-boundaries.png
+[wechat-api] Processed chyd-boundaries.png for body upload: compressed 1.54MB source below 1MB, encoded as JPEG (82 quality)
+[wechat-api] Uploading cover: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-11/chyd-faithful-rag/imgs/article-cover.png
+[wechat-api] Cover uploaded successfully, media_id: GHixSPLvYVluGTAOLz6FeX4sFUUzlVLyKxoZDkAmSCoiQrDHvuU-tSLpcUARjoVC
+[wechat-api] Publishing to draft...
+[wechat-api] Published successfully! media_id: GHixSPLvYVluGTAOLz6FefPmZipt8JfA2pUiYM-qGwVjdVy0pi3fuC8ohFZG8KEV

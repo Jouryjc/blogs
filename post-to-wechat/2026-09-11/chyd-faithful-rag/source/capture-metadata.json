@@ -1,0 +1,17 @@
+{
+  "arxiv_id": "2609.10046",
+  "version": "v1",
+  "published": "2026-09-09T11:21:07Z",
+  "retrieved": "2026-09-11",
+  "license": "CC BY 4.0",
+  "urls": [
+    "https://arxiv.org/abs/2609.10046",
+    "https://arxiv.org/html/2609.10046v1",
+    "https://arxiv.org/pdf/2609.10046v1"
+  ],
+  "sha256": {
+    "paper.pdf": "2923b70170f809ea1c915fcba430821de0eea6dca6e9f883fe63203540d23053",
+    "paper.txt": "8021463159738af279fc214cda88ad2ef428b7de5a844ac069adb0bf120f479a",
+    "paper.html": "1772c3881c231d5c7c52306b99ca2c5c1e3ace78d5dd31952baf301e27ab7205"
+  }
+}

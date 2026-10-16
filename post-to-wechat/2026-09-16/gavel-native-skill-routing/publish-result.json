@@ -1,0 +1,11 @@
+{
+  "success": false,
+  "stage": "access_token",
+  "errcode": 40164,
+  "error": "WeChat IP whitelist rejected both available outbound routes",
+  "proxy_outbound_ip": "104.251.232.224",
+  "direct_outbound_ip": "121.32.254.147",
+  "draft_created": false,
+  "retry_after": "User confirms adding direct outbound IP to WeChat whitelist",
+  "checked_at": "2026-09-16T00:09:12.760337+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "changed": [
+    "post-to-wechat/2026-10-15/portable-skills-agentic-rag/portable-skills-agentic-rag.md",
+    "raw/portable-skills-2610-14428.md",
+    "post-to-wechat/2026-10-15/portable-skills-agentic-rag/research-notes.md"
+  ],
+  "unexpected_changes": [],
+  "preexisting_manifest_notes_unchanged": 195,
+  "files": {
+    "post-to-wechat/2026-10-15/portable-skills-agentic-rag/portable-skills-agentic-rag.md": {
+      "sha256_before": "dbbfcad454918d10e2399e5018f270844d6bc7dfb9eb8e3af997c38962aaab2b",
+      "body_sha256_before": "2a4ea8823d4f9270ca9f3210c99ee2397420fc45ca43d0deeb5dc40666e620fe",
+      "frontmatter_before": "---\ntitle: \"RAG 维护太重？Airbnb 用 Skill 简化客服流程\"\nsource: \"https://arxiv.org/abs/2610.14428\"\nsource_author: \"Istok Bako, Bonan Min, Qihong (Tiffany) Shao, Claire Cheng, Yashar Mehdad / Airbnb\"\nwritten_style: \"蒸馏小余 2.0\"\ncreated_at: \"2026-10-15\"\ncoverImage: \"imgs/article-cover.png\"\nsummary: \"Airbnb 把客服检索流程装进 Skill：Wiki 负责找路，原文负责举证，脚本负责验收。拆开 99.2% 与 83.3%，看清轻量方案的条件和代价。\"",
+      "sha256_after": "3f66e2a2b374271d4707e225c9c6a1af0d290d2d0d04c99a6056cfb4aabca2c1",
+      "body_sha256_after": "2a4ea8823d4f9270ca9f3210c99ee2397420fc45ca43d0deeb5dc40666e620fe",
+      "body_unchanged": true
+    },
+    "raw/portable-skills-2610-14428.md": {
+      "sha256_before": "98a1b65d7eafbbcfb0d1dc324c09adb74cbc0d19b6664649fbfe950aab17de2a",
+      "body_sha256_before": "5b3c7236d20c19894cd19ac0e3a338fa3e0e3006bff7670b66218f74a389c43c",
+      "frontmatter_before": "---\ntitle: \"Frustratingly Easy Agentic RAG via Portable Skills: A Case Study in Customer Support\"\nsource: \"https://arxiv.org/html/2610.14428v1\"",
+      "sha256_after": "e829bf4df93d7445b14d5272b552a1cfdbf7a30455daf6e0aa1f3ef4411b68dd",
+      "body_sha256_after": "5b3c7236d20c19894cd19ac0e3a338fa3e0e3006bff7670b66218f74a389c43c",
+      "body_unchanged": true,
+      "raw_tags_only_added": true
+    },
+    "post-to-wechat/2026-10-15/portable-skills-agentic-rag/research-notes.md": {
+      "sha256_before": "5176582ab47b4301aca73aeca91b54966fda762bd221843af78d5a6846825e62",
+      "body_sha256_before": "86ed2aed4d7de5e181a414730b0818e88fc0affe1b6839183bb99924c2635dec",
+      "frontmatter_before": "---\ntitle: \"Portable Skills Agentic RAG 论文研究笔记\"\nsource: \"https://arxiv.org/abs/2610.14428\"\ncreated_at: \"2026-10-15\"",
+      "sha256_after": "9f6a6904411096568e96aa5f8e334e711bd28cb447aaf56b43f2aaf58c37743d",
+      "body_sha256_after": "86ed2aed4d7de5e181a414730b0818e88fc0affe1b6839183bb99924c2635dec",
+      "body_unchanged": true
+    }
+  }
+}

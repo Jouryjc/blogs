@@ -1,0 +1,35 @@
+{
+  "status": "wechat_draft_verified",
+  "canonical_markdown": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-09/uber-agent-cost/article-anti-ai.md",
+  "media_id": "GHixSPLvYVluGTAOLz6Feaeu6r7hLH3Eu26xWXC4TCwI0l5MIV4AcUudaa_Wtiyc",
+  "title": "Uber 的 Agent 降本方法：先找出白花的 Token",
+  "digest": "Uber 的 Agent 周请求量增至原来的 9.4 倍，总 AI 支出自 4 月起相对稳定。拆开账单，从工具调用、缓存和任务评测寻找降本空间。",
+  "content_form": "中文编译摘要与工程解读，非全文翻译",
+  "author": "蒸馏小余",
+  "theme": "grace",
+  "color": "#0F4C81",
+  "local_mobile_qa": {
+    "brokenImages": 0,
+    "doubleBullets": 0,
+    "h2Count": 4,
+    "h3Count": 0,
+    "imageCount": 1,
+    "legacyColorCount": 0,
+    "listMarkers": [
+      "decimal"
+    ],
+    "overflow": 0,
+    "placeholderCount": 0,
+    "primaryColorCount": 12,
+    "scrollWidth": 430,
+    "width": 430
+  },
+  "remote_verification": "wechat-draft-readback-summary.json",
+  "source_images_archived": 16,
+  "published_inline_images": 1,
+  "cover": "imgs/article-cover.png",
+  "kb_new_unclassified": 0,
+  "kb_preexisting_unclassified": 123,
+  "kb_preexisting_unresolved_link": "reports/x-hot-ai-agent-engineering/2026-07-12.md -> wechat-drafts/2026-06-18-skill-self-improvement-loop",
+  "publishing_summary_overridden_via_cli": true
+}

@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-09-23",
+  "default_proxy": "127.0.0.1:7890",
+  "default_proxy_wechat_exit_ip": "211.22.154.61",
+  "default_proxy_token_error": 40164,
+  "dedicated_node": "sg-2c4g-reality",
+  "dedicated_exit_ip": "34.21.201.61",
+  "dedicated_token_request_ok": true,
+  "draft_scan_total": 54,
+  "exact_article_match_before_publish": false,
+  "older_separate_jev_draft_title": "决策节点别再调 LLM 了:RLHF 发明人的新模型只要 100 毫秒",
+  "older_separate_jev_draft_media_id": "GHixSPLvYVluGTAOLz6FeYIDnj3iLzWa9N6yoJsdmw0InyGXTpE9xkNZmI1ChvVb",
+  "new_media_id": "GHixSPLvYVluGTAOLz6FefPdhe88F01a-UOQPp3F6on6C2InX5LHF4sJhOjjq356",
+  "same_media_id_draft_get_verified": true,
+  "asset_http_200_count": 3,
+  "global_clash_config_modified": false,
+  "proxy_scope": "Temporary single-node Mihomo for this publish and readback only",
+  "temporary_proxy_stopped": true,
+  "temporary_config_deleted": true,
+  "temporary_port_closed": true
+}

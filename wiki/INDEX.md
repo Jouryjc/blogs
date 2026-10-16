@@ -27,6 +27,30 @@ tags:
 
 ## 🆕 最近文章
 
+- [[portable-skills-agentic-rag|RAG 维护太重？Airbnb 用 Skill 简化客服流程]] · 2026-10-15 · [[portable-skills-2610-14428|Portable Skills：Airbnb 客服 Agentic RAG 论文原文]]
+
+- [[llm-agent-control-loop|Agent 任务跑不完，先把记忆、工具和验收接成闭环]] · 2026-10-11
+
+- [[autojev-source-analysis|Agent 接多个模型，先把路由、协议和回退接稳：AutoJev 源码拆解]] · 2026-09-29
+
+- [[worldlabs-amd-spatial-ai|李飞飞宣布 World Labs 拟加入 AMD：世界模型要贴近 GPU]] · 2026-09-29
+
+- [[jev-agent-shadow-test|Agent 的小判断交给 Jev，先从影子模式试起]] · 2026-09-23
+
+- [[post-to-wechat/2026-09-19/jev-system-one-model/jev-system-one-model|决策节点别再调 LLM 了：RLHF 发明人的新模型只要 100 毫秒]] · 2026-09-19
+
+- [[autoresearch-source|让 Agent 自己改代码做实验：autoresearch 源码拆解]] · 2026-09-16
+
+- [[gavel-native-skill-routing|Agent 选不准 Skill？Gavel 把路由搬出主上下文]] · 2026-09-16
+
+- [[kv-cache-engineering|KV Cache 越用越大：12 类优化分别省在哪里]] · 2026-09-16
+
+- [[chyd-faithful-rag|RAG 引用也会编：CHyD 把原文约束写进解码]] · 2026-09-11
+
+- [[vector-movie-guide|AI 怎么算出「像不像」？从选电影认识向量]] · 2026-09-11
+
+- [[uber-agent-cost|Uber 的 Agent 降本方法：先找出白花的 Token]] · 2026-09-09
+- [[kvmem-agent-workspace|Agent 压缩丢了细节，KVMem 把旧上下文存成 KV]] · 2026-09-08
 - [[post-to-wechat/2026-09-04/gpt-6-astra/gpt-6-astra|GPT‑6 Astra学会边等边干]] · 2026-09-04
 - [[post-to-wechat/2026-09-02/cross-model-kv-sharing/cross-model-kv-sharing|模型切换别再重算长上下文：KV Cache 开始跨模型接力]] · 2026-09-02
 - [[post-to-wechat/2026-08-30/webmcp-browser-tools/webmcp-browser-tools|别再让 Agent 猜按钮：WebMCP 把网页能力变成工具]] · 2026-08-30

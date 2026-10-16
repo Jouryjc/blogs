@@ -18,6 +18,7 @@ moc:
   - "[[agent-design]]"
 related:
   - "[[post-to-wechat/2026-07-30/backend-context-engineering/research-notes]]"
+  - "[[uber-agent-cost]]"
 ---
 
 # Claude Code 越聪明越烧钱？先检查后端有没有让它猜

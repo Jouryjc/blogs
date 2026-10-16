@@ -1,0 +1,8 @@
+[wechat-api] Using HTML file: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-16/gavel-native-skill-routing/doocs-wechat-rendered.html
+[wechat-api] Title: Agent 选不准 Skill？Gavel 把路由搬出主上下文
+[wechat-api] Author: 蒸馏小余
+[wechat-api] Digest: 技能库变大后，光改 description 还不够。Gavel 从冻结模型的中间状态提取路由信号，先...
+[wechat-api] Type: news
+[wechat-api] Credentials source: ~/.baoyu-skills/.env
+[wechat-api] Fetching access token...
+Error: Access token error 40164: invalid ip 104.251.232.224 ipv6 ::ffff:104.251.232.224, not in whitelist rid: 6aa9dda0-4796bdaf-66e0ad8a

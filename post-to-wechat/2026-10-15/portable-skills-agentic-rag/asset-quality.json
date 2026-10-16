@@ -1,0 +1,73 @@
+{
+  "nativeGenerationPath": "/Users/yjcjour/.codex/skills/codex-image-gen/scripts/generate-image-with-codex.mjs",
+  "modelOverrideProvided": false,
+  "images": [
+    {
+      "name": "navigation",
+      "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-15/portable-skills-agentic-rag/imgs/navigation.png",
+      "width": 1672,
+      "height": 941,
+      "actualRatio": 1.7768331562167907,
+      "targetRatio": 1.7777777777777777,
+      "relativeRatioErrorPercent": 0.053134962805516384,
+      "nativeGeneration": true,
+      "postGenerationImageEdits": false,
+      "success": true,
+      "visualInspection": "passed_with_notes",
+      "notes": "主标题、业务问题、Wiki导航、约2700页、适用意图、流程合并、文章ID、源文章2881篇、原文证据、不作引文、底句均目视正确；左至右箭头清晰。",
+      "generationResult": "navigation-generation.json",
+      "generationLog": "navigation-generation.log"
+    },
+    {
+      "name": "validation",
+      "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-15/portable-skills-agentic-rag/imgs/validation.png",
+      "width": 1672,
+      "height": 941,
+      "actualRatio": 1.7768331562167907,
+      "targetRatio": 1.7777777777777777,
+      "relativeRatioErrorPercent": 0.053134962805516384,
+      "nativeGeneration": true,
+      "postGenerationImageEdits": false,
+      "success": true,
+      "visualInspection": "passed_with_notes",
+      "notes": "标题、规范化标点与空白、检查连续子串、匹配保存与不匹配拒绝、代码能验、政策适用与证据充分、逐字匹配只保证来源均目视正确。",
+      "generationResult": "validation-generation.json",
+      "generationLog": "validation-generation.log"
+    },
+    {
+      "name": "evaluation",
+      "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-15/portable-skills-agentic-rag/imgs/evaluation.png",
+      "width": 1672,
+      "height": 941,
+      "actualRatio": 1.7768331562167907,
+      "targetRatio": 1.7777777777777777,
+      "relativeRatioErrorPercent": 0.053134962805516384,
+      "nativeGeneration": true,
+      "postGenerationImageEdits": false,
+      "success": true,
+      "visualInspection": "passed_with_notes",
+      "notes": "99.2%与131/132、83.3%与110/132、132例、GPT-4.1三次多数票、约90秒/例、正式助手8–9秒/例及特定客服场景均目视正确。生成器额外加入四角泛化装饰句；未增加新数字或改变核心实验结论。",
+      "generationResult": "evaluation-generation.json",
+      "generationLog": "evaluation-generation.log"
+    },
+    {
+      "name": "cover",
+      "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-15/portable-skills-agentic-rag/imgs/article-cover.png",
+      "width": 1921,
+      "height": 819,
+      "actualRatio": 2.3455433455433456,
+      "targetRatio": 2.35,
+      "relativeRatioErrorPercent": 0.18964487049593365,
+      "nativeGeneration": true,
+      "postGenerationImageEdits": false,
+      "success": true,
+      "visualInspection": "passed_with_notes",
+      "notes": "RAG做减法、Skill接流程、Wiki导航→原文证据→代码验收、Airbnb客服案例均目视正确，必要文字与图解位于中心方形安全区。",
+      "generationResult": "cover-generation.json",
+      "generationLog": "cover-generation.log"
+    }
+  ],
+  "coverRatioDecision": "1921×819 (2.345543:1)，接近2.35:1，比例误差约0.190%，经主代理确认可接受；未声明像素级精确2.35:1，未裁切或缩放。",
+  "centralCropCheck": "已目视中心方形安全区；浏览器裁剪预览由主代理执行。",
+  "notVerified": "本记录只覆盖原生图片与目视检查，不表示文章渲染或公众号交付完成。"
+}

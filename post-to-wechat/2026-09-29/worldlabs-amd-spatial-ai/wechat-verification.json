@@ -1,0 +1,16 @@
+{
+  "publish_success": true,
+  "media_id_matches": true,
+  "article_count": 1,
+  "title_matches": true,
+  "author_matches": true,
+  "inline_image_count": 2,
+  "cover_present": true,
+  "assets_http_200": 3,
+  "assets_total": 3,
+  "contains_expected_announcement": true,
+  "contains_atlas_boundary": true,
+  "remote_classic_blue": true,
+  "remote_old_mauve_absent": true,
+  "remote_placeholders_absent": true
+}

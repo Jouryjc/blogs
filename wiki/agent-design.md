@@ -11,6 +11,13 @@ Agent 与 AI 产品的设计方法与取舍:Claude Code 这类工具背后的设
 
 ## 文章
 
+- [[llm-agent-control-loop|Agent 任务跑不完，先把记忆、工具和验收接成闭环]] · 2026-10-11
+- [[autojev-source-analysis|Agent 接多个模型，先把路由、协议和回退接稳：AutoJev 源码拆解]] · 见 [[agent-runtime]] / [[agent-safety]]
+- [[worldlabs-amd-spatial-ai|李飞飞宣布 World Labs 拟加入 AMD：世界模型要贴近 GPU]] · 见 [[ai-industry]]
+- [[jev-agent-shadow-test|Agent 的小判断交给 Jev，先从影子模式试起]] · 见 [[agent-safety]]
+- [[post-to-wechat/2026-09-19/jev-system-one-model/jev-system-one-model|决策节点别再调 LLM 了：RLHF 发明人的新模型只要 100 毫秒]] · 见 [[ai-industry]]
+- [[autoresearch-source|让 Agent 自己改代码做实验：autoresearch 源码拆解]] · 见 [[agent-runtime]]
+
 - [[post-to-wechat/2026-08-30/webmcp-browser-tools/webmcp-browser-tools|别再让 Agent 猜按钮：WebMCP 把网页能力变成工具]] · 见 [[agent-runtime]]
 - [[post-to-wechat/2026-08-30/agentjudgebench-llm-judge/agentjudgebench-llm-judge|给 Agent 判卷，AI 裁判先撞上了结构性天花板]] · 见 [[agent-runtime]]
 - [[post-to-wechat/2026-08-30/rag-knowledge-gap-canaries/rag-knowledge-gap-canaries|RAG 幻觉不只怪模型：你的评测可能在奖励硬猜]] · 见 [[rag]]
@@ -37,6 +44,12 @@ Agent 与 AI 产品的设计方法与取舍:Claude Code 这类工具背后的设
 - [[multi-agent-team|多 Agent 为什么越跑越乱?从分工、交接到评审讲清楚]] · 见 [[agent-runtime]]
 
 ## 原始素材
+
+- [[maarten-llm-agents-20250317|Maarten：A Visual Guide to LLM Agents（原文）]] · 解读 [[llm-agent-control-loop]]
+- [[to-seek-a-newer-world|李飞飞：To Seek a Newer World（X 长文）]] · 见 [[ai-industry]]
+- [[jev-clearly-explained|Akshay: Jev Clearly Explained (X Article)]] · 见 [[agent-safety]]
+- [[x-to-markdown/sydneyrunkle/2100754364545761643/typesafe-jev-system-one-models|Diogo Almeida 宣布 TypeSafe AI 首个 System One 模型 Jev(推文)]]
+- [[autoresearch-228791f-source|autoresearch 源码事实与写作依据（228791f）]] · 见 [[agent-runtime]]
 
 - [[x-to-markdown/akshay_pachaar/2093452397402317239/webmcp-clearly-explained|Akshay: WebMCP Clearly Explained (X Article)]] · 见 [[agent-runtime]]
 - [[post-to-wechat/2026-08-30/webmcp-browser-tools/source/research-notes|WebMCP 一手资料核查与写作边界]] · 见 [[agent-runtime]]

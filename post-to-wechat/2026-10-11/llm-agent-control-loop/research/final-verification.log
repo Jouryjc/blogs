@@ -1,0 +1,44 @@
+{
+  "verified_at": "2026-10-11T13:27:58.061Z",
+  "success": true,
+  "media_id": "GHixSPLvYVluGTAOLz6FeXxGjYnx674gKHQPP-ZZArq4nnRS5y4ZOxOSfCILupVr",
+  "title": "Agent 任务跑不完，先把记忆、工具和验收接成闭环",
+  "author": "蒸馏小余",
+  "digest": "从记忆、工具、规划到多 Agent 协作，用一个报告任务讲清状态怎么存、结果怎么验、何时值得拆分。",
+  "inline_image_count": 3,
+  "thumb_media_id": "GHixSPLvYVluGTAOLz6FeVx5Ezlg0DhAC5RTAbV6lmGb40j8d5970FTT_G42jzUS",
+  "checks": {
+    "one_article": true,
+    "same_media_id": true,
+    "title_matches": true,
+    "author_matches": true,
+    "digest_matches": true,
+    "cover_present": true,
+    "three_inline_images": true,
+    "three_distinct_inline_images": true,
+    "four_distinct_assets": true,
+    "all_assets_http_200": true,
+    "no_placeholders_or_local_paths": true,
+    "source_reference_present": true,
+    "core_topics_present": true,
+    "classic_blue_present": true
+  },
+  "assets": [
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9pPMrtn4SgzcyJ2yrGkXocfDdgFGrrndISsqyuicRytsYibUslbSEhRLFNWcOHMvFuDZ4LtDOXjo3r8DiboCB5EezOIlyHqSc8d24/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9qghj5JO5tRZc3uO7CYzrV69IOCHvVFnVASztzkHhQX0nT15ByjKLicfqarXTmKcOKKml9kWDA21zkXO3O73AZkMaJ0iaxdjctibA/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9rNv9MiawibaYUd3yUNn4IBGyTnfVWIZISkC61269ciaxvasjjlicSOAiaVaZpBmz9DnekQBoM48j91FUJtdlliaNmqvxRWXxA2S6LbA/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9p76KFYLhknSBicfFkvtBn2HaR213Tf9gicGdMw7xNG3Msgkux4DzqEZLL5OTickJ9aV8zI4R1dMfSvIoQdQs94We2UPs7ganG58s/0?wx_fmt=jpeg",
+      "http_status": 200
+    }
+  ]
+}

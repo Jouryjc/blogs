@@ -1,0 +1,9 @@
+{
+  "articleType": "news",
+  "title": "Agent 选不准 Skill？Gavel 把路由搬出主上下文",
+  "author": "蒸馏小余",
+  "digest": "技能库变大后，光改 description 还不够。Gavel 从冻结模型的中间状态提取路由信号，先筛选、再复核；看懂它的收益，也看清部署门槛。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-qx5jG1/temp-article.html",
+  "contentLength": 12370,
+  "placeholderImageCount": 2
+}

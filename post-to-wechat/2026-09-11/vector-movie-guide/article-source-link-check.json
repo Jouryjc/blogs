@@ -1,0 +1,26 @@
+[
+  {
+    "url": "https://www.xuanyuancode.com/ai-llm/lessons/math-01-vector",
+    "status": "200",
+    "transport": "curl with normal TLS validation",
+    "exit_code": 0
+  },
+  {
+    "url": "https://mml-book.github.io/book/mml-book.pdf",
+    "status": "200",
+    "transport": "curl with normal TLS validation",
+    "exit_code": 0
+  },
+  {
+    "url": "https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html",
+    "status": "200",
+    "transport": "curl with normal TLS validation",
+    "exit_code": 0
+  },
+  {
+    "url": "https://web.stanford.edu/~jurafsky/slp3/",
+    "status": "200",
+    "transport": "curl with normal TLS validation",
+    "exit_code": 0
+  }
+]

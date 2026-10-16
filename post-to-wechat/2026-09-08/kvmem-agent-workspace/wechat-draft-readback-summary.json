@@ -1,0 +1,47 @@
+{
+  "success": true,
+  "media_id": "GHixSPLvYVluGTAOLz6FeailLf46AfcAfgjvH0Cg-WGeT9eRg75ALOPVjPW8pntl",
+  "article_count": 1,
+  "title": "Agent 压缩丢了细节，KVMem 把旧上下文存成 KV",
+  "author": "蒸馏小余",
+  "digest": "历史超过上下文窗口后，摘要可能漏细节，检索原文又要重新计算。KVMem 把已处理历史存成 KV，按需调回。拆解百万 token 工作区的机制、实验边界和接入代价。",
+  "article_type": "news",
+  "thumb_media_id_present": true,
+  "thumb_url_present": true,
+  "inline_img_tag_count": 2,
+  "wechat_image_url_count": 2,
+  "content_length": 13344,
+  "placeholder_count": 0,
+  "primary_color_count": 36,
+  "legacy_color_count": 0,
+  "need_open_comment": 1,
+  "only_fans_can_comment": 0,
+  "has_kvmem": true,
+  "has_mean_k": true,
+  "has_rope": true,
+  "has_million_history": true,
+  "has_80k_view": true,
+  "has_retrieval_boundary": true,
+  "reachable_asset_count": 3,
+  "total_asset_count": 3,
+  "assets": [
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9r19C78D2dS8O5X3gDRdtzNyvg7PrdfJqvVaABe9UswtJjnB8Yp2MGO9hVwRTl84wYVKF8y6ccxv0Z9QsdLBKqIwdfb1GDNQ4w/0?wx_fmt=jpeg",
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "transport_ok": true
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9oDYMo4Pughia4Nia9OqmdibosvaN1OPnvSfZf0H51ic5XnY3kjpRn7tVFCibcXvasltxPicqWqjHGvtwh2zseN05xOIgVZSFC2DFqn4/640?from=appmsg",
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "transport_ok": true
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9oJC2yrd77Lzur5slhmlT1srfV94wVYjQ5RoXtbP7yUOiaicpjBib8uVCOOmzw7O0DYUibO0R7f759ycZaFaOxJ7hibEBy8yuaiaHDibM/640?from=appmsg",
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "transport_ok": true
+    }
+  ]
+}

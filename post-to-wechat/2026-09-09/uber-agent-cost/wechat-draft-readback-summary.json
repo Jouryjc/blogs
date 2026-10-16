@@ -1,0 +1,41 @@
+{
+  "success": true,
+  "media_id": "GHixSPLvYVluGTAOLz6Feaeu6r7hLH3Eu26xWXC4TCwI0l5MIV4AcUudaa_Wtiyc",
+  "article_count": 1,
+  "title": "Uber 的 Agent 降本方法：先找出白花的 Token",
+  "author": "蒸馏小余",
+  "digest": "Uber 的 Agent 周请求量增至原来的 9.4 倍，总 AI 支出自 4 月起相对稳定。拆开账单，从工具调用、缓存和任务评测寻找降本空间。",
+  "article_type": "news",
+  "thumb_media_id_present": true,
+  "thumb_url_present": true,
+  "inline_img_tag_count": 1,
+  "wechat_image_url_count": 1,
+  "content_length": 8168,
+  "placeholder_count": 0,
+  "primary_color_count": 12,
+  "legacy_color_count": 0,
+  "need_open_comment": 1,
+  "only_fans_can_comment": 0,
+  "has_uber": true,
+  "has_summary_label": true,
+  "has_code_mode": true,
+  "has_cache_example": true,
+  "has_peak_boundary": true,
+  "has_quality_boundary": true,
+  "reachable_asset_count": 2,
+  "total_asset_count": 2,
+  "assets": [
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9pGZejrEn3QhCcN1u4pCt3gfpymQibgoXUsLsfTrFtiaR9gLibAr1tK7Tb3YXnXMTkDkhWJ0JGb7yUWVI9Wq1z2825kn93ibffDWlI/0?wx_fmt=jpeg",
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "transport_ok": true
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9qPCibjwvtauK7f8bZ0s5mB5d2EnwibP3EqlcrdXOrqP0ofFC0AD2Qn5EbUEBNc0dT5upzkHztk6wicSjDXkMhlrMJe8AuCRENWGE/640?from=appmsg",
+      "http_status": 200,
+      "content_type": "image/jpeg",
+      "transport_ok": true
+    }
+  ]
+}

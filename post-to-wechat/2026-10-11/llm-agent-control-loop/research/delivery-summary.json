@@ -1,0 +1,18 @@
+{
+  "proxy_configured": true,
+  "proxy_url": "socks5h://127.0.0.1:17892",
+  "ssh_host": "120.76.97.192",
+  "observed_api_egress": "120.76.97.192",
+  "whitelist_now_accepted": true,
+  "real_missing_master_autostart_passed": true,
+  "real_missing_forward_restore_passed": true,
+  "unit_proxy_tests_passed": 64,
+  "unit_proxy_tests_failed": 0,
+  "credential_tests_native_node_passed": 3,
+  "draft_verification_passed": true,
+  "media_id": "GHixSPLvYVluGTAOLz6FeXxGjYnx674gKHQPP-ZZArq4nnRS5y4ZOxOSfCILupVr",
+  "inline_image_count": 3,
+  "all_assets_http_200": true,
+  "mobile_qa_passed": true,
+  "raw_body_unchanged": true
+}

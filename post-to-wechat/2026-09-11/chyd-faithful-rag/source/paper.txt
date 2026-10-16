@@ -1,0 +1,2894 @@
+Guaranteeing Faithful Evidence Extraction in Speculative Retrieval-Augmented Generation
+Quentin Signé
+Affiliation:
+Université de Toulouse - IRIT UMR 5505
+,
+Toulouse
+,
+France
+Affiliation:
+Airbus Protect
+,
+Blagnac
+,
+France
+email:
+quentin.signe@airbus.com
+,
+Mohand Boughanem
+Affiliation:
+Université de Toulouse - IRIT UMR 5505
+,
+Toulouse
+,
+France
+email:
+mohand.boughanem@irit.fr
+,
+Jose G. Moreno
+Affiliation:
+Université de Toulouse - IRIT UMR 5505
+,
+Toulouse
+,
+France
+email:
+jose.moreno@irit.fr
+and
+Thiziri Belkacem
+Affiliation:
+Airbus Protect
+,
+Blagnac
+,
+France
+email:
+thiziri.belkacem@airbus.com
+Abstract.
+Large Language Models (LLMs) are increasingly used as interfaces for information retrieval, but they remain prone to hallucinations and faithfulness errors, in which the generated answers diverge from the retrieved evidence. While Retrieval-Augmented Generation (RAG) and recent hybrid or semi-extractive approaches mitigate this issue, they do not guarantee that quoted or extracted spans are verbatim from the retrieved context. Furthermore, current speculative decoding methods, even when extracting spans from retrieved documents, primarily prioritise inference efficiency over faithfulness. This limitation can have severe consequences in safety-critical domains, where answers must exactly match certified documentation.
+We introduce Constrained Hybrid Decoding (CHyD), a novel faithfulness-first paradigm for speculative RAG. While traditional speculative decoding is optimised for inference speed, CHyD repurposes this architecture to ensure faithful verbatim evidence extraction when the extraction mode is correctly triggered. Our approach enforces hard decoding constraints that restrict generation to continuous spans present in the retrieved documents. This design provides a robust but straightforward guarantee: any explicitly quoted span in the output appears verbatim in the provided context. Unlike semi-extractive QA (e.g., SEMQA) and speculative RAG (e.g., NEST), our approach prioritises extraction correctness as its primary objective.
+We evaluate our method across state-of-the-art LLMs on diverse abstractive, extractive, and semi-extractive QA benchmarks, including technical datasets motivated by aircraft maintenance. Results show that existing hybrid methods frequently hallucinate quoted spans, with exact extraction accuracy dropping below
+40
+%
+40\%
+in technical domains. In contrast, our approach achieves near-perfect extraction faithfulness regardless of the model used. Although enforcing hard constraints introduces a trade-off with fluency-oriented metrics, our method improves exact answer correctness and remains competitive overall, highlighting its suitability for safety-critical information retrieval applications.
+Keywords:
+Speculative Retrieval-Augmented Generation, Question Answering, Safety-Critical Use
+1.
+Introduction
+Large Language Models (LLMs) have become a central component of modern Question-Answering (QA) systems. Despite their impressive generative capabilities, LLMs are prone to generating ungrounded content that appears factual
+(
+Tonmoy et al., 2024
+)
+, a phenomenon known as hallucination
+(
+Ji et al., 2023
+)
+. In document-grounded QA, this manifests as context inconsistencies, where the generated answer contradicts or deviates from the retrieved documents
+(
+Huang et al., 2025
+)
+. While such errors may be tolerable in open-domain applications, they are unacceptable in safety-critical fields, such as medicine, law, and aircraft maintenance. In these industrial and regulated settings, Question-Answering systems are expected not only to provide plausible answers but also to return exact procedures, thresholds, or conditions from certified documentation. For instance, in aircraft maintenance, operations must strictly follow approved manuals, and paraphrasing or abstracting may invalidate procedural compliance.
+Indeed, in aircraft maintenance operations, any use of AI systems and solutions must demonstrate specific safety and compliance guarantees. Hence, QA systems for decision-making support should rigorously verify their answers. These answers must not only be correct but also verbatim and faithful to the retrieved context.
+Huang et al. (2025)
+define this concept of faithfulness as the absence of divergence between the generated content and the supporting context.
+Traditional Retrieval-Augmented Generation (RAG) approaches mitigate the risk of hallucination by grounding answers in external documentation
+(
+Gao et al., 2024
+;
+Shuster et al., 2021
+)
+, thus improving factuality. However, standard RAG frameworks still rely on probabilistic token generation and therefore cannot fully guarantee that the generated answers are faithful to the retrieved context. Recent work has explored hybrid paradigms that combine generation with extraction, including semi-extractive QA
+(
+Schuster et al., 2024
+)
+and speculative RAG methods
+(
+Zhao et al., 2026
+)
+. By design, these approaches provide answers that are partially generated and partially quoted from the context, improving factuality on average, but without guaranteeing verbatim extraction.
+This paper addresses a fundamental gap in the literature. To our knowledge, no hybrid generation framework is primarily designed to guarantee faithfulness rather than fluency or inference speed. Existing speculative RAG frameworks (e.g. NEST
+(
+Li et al., 2024
+)
+, REST
+(
+He et al., 2024
+)
+) use copying mechanisms to accelerate decoding
+(
+Zhao et al., 2026
+)
+. Semi-extractive methods such as SEMQA
+(
+Schuster et al., 2024
+)
+rely on the model to generate quoted spans, which can still hallucinate. None of these approaches ensures that the generated evidence is extracted verbatim from the context.
+In safety-critical industries like aircraft maintenance, the research challenge is not only to generate a
+“correct”
+answer but also to ensure verifiable compliance with certified documentation. We propose Constrained Hybrid Decoding (CHyD), a faithfulness-first paradigm for speculative RAG frameworks that addresses this challenge by enforcing robust safety constraints during decoding. When the model enters extraction mode, decoding is restricted to tokens that form a continuous, verbatim span from the retrieved documents. This design provides a robust yet straightforward guarantee: any quoted span in the output is exactly extracted from the provided context. Unlike prior speculative RAG approaches that use copying for efficiency, CHyD uses constrained decoding to enforce faithful evidence extraction. We demonstrate that this guarantee leads to near-perfect extraction correctness across diverse QA benchmarks, at the cost of modest reductions in fluency-oriented metrics.
+Our contributions are:
+•
+Constrained Hybrid Decoding (CHyD), a speculative RAG framework designed to provide faithfulness guarantees;
+•
+An extensive evaluation demonstrating that our approach outperforms prior speculative and semi-extractive methods in extractive faithfulness, particularly in technical and safety-critical domains;
+•
+SEMAeroSQuAD, a dataset tailored for semi-extractive QA evaluation in safety-critical contexts.
+Figure 1.
+Constrained Hybrid Decoding (CHyD) for faithful evidence extraction. In Standard mode (
+m
+t
+=
+Standard
+m_{t}=\text{Standard}
+), the model generates text in a free and autoregressive manner. The transition function
+δ
+\delta
+switches the model into extraction mode (
+m
+t
+=
+EEC
+m_{t}=\text{EEC}
+) when the trigger token
+‘‘[’’
+is generated. During EEC mode, the model produces a constrained logits vector
+l
+t
+′
+l^{\prime}_{t}
+, which preserves the original probabilities
+l
+t
+l_{t}
+for valid continuous verbatim spans (e.g. “2,”) and the closing trigger (
+‘‘]’’
+), while assigning
+−
+∞
+-\infty
+(null probability) to all disallowed tokens (e.g. “1955” and “July”). Free generation resumes when
+δ
+\delta
+is triggered by
+‘‘]’’
+.
+The figure illustrates our approach, Constrained Hybrid Decoding (CHyD), a hybrid decoding framework in which a language model alternates between free-text generation and the constrained extraction mode. This extractive mode allows only verbatim spans copied from the retrieved context.
+2.
+Related Work
+A critical challenge in Large Language Models (LLMs) is faithfulness hallucination, in which the generated outputs diverge from the supporting evidence. In document-grounded Question-Answering (QA) tasks, this issue manifests as context inconsistencies, where the model’s answer contradicts or deviates from the retrieved evidence
+(
+Huang et al., 2025
+)
+. In safety-critical domains, even minor deviations from the certified documentation are unacceptable, motivating approaches that strictly align outputs with the document’s content to ensure procedural compliance.
+To mitigate these risks, Retrieval-Augmented Generation (RAG)
+(
+Lewis et al., 2020
+)
+has become the standard approach. This paradigm enables LLMs to ground their answers in external documents, thereby improving accuracy and faithfulness. While recent RAG approaches employ optimisations such as improved retrieval steps
+(
+Yao et al., 2023
+;
+Shi et al., 2024b
+)
+or fine-tuning
+(
+Borgeaud et al., 2022
+;
+Sharma et al., 2024
+)
+, they do not fully mitigate hallucinations
+(
+Tonmoy et al., 2024
+)
+. Because these methods rely on unconstrained probabilistic token generation, they remain prone to inconsistencies and cannot guarantee that the generated answers faithfully reproduce the retrieved evidence. Consequently, hallucinations remain a significant challenge, especially in technical domains where language model training data lacks specialised vocabulary
+(
+Sharma et al., 2024
+)
+.
+Recent research has attempted to improve faithfulness by directly manipulating the decoding process. Logit-based RAG approaches dynamically adjust the model’s output token distribution by weighting parametric knowledge against contextualised knowledge
+(
+Zhao et al., 2026
+)
+. For instance, kNN-LM
+(
+Khandelwal et al., 2020
+)
+combines the probability distributions of an LLM and a kNN model, and subsequent approaches like Context-aware Decoding (CAD)
+(
+Shi et al., 2024a
+)
+, AdaCAD
+(
+Wang et al., 2025a
+)
+, and CoCoA
+(
+Khandelwal et al., 2025
+)
+aim to reduce unfaithful generation by dynamically combining the model’s prior and contextualised knowledge. Similarly, Pointer-Generator Networks
+(
+See et al., 2017
+)
+introduce a soft copying mechanism that allows the model to use tokens from the source document during generation. While these approaches reduce context inconsistencies and unfaithful generation on average, they enforce soft faithfulness preferences rather than guaranteeing faithfulness. Because these methods rely on probabilistic weighting rather than hard constraints, the generated answer may still contain spans that appear grounded but are not extracted verbatim from the retrieved documentation.
+Conversely, recent research has also studied purely extractive approaches that restrict the output to spans from retrieved documents, including QA models built on encoder-only architectures such as BERT
+(
+Devlin et al., 2019
+)
+. The SEBRAG
+(
+Signé et al., 2025
+)
+framework utilises a RAG pipeline in which the LLM integrates a substring extraction tool, while
+Mallick et al. (2023)
+adopt a span-prediction method which predicts correct token indices by prompting a language model. Although these methods aim to reduce context inconsistencies by providing strong extraction guarantees, they enforce verbatim copying from the retrieved context. As a result, they lack the fluency and synthesis capabilities required for complex tasks like multi-source QA.
+Extractive and abstractive methods have been studied separately
+(
+Luo et al., 2022
+)
+, but to balance fluency and grounding, hybrid frameworks have been developed to produce answers that are partially generated and partially extracted.
+Cheng et al. (2021)
+propose a hybrid approach that combines the outputs of extractive and abstractive readers, achieving strong performance compared to either reader alone. More recently, SEMQA
+(
+Schuster et al., 2024
+)
+introduces a semi-extractive format that combines free text with quoted spans, along with the open-domain QuoteSum dataset and an associated evaluation metric designed to assess hybrid answers. However, these “quoted-generation” approaches
+(
+Worledge et al., 2024
+)
+rely on the LLM to generate the quoted span (e.g. between brackets
+(
+Schuster et al., 2024
+)
+) rather than on pure evidence extraction. In these frameworks, because quoted spans are freely generated rather than copied, the model can mimic citation formats while still hallucinating the quoted content. Therefore, generated answers may be fluent, while the quoted spans they contain are absent from the retrieved context. Consequently, SEMQA
+(
+Schuster et al., 2024
+)
+optimises answer quality under a semi-extractive format, but does not enforce the copying of continuous spans from the retrieved context, hence failing to prevent context inconsistencies.
+Other related works enforce constraints directly during decoding to control the content of the generated output. Lexically Constrained Decoding methods, such as Grid Beam Search
+(
+Hokamp and Liu, 2017
+)
+, ensure that predefined lexical constraints appear in the answer by modifying the beam search procedure to track constraint satisfaction. These approaches are effective at enforcing the inclusion of specific tokens, but they do not guarantee that the generated spans are continuous substrings of the retrieved documents.
+To bridge the gap between extraction and generation, speculative RAG
+(
+Zhao et al., 2026
+)
+dynamically alternates between generating tokens freely and copying spans from retrieved external content. Speculative decoding traditionally relies on a draft model to propose candidate tokens, which are then verified by a larger model
+(
+Leviathan et al., 2023
+)
+. Speculative RAG adapts this paradigm by using retrieved documents to propose draft tokens instead of a separate draft model. While quoted-generation methods rely on the model to generate evidence in a constrained format, copy-based speculative RAG approaches directly reuse verbatim text from the context during generation. Methods like CoG
+(
+Lan et al., 2023
+)
+, REST
+(
+He et al., 2024
+)
+, and CopySpec
+(
+Dumitru et al., 2025
+)
+use these “copy-paste” operations during decoding, producing hybrid outputs that are partially generated and partially extracted from the context, thereby improving factuality, faithfulness, and transparency.
+Similarly, NEST
+(
+Li et al., 2024
+)
+combines a logit-based and speculative decoding approach to copy retrieved spans at judicious decoding steps. However, the primary objective of these frameworks is to accelerate inference by bypassing the traditional autoregressive token-by-token generation
+(
+Somasundaram et al., 2025
+)
+. Indeed, copying a span from the context rather than generating tokens individually can drastically reduce end-to-end generation latency. This “copy-paste” mechanism allows these approaches to accelerate inference, but without guaranteeing correctness
+(
+Li et al., 2024
+)
+.
+Although effective for their intended purpose, these existing methods are not designed to meet the strict requirements of safety-critical domains, such as aircraft maintenance, where it is necessary to prioritise accuracy and traceability over latency to ensure that the correct procedures are followed. The key distinction between CHyD and prior speculative RAG approaches (particularly NEST) lies not in the use of copying itself, but in the role that copying plays during decoding. Existing speculative approaches employ copying as a latency optimisation strategy, whereas CHyD uses constrained copying as a correctness guarantee mechanism.
+In summary, existing approaches either improve faithfulness through soft probabilistic mechanisms without strong guarantees, enforce faithfulness through purely extractive strategies at the expense of fluency, or employ hybrid or speculative decoding mechanisms that prioritise efficiency over evidence correctness.
+To the best of our knowledge, no prior work explicitly enforces verbatim evidence extraction as a decoding constraint within a hybrid QA framework. This gap motivates our approach, CHyD, which reinterprets the speculative RAG paradigm to prioritise faithfulness over inference speed. Indeed, rather than using speculative mechanisms solely for efficiency, CHyD transforms speculative decoding into a constrained evidence-verification process, leveraging dynamic switching and hard lexical constraints to ensure that extracted evidence corresponds to valid continuous verbatim spans from the retrieved context. This design enables trustworthy hybrid QA systems, particularly suitable for safety-critical and compliance-sensitive environments.
+Table 1.
+Overview of the evaluation datasets. Lengths were computed using the Qwen3 tokeniser.
+Characteristic
+MedMCQA
+MESAQA
+QuoteSum
+SEMAeroSQuAD
+Source
+Sample of MedMCQA
+(
+Pal et al., 2022
+)
+Sample of MESAQA
+(
+Wang et al., 2025b
+)
+QuoteSum
+(
+Schuster et al., 2024
+)
+Sample of SQuAD 2.0
+(
+Rajpurkar et al., 2018
+)
+Domain
+Medical
+Medical
+Open-domain
+Aeronautics and Space
+Task Type
+Extractive QA
+Abstractive QA
+Semi-extractive QA
+Semi-extractive QA
+Number of Questions
+2816
+2999
+451
+1420
+Avg. Context Length (tokens)
+4.9
+831.4
+138.9
+166.3
+Avg. Question Length (tokens)
+19.5
+11.4
+10.4
+13.2
+Avg. Answer Length (tokens)
+5.1
+62.9
+64.3
+16.7
+% Unanswerable Questions
+0.0 %
+0.0 %
+0.0 %
+24.6 %
+3.
+Approach
+While soft faithfulness objectives may be sufficient for open-domain QA, safety-critical applications require even stronger guarantees of faithfulness. We therefore propose a framework that enforces extraction correctness at decoding time, rather than relying on post-hoc validation or soft preferences.
+Our proposed constrained hybrid generation approach (Figure
+1
+), designed for safety-critical domains where faithfulness guarantees are necessary, leverages LLM strengths by introducing a switching mechanism that enables the model to generate free-form text and extract parts of the retrieved documentation.
+Given an input query
+q
+q
+, a pre-trained Language Model (LM)
+ℳ
+\mathcal{M}
+, a corpus
+𝒟
+\mathcal{D}
+, and the
+k
+k
+retrieved contexts
+𝒞
+=
+{
+c
+1
+,
+c
+2
+,
+…
+,
+c
+k
+}
+\mathcal{C}=\{c_{1},c_{2},\dots,c_{k}\}
+from
+𝒟
+\mathcal{D}
+with respect to
+q
+q
+, we define the decoding process as follows:
+In a standard Retrieval-Augmented Language Model setup, at each generation step
+t
+t
+, the LM
+ℳ
+\mathcal{M}
+produces a vector of logits
+l
+t
+∈
+ℝ
+|
+V
+|
+l_{t}\in\mathbb{R}^{|V|}
+, where
+|
+V
+|
+|V|
+is the size of the model’s vocabulary. The next token
+y
+t
+y_{t}
+is then sampled from the probability distribution given by the softmax of
+l
+t
+l_{t}
+:
+p
+ℳ
+​
+(
+y
+t
+|
+q
+,
+𝒞
+,
+y
+<
+t
+)
+=
+softmax
+​
+(
+l
+t
+)
+p_{\mathcal{M}}(y_{t}|q,\mathcal{C},y_{<t})=\text{softmax}(l_{t})
+To enable hybrid generation, we introduce two decoding modes in which the LM can be at any step
+t
+t
+:
+(1)
+Standard Mode
+: The LM generates text using the standard decoding process as described above.
+(2)
+Extraction of Evidence from Context (EEC) Mode
+: The LM is forced to generate a sequence of tokens that forms a continuous verbatim span within at least one passage
+c
+i
+∈
+𝒞
+c_{i}\in\mathcal{C}
+.
+When the model enters extraction mode, decoding is restricted to tokens that form a continuous, verbatim span within the retrieved documents, ensuring the expected level of faithfulness in safety-critical contexts.
+To formalise the switching mechanism, we model decoding as a two-state process. We define
+m
+t
+∈
+{
+Standard
+,
+EEC
+}
+m_{t}\in\{\text{Standard},\text{EEC}\}
+as the model’s decoding mode at step
+t
+t
+.
+The mode is updated at each step via a transition function
+m
+t
+=
+δ
+⁡
+(
+m
+t
+−
+1
+,
+y
+t
+−
+1
+)
+m_{t}=\delta(m_{t-1},y_{t-1})
+defined as:
+δ
+⁡
+(
+m
+,
+y
+)
+=
+{
+EEC
+if
+​
+m
+=
+Standard
+​
+and
+​
+y
+=
+‘‘[’’
+Standard
+if
+​
+m
+=
+EEC
+​
+and
+​
+y
+=
+‘‘]’’
+m
+otherwise
+\delta(m,y)=\left\{\begin{array}[]{ll}\text{EEC}&\text{if}~m=\text{Standard}~\text{and}~y=\texttt{``[''}\\
+\text{Standard}&\text{if}~m=\text{EEC}~\text{and}~y=\texttt{``]''}\\
+m&\text{otherwise}\end{array}\right.
+The transition between the two generation modes is managed by two specific tokens: the model enters the extraction process when
+‘‘[’’
+is produced and exits it when
+‘‘]’’
+is triggered. This design choice enables a simple, model-agnostic switching mechanism that, once extraction mode is entered, enforces faithfulness during decoding via hard constraints. Moreover, this design allows future work to explore alternative trigger conditions.
+Generation terminates when the model produces the
+end-of-sequence
+(EOS) token, while in Standard mode (
+m
+t
+=
+Standard
+m_{t}=\text{Standard}
+), or when a predefined maximum number of new tokens is reached. EOS token generation is not allowed during EEC mode to ensure quoted spans are closed before generation completes.
+To enforce the verbatim constraint, we first define a token selection function
+f
+f
+. Let
+S
+=
+{
+v
+1
+,
+v
+2
+,
+…
+,
+v
+n
+}
+S=\{v_{1},v_{2},\dots,v_{n}\}
+be a token sequence generated by the model after entering the EEC mode. The function
+f
+⁡
+(
+S
+,
+𝒞
+)
+f(S,\mathcal{C})
+returns the set
+ℱ
+\mathcal{F}
+of all valid next tokens from the vocabulary
+V
+V
+such that the new extended sequence is an exact verbatim match in at least one passage
+c
+i
+∈
+𝒞
+c_{i}\in\mathcal{C}
+.
+ℱ
+=
+f
+(
+S
+,
+𝒞
+)
+=
+{
+v
+′
+∈
+V
+∣
+∃
+c
+i
+∈
+𝒞
+such that the sequence
+{
+v
+1
+,
+v
+2
+,
+…
+,
+v
+n
+,
+v
+′
+}
+exists as a continuous span of
+c
+i
+}
+\begin{split}\mathcal{F}=f(S,\mathcal{C})=\{v^{\prime}\in V\mid\exists c_{i}\in\mathcal{C}~\text{such that the sequence}\\
+\{v_{1},v_{2},\dots,v_{n},v^{\prime}\}~\text{exists as a continuous span of}~c_{i}\}\end{split}
+In rare cases, the set of valid next tokens
+ℱ
+\mathcal{F}
+may be empty, for instance, when the end of the context is reached during EEC mode, and consequently, no continuous token matches the generated prefix. In these situations, we exit extraction mode by generating the special token
+‘‘]’’
+and resume standard generation mode.
+When the model is in EEC mode at step
+t
+t
+(i.e.
+m
+t
+=
+EEC
+m_{t}=\text{EEC}
+), having entered this mode at step
+t
+o
+​
+p
+​
+e
+​
+n
+t_{open}
+, the generation proceeds as follows:
+(1)
+The sequence already generated within the EEC mode is defined as
+S
+t
+=
+{
+y
+t
+o
+​
+p
+​
+e
+​
+n
+,
+y
+t
+o
+​
+p
+​
+e
+​
+n
++
+1
+,
+…
+,
+y
+t
+−
+1
+}
+S_{t}=\{y_{t_{open}},y_{t_{open}+1},...,y_{t-1}\}
+.
+(2)
+The set of next possible tokens
+ℱ
+t
+=
+f
+⁡
+(
+S
+t
+,
+𝒞
+)
+\mathcal{F}_{t}=f(S_{t},\mathcal{C})
+is retrieved.
+(3)
+The LM
+ℳ
+\mathcal{M}
+produces its standard logits vector
+l
+t
+l_{t}
+.
+(4)
+The constraint mask is applied to create a new logits vector
+l
+t
+′
+l^{\prime}_{t}
+defined for every token
+v
+∈
+V
+v\in V
+as:
+l
+t
+′
+​
+(
+v
+)
+=
+{
+l
+t
+​
+(
+v
+)
+if
+​
+v
+∈
+ℱ
+t
+​
+or
+​
+v
+=
+‘‘]’’
+−
+∞
+otherwise
+l^{\prime}_{t}(v)=\left\{\begin{array}[]{ll}l_{t}(v)&\text{if}~v\in\mathcal{F}_{t}~\text{or}~v=\texttt{``]''}\\
+-\infty&\text{otherwise}\end{array}\right.
+This masking step ensures that the model can either continue extracting a verbatim span from the context or exit EEC mode and resume free generation by producing the special token
+‘‘]’’
+.
+Moreover, this step allows us to set the probability of sampling any token not in
+ℱ
+t
+\mathcal{F}_{t}
+to zero.
+(5)
+Finally, the next token
+y
+t
+y_{t}
+is sampled from the new probability distribution
+p
+ℳ
+​
+(
+y
+t
+|
+q
+,
+𝒞
+,
+y
+<
+t
+)
+=
+softmax
+​
+(
+l
+t
+′
+)
+p_{\mathcal{M}}(y_{t}|q,\mathcal{C},y_{<t})=\text{softmax}(l^{\prime}_{t})
+derived from the constrained logits vector
+l
+t
+′
+l^{\prime}_{t}
+.
+The CHyD mechanism ensures that, in the EEC mode, generated tokens either match a verbatim span from the retrieved context or explicitly terminate the extraction process.
+Moreover, this mechanism allows the model to switch between the two modes multiple times, enabling several extractions within the same answer across different passages of the retrieved context. This strong constraint distinguishes our approach from prior hybrid methods such as SEMQA
+(
+Schuster et al., 2024
+)
+and NEST
+(
+Li et al., 2024
+)
+, which rely on soft constraints or probabilistic span acceptance. In contrast, CHyD enforces verbatim evidence extraction during decoding, making it particularly suited to safety-critical QA tasks.
+4.
+Experimental Setup
+We evaluate our faithfulness-first speculative RAG framework, CHyD, across multiple Question-Answering tasks to assess its ability to generate fluent answers while ensuring precise extraction of supporting evidence. All methods are evaluated under a controlled and consistent experimental setup to ensure fair comparisons.
+Table 2.
+Examples of question-answer pairs from the evaluation datasets. Semi-extractive answers contain quoted spans (highlighted in
+[ blue ]
+) extracted from the retrieved context. The associated contexts are not displayed for clarity.
+Dataset
+Question
+Answer
+MedMCQA
+Characteristic of venous blood flow of lower limb in duplex Doppler is?
+monophasic
+MESAQA
+How does physical therapy and exercise help with rheumatoid arthritis?
+Physical therapy and exercise can help people with rheumatoid arthritis to move better and with less pain. Moist heat, ice packs, and relaxation techniques can also help ease symptoms. Occupational therapy can help people learn how to do everyday activities.
+QuoteSum
+When does the world cup start and end?
+Some sources state that the
+[ FEI World Cup Jumping 2011/2012 ]
+[ tournament series ]
+ran
+[ from October 12, 2011 to February 26, 2012. ]
+Others state that
+[ The 2017-18 UCI Track Cycling World Cup ]
+[ series was run from 3 November 2017 to 21 January 2018 ]
+, that
+[ The 2016 FINA Swimming World Cup ]
+[ started 13 days after the final day of the Olympic pool swimming program ]
+, and that
+[ 2017 Canoe Slalom World Cup ]
+[ opened ]
+[ June 16-18 ]
+[ and concluded ]
+in
+[ September 8-10 ]
+.
+SEMAeroSQuAD
+Radar was supplemented by what in the 1980s?
+In the 1980s, radar was supplemented by
+[ optronics ]
+.
+4.1.
+Datasets
+We evaluate CHyD across multiple Question-Answering datasets, covering fully abstractive, extractive and semi-extractive settings. This diversity enables the analysis of trade-offs between fluency, answer quality and faithfulness.
+In addition, we introduce SEMAeroSQuAD, a semi-extractive dataset designed to evaluate faithfulness-critical QA in technical and safety-sensitive domains.
+Each dataset is categorised by the nature of its answers: fully generated answers (abstractive), verbatim spans (extractive), or hybrid answers that combine free text with explicitly marked evidence (semi-extractive). Table
+1
+summarises the datasets’ characteristics, and Table
+2
+provides some examples.
+Abstractive QA.
+We use MESAQA
+(
+Wang et al., 2025b
+)
+, a medical domain-specific dataset that requires free-form abstractive answers grounded in clinical documents. This dataset assesses the global quality of answers in terms of fluency when utilising faithfulness constraints.
+Extractive QA.
+We evaluate extractive grounding on MedMCQA
+(
+Pal et al., 2022
+)
+, a multiple-choice medical QA dataset. Because MedMCQA gold answers are verbatim spans from the context, we prompt models to answer in complete sentences that incorporate the selected option. We use this dataset exclusively to assess extractive accuracy, enabling us to evaluate the faithfulness of the quoted spans. MedMCQA is also used to evaluate the extractive correctness of speculative RAG methods such as NEST
+(
+Li et al., 2024
+)
+, making it a relevant benchmark for comparison.
+Semi-extractive QA.
+We also use QuoteSum
+(
+Schuster et al., 2024
+)
+, an open-domain dataset in which answers include extracted spans from several passages, denoted by brackets. QuoteSum evaluates hybrid generation, including the correctness of the extracted spans, and the overall quality of the answers. QuoteSum is one of the contributions of
+Schuster et al. (2024)
+, who introduced the SEMQA framework, enabling direct comparison with prior semi-extractive approaches.
+SEMAeroSQuAD: A semi-extractive closed-domain dataset.
+Existing technical QA benchmarks do not assess whether quoted spans are extracted verbatim from the retrieved documents, a mandatory requirement in safety-critical domains such as aircraft maintenance. To address this gap, we introduce SEMAeroSQuAD
+1
+1
+1
+https://anonymous.4open.science/r/Constrained-Hybrid-Decoding-B1DC
+, a semi-extractive dataset derived from SQuAD 2.0
+(
+Rajpurkar et al., 2018
+)
+and focused on aeronautical and space-related content.
+SEMAeroSQuAD is not intended as a new benchmark, but rather as a task-oriented test set designed to evaluate faithfulness in hybrid generation within closed-domain settings. Its primary objective is to assess whether models can reproduce evidence verbatim from the context while generating fluent surrounding content, reflecting the requirements of safety-critical applications.
+To construct SEMAeroSQuAD, we follow the construction process of AeroSQuAD
+(
+Signé et al., 2025
+)
+by selecting aeronautical and space-related questions from SQuAD 2.0. We then transform their extractive answers into semi-extractive responses. The original extracted gold answer is preserved and embedded within a fluent and grammatically correct sentence, while the surrounding text is generated using Gemini 2.5
+(
+Comanici et al., 2025
+)
+. This procedure ensures that each example contains the original gold answer from SQuAD 2.0, which must be reproduced in the answer to be considered faithful. For instance, for the query
+“On what date did the Space Race begin?”
+, the original answer in the SQuAD dataset is
+“August 2, 1955”
+, which is embedded in our dataset, SEMAeroSQuAD, as
+“The Space Race began on [ August 2, 1955 ] when the Soviet Union announced it would also launch a satellite.”
+. Hence, the extracted answer is integrated into a complete, grammatically correct answer and is denoted by the brackets surrounding it. We acknowledge that using an LLM to generate surrounding text introduces biases. However, as the quoted spans remain unchanged from SQuAD 2.0, SEMAeroSQuAD provides a controlled setting to evaluate extraction correctness in closed-domain QA.
+4.2.
+Baselines
+We compare our faithfulness-focused framework, CHyD, against the closest prior methods for hybrid generation and speculative RAG. SEMQA
+(
+Schuster et al., 2024
+)
+is a semi-extractive QA approach that combines free-form text with generated quoted spans, optimising answer quality without enforcing extraction correctness. NEST
+(
+Li et al., 2024
+)
+is a speculative RAG method that pastes retrieved spans to accelerate inference by combining a logit-based approach with relaxed speculative decoding. To establish a purely extractive upper bound for our evaluation metrics, we also include the encoder-only DistilBERT-SQuAD
+(
+Sanh et al., 2019
+)
+baseline, fine-tuned on SQuAD v1.1. Because this model predicts start and end token indices rather than generating text probabilistically, it provides a reference for extraction accuracy.
+4.3.
+Evaluation Metrics
+We evaluate the approaches against several criteria to assess answer correctness, generation quality, fluency, and faithfulness to the retrieved evidence. This combination of evaluation criteria will help us highlight potential trade-offs in hybrid QA and enable more precise analysis, particularly in safety-critical settings.
+To evaluate the methods’ evidence extraction performance, we report Exact Match (EM) and F1 scores for quoted spans. These are standard measures of answer correctness, allowing us to assess both absolute precision (EM) and partial overlap (F1) with the gold reference. Following prior work on speculative RAG
+(
+Li et al., 2024
+)
+, we also compute Answer-Level Recall, which checks whether the extracted parts of the output contain any correct verbatim answers.
+To evaluate fluency and answer quality, we report ROUGE-L
+(
+Lin, 2004
+)
+, BERTScore
+(
+Zhang et al., 2020
+)
+, and MAUVE
+(
+Pillutla et al., 2021
+)
+. This combination provides a global assessment of answer quality. ROUGE-L measures lexical overlap and sentence structure, BERTScore uses contextual embeddings to assess semantic similarity, and MAUVE evaluates the overall distribution of the generated text to estimate how closely it resembles human-written answers. We also compute the SEMQA score
+(
+Schuster et al., 2024
+)
+, which combines generation quality (ROUGE-L) and extraction performance (F1 score of the answer’s quoted spans). These metrics capture semantic similarity and generation quality but do not assess whether the quoted spans are verbatim from the retrieved context. Moreover, generation metrics such as ROUGE or BERTScore reward fluent, semantically plausible answers, even when evidence is generated rather than copied. As a result, models may achieve high scores while producing unfaithful answers.
+To directly evaluate one of the core objectives of safety-critical QA, we introduce Extraction Faithfulness Accuracy (EFA). EFA is a precision-oriented metric for the EEC mode that measures the proportion of quoted spans in the generated answer that appear verbatim in the retrieved context.
+Formally, let
+𝒮
+=
+{
+s
+i
+}
+i
+=
+1
+N
+\mathcal{S}=\{s_{i}\}_{i=1}^{N}
+denote the set of all quoted spans produced across the evaluation set. Each span
+s
+i
+s_{i}
+is associated with a set of contexts
+𝒞
+i
+=
+{
+c
+i
+,
+1
+,
+…
+,
+c
+i
+,
+k
+}
+\mathcal{C}_{i}=\{c_{i,1},\dots,c_{i,k}\}
+retrieved for the associated query. A quoted span
+s
+i
+s_{i}
+is counted as faithful if it appears as a continuous substring of at least one of the retrieved contexts. Then, EFA is defined as:
+EFA
+=
+1
+N
+​
+∑
+i
+=
+1
+N
+𝟙
+​
+[
+∃
+c
+∈
+𝒞
+i
+∣
+s
+i
+⊆
+c
+]
+\mathrm{EFA}=\frac{1}{N}\sum_{i=1}^{N}\mathbbm{1}[\exists c\in\mathcal{C}_{i}\mid s_{i}\subseteq c]
+where
+𝟙
+​
+[
+⋅
+]
+\mathbbm{1}[\cdot]
+is an indicator function equal to 1 if the quoted span
+s
+i
+s_{i}
+appears as a continuous span in at least one
+c
+∈
+𝒞
+i
+c\in\mathcal{C}_{i}
+, and 0 otherwise. By construction,
+EFA
+∈
+[
+0
+,
+1
+]
+\text{EFA}\in[0,1]
+, with higher values indicating stronger guarantees that the quoted span is extracted from the retrieved context.
+Unlike EM and F1, EFA directly assesses whether quoted evidence is truly extracted rather than merely copied. Consequently, EFA penalises partially correct or paraphrased quotations and naturally accounts for answers containing multiple quoted spans.
+To ensure rigorous evaluation, we use the McNemar test for binary metrics (EM and ALR) and the Wilcoxon signed-rank test for continuous metrics, and apply the Holm-Bonferroni correction to all raw p-values.
+Table 3.
+Generation parameters used by the models for each dataset. All methods used the same configuration per dataset, and the generation parameters were chosen based on state-of-the-art standards and dataset-specific characteristics.
+Dataset
+Temp.
+Top-p
+Max Tokens
+Few-shots
+MedMCQA
+0.7
+0.9
+64
+1
+MESAQA
+0.7
+0.9
+128
+1
+QuoteSum
+0.7
+0.9
+256
+2
+SEMAeroSQuAD
+0.7
+0.9
+64
+1
+Table 4.
+Extraction correctness and faithfulness across the datasets. Bold numbers indicate the best performance. EM: Exact Match. ALR: Answer Level Recall. EFA: Extraction Faithfulness Accuracy.
+†
+\dagger
+and
+∗
+\ast
+denote significant improvement of CHyD over SEMQA and NEST, respectively (
+p
+<
+0.05
+p<0.05
+). Note: Llama-3.1 refers to Llama-3.1-8B-Instruct, Mistral-N refers to Mistral-Nemo-Instruct-2407, and Qwen3 refers to Qwen3-4B-Instruct.
+LLM
+Approach
+EM
+F1
+ALR
+EFA
+EM
+F1
+ALR
+EFA
+EM
+F1
+ALR
+EFA
+EM
+F1
+ALR
+EFA
+EM
+F1
+ALR
+EFA
+EM
+F1
+ALR
+EFA
+MedMCQA
+MESAQA
+QuoteSum
+SEMAeroSQuAD
+Overall
+single-context
+multi-context
+DistilBERT
+0.022
+0.358
+0.631
+0.996
+0.012
+0.195
+-
+0.988
+0.559
+0.686
+0.228
+0.991
+0.662
+0.841
+0.733
+0.999
+0.542
+0.706
+0.613
+0.999
+0.314
+0.520
+0.531
+0.994
+Llama-3.1
+NEST
+0.087
+0.272
+0.524
+0.877
+0.004
+0.270
+-
+0.997
+0.026
+0.174
+0.506
+0.985
+0.044
+0.239
+0.858
+0.995
+0.016
+0.172
+0.893
+0.992
+0.040
+0.239
+0.487
+0.964
+SEMQA
+0.334
+0.434
+0.524
+0.736
+0.037
+0.362
+-
+0.795
+0.255
+0.434
+0.643
+0.867
+0.177
+0.268
+0.868
+0.962
+0.148
+0.236
+0.859
+0.933
+0.201
+0.374
+0.515
+0.840
+CHyD (ours)
+0.379
+∗†
+0.481
+∗†
+0.491
+0.999
+0.028
+0.301
+-
+1.000
+0.257
+∗
+0.415
+0.621
+1.000
+0.194
+∗
+0.277
+0.865
+1.000
+0.158
+∗
+0.247
+0.855
+0.999
+0.214
+0.368
+0.501
+1.000
+Mistral-N
+NEST
+0.136
+0.297
+0.489
+0.721
+0.027
+0.294
+-
+0.972
+0.047
+0.198
+0.337
+0.977
+0.170
+0.368
+0.829
+0.983
+0.099
+0.268
+0.818
+0.976
+0.095
+0.289
+0.446
+0.913
+SEMQA
+0.309
+0.424
+0.395
+0.628
+0.026
+0.439
+-
+0.371
+0.262
+0.421
+0.428
+0.793
+0.369
+0.618
+0.833
+0.763
+0.299
+0.516
+0.814
+0.747
+0.241
+0.475
+0.426
+0.639
+CHyD (ours)
+0.415
+∗†
+0.529
+∗†
+0.438
+0.981
+0.063
+∗†
+0.410
+-
+0.992
+0.291
+∗
+0.413
+0.422
+0.984
+0.368
+0.541
+0.804
+0.983
+0.260
+0.390
+0.753
+0.986
+0.284
+0.473
+0.443
+0.985
+Qwen3
+NEST
+0.119
+0.298
+0.525
+0.979
+0.008
+0.205
+-
+0.998
+0.036
+0.202
+0.493
+0.990
+0.048
+0.201
+0.858
+0.995
+0.022
+0.151
+0.840
+0.994
+0.053
+0.227
+0.487
+0.990
+SEMQA
+0.533
+0.628
+0.551
+0.964
+0.025
+0.349
+-
+0.624
+0.358
+0.557
+0.584
+0.939
+0.397
+0.531
+0.885
+0.958
+0.381
+0.518
+0.870
+0.941
+0.328
+0.516
+0.515
+0.871
+CHyD (ours)
+0.514
+0.615
+0.539
+1.000
+0.026
+0.287
+-
+1.000
+0.362
+∗
+0.546
+0.558
+0.998
+0.400
+∗
+0.521
+0.885
+1.000
+0.380
+0.490
+0.865
+1.000
+0.326
+0.492
+0.506
+1.000
+4.4.
+Implementation Details
+All methods are evaluated using three state-of-the-art models with few-shot prompting:
+•
+Qwen3-4B-Instruct-2507
+(referred to as Qwen3)
+2
+2
+2
+https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507
+(
+Team, 2025
+)
+;
+•
+Llama-3.1-8B-Instruct
+(referred to as Llama-3.1)
+3
+3
+3
+https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct
+(
+Grattafiori et al., 2024
+)
+;
+•
+Mistral-Nemo-Instruct-2407
+(referred to as Mistral-N)
+4
+4
+4
+https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407
+(
+team, 2024
+)
+.
+This selection aims to demonstrate that CHyD is model-agnostic and consistent across different architectures.
+Prompts instruct models to answer based on the provided context and to output
+“No answer”
+when the context does not contain sufficient information to answer the query, preventing forced extraction when no faithful span exists in the source documents. For SEMQA and CHyD, models are instructed to place extracted evidence between brackets. By contrast, NEST is prompted to generate answers only based on the given context, without explicit citation formatting. For the purely extractive baseline, we also include the encoder-only DistilBERT
+5
+5
+5
+https://huggingface.co/distilbert/distilbert-base-cased-distilled-squad
+.
+To distinguish the generation behaviour from the extraction correctness across the various approaches, we provide only the gold context for each example, without additional retrieval, across the baseline datasets (MedMCQA, MESAQA and QuoteSum). This isolates the decoding mechanisms from retrieval-induced errors.
+However, in safety-critical domains, Question-Answering systems must remain robust against irrelevant information. Therefore, for our technical dataset, SEMAeroSQuAD, we evaluate two distinct settings to test this robustness:
+•
+Single-context
+: The model is provided with the gold context exclusively.
+•
+Multi-context
+: The model is provided with the gold context alongside 4 distractor passages, which are retrieved using the
+all-MiniLM-L6-v2
+embedding model
+6
+6
+6
+https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+.
+This distinction is necessary to demonstrate that CHyD maintains its extraction faithfulness even when the LLM faces retrieval noise, a critical requirement in real-world applications.
+CHyD introduces an Extraction of Evidence from the Context (EEC) mode, triggered when the model generates the activation token
+‘‘[’’
+. At inference time, we construct a suffix tree of the tokenised retrieved contexts, which contains all suffixes of the given text. While in EEC mode, the model may either continue copying valid context suffixes based on the already generated span or generate a special token to exit EEC mode and resume free generation. To account for the tokeniser’s specific behaviour and allow more fluent answers, we treat tokens such as
+‘‘]’’
+,
+‘‘].’’
+and
+‘‘],’’
+as valid for exiting EEC mode.
+Generation parameters were selected to balance answer diversity and fluency. The maximum number of tokens to generate is set based on the average answer length for each dataset. Additionally, we used 1-2 few-shot examples per dataset to provide minimal in-context guidance on the expected answer format. Table
+3
+reports the generation parameters used for each dataset, including Temperature (Temp.), Nucleus sampling threshold (Top-p), the maximum number of tokens to generate in the answer (Max Tokens), and the number of few-shot examples (Few-shots). All methods use the same configuration per dataset to ensure fair comparisons. Because the generation process is not deterministic under these parameters, all experiments for the generative models are executed across two independent runs. The results reported in the evaluation tables represent the average of these runs.
+5.
+Results
+We evaluate our CHyD approach across various QA settings, comparing it against NEST and SEMQA. Our analysis focuses on three complementary aspects:
+(1)
+Extraction correctness and faithfulness;
+(2)
+Answer quality and fluency;
+(3)
+Fluency-faithfulness trade-offs.
+To provide a comprehensive summary of model behaviour across diverse scenarios, Tables
+4
+and
+5
+include an “Overall” column. This column reports the average of each metric computed across the four primary evaluation settings (MedMCQA, MESAQA, QuoteSum and the single-context configuration of SEMAeroSQuAD). The multi-context setting of SEMAeroSQuAD is excluded from this general average to prevent double-weighting this dataset and to maintain a balanced representation of the main configurations. The detailed results show that while generation-oriented baselines may achieve higher fluency scores, they fail to guarantee faithful evidence extraction, a requirement that our approach satisfies by construction.
+Table 5.
+Answer quality and fluency across the datasets. Bold numbers indicate the best performance.
+†
+\dagger
+and
+∗
+\ast
+denote significant improvement of CHyD over SEMQA and NEST, respectively (
+p
+<
+0.05
+p<0.05
+). RL: ROUGE-L, SQA: SEMQA Score, M.: MAUVE, BF1: BERTScore-F1, Lat.: Latency (in seconds). Note: Llama-3.1 refers to Llama-3.1-8B-Instruct, Mistral-N refers to Mistral-Nemo-Instruct-2407, and Qwen3 refers to Qwen3-4B-Instruct.
+LLM
+Approach
+RL
+SQA
+M.
+BF1
+L. (s)
+RL
+SQA
+M.
+BF1
+L. (s)
+RL
+SQA
+M.
+BF1
+L. (s)
+RL
+SQA
+M.
+BF1
+L. (s)
+RL
+SQA
+M.
+BF1
+L. (s)
+RL
+SQA
+M.
+BF1
+L. (s)
+MedMCQA
+MESAQA
+QuoteSum
+SEMAeroSQuAD
+Overall
+single-context
+multi-context
+DistilBERT
+0.355
+0.356
+0.184
+0.613
+0.002
+0.089
+0.122
+0.069
+0.532
+0.009
+0.213
+0.353
+0.065
+0.543
+0.007
+0.294
+0.478
+0.068
+0.581
+0.004
+0.256
+0.403
+0.123
+0.564
+0.009
+0.238
+0.327
+0.097
+0.567
+0.005
+Llama-3.1
+NEST
+0.107
+0.151
+0.023
+0.479
+1.825
+0.445
+0.328
+0.771
+0.728
+2.441
+0.531
+0.280
+0.955
+0.740
+5.949
+0.600
+0.333
+0.847
+0.791
+1.423
+0.604
+0.285
+0.880
+0.802
+1.384
+0.421
+0.273
+0.649
+0.684
+2.909
+SEMQA
+0.160
+0.236
+0.048
+0.516
+0.889
+0.430
+0.337
+0.763
+0.720
+1.592
+0.537
+0.420
+0.950
+0.748
+2.111
+0.662
+0.250
+0.962
+0.833
+0.594
+0.620
+0.225
+0.926
+0.809
+0.759
+0.447
+0.311
+0.681
+0.704
+1.296
+CHyD (ours)
+0.172
+∗†
+0.256
+∗†
+0.057
+0.528
+∗†
+0.814
+0.424
+0.296
+0.750
+0.713
+6.014
+0.522
+0.402
+0.959
+0.737
+3.748
+0.663
+∗
+0.258
+0.948
+0.831
+0.776
+0.618
+0.232
+0.931
+0.807
+4.246
+0.445
+0.303
+0.678
+0.702
+2.838
+Mistral-N
+NEST
+0.200
+0.222
+0.117
+0.550
+2.831
+0.441
+0.341
+0.573
+0.723
+3.724
+0.479
+0.273
+0.855
+0.714
+9.485
+0.515
+0.363
+0.573
+0.728
+2.348
+0.508
+0.305
+0.588
+0.736
+2.203
+0.409
+0.300
+0.529
+0.679
+4.597
+SEMQA
+0.352
+0.373
+0.474
+0.658
+0.536
+0.431
+0.405
+0.850
+0.730
+2.470
+0.469
+0.369
+0.854
+0.726
+2.757
+0.490
+0.461
+0.535
+0.718
+0.654
+0.496
+0.392
+0.584
+0.728
+0.861
+0.435
+0.402
+0.678
+0.708
+1.604
+CHyD (ours)
+0.453
+∗†
+0.475
+∗†
+0.884
+0.743
+∗†
+0.466
+0.397
+0.359
+0.792
+0.709
+6.583
+0.459
+0.360
+0.889
+0.713
+4.216
+0.465
+0.402
+0.497
+0.706
+0.941
+0.461
+0.291
+0.565
+0.711
+4.418
+0.444
+0.399
+0.766
+0.718
+3.051
+Qwen3
+NEST
+0.299
+0.246
+0.213
+0.599
+2.595
+0.427
+0.282
+0.462
+0.695
+3.487
+0.527
+0.294
+0.885
+0.720
+4.978
+0.609
+0.311
+0.613
+0.780
+1.453
+0.600
+0.261
+0.588
+0.782
+1.412
+0.466
+0.283
+0.543
+0.699
+3.128
+SEMQA
+0.228
+0.362
+0.089
+0.570
+0.575
+0.420
+0.313
+0.564
+0.706
+2.132
+0.556
+0.510
+0.896
+0.752
+2.056
+0.683
+0.469
+0.891
+0.833
+0.614
+0.664
+0.466
+0.862
+0.821
+0.765
+0.472
+0.413
+0.610
+0.715
+1.344
+CHyD (ours)
+0.221
+0.352
+0.090
+0.569
+0.601
+0.408
+0.267
+0.542
+0.699
+6.414
+0.537
+0.492
+0.840
+0.738
+3.866
+0.678
+0.459
+0.885
+0.831
+0.812
+0.655
+0.437
+0.807
+0.818
+4.323
+0.461
+0.393
+0.589
+0.709
+2.923
+5.1.
+Extraction Correctness and Faithfulness
+Table
+4
+presents extraction-specific results, including Exact Match (EM), F1 score, Answer-Level Recall (ALR), and the proposed Extraction Faithfulness Accuracy (EFA) metric. These metrics capture complementary aspects of extraction behaviour. While EM and F1 score assess answer correctness, EFA measures whether quoted spans are exact continuous substrings of the retrieved context.
+CHyD consistently achieves an EFA between 0.981 and 1.000 across all models and datasets, indicating that nearly all quoted spans exactly match continuous spans in the retrieved context. This result confirms that enforcing hard extraction during decoding provides, by construction, a strong and reliable guarantee of evidence faithfulness. The remaining failures appear to stem from rare tokenisation edge cases, where the extraction trigger token is not emitted as an isolated token (e.g. generating the token
+‘‘[S’’
+instead of the trigger
+‘‘[’’
+), preventing a switch to the EEC mode. In such cases, the model remains in free generation and generates the quoted span in the same probabilistic manner as SEMQA.
+In contrast, SEMQA frequently generates quoted spans that do not appear verbatim in the retrieved context. While it produces fluent, semantically plausible answers on open-domain tasks like QuoteSum, its EFA drops sharply on domain-specific datasets, falling to 0.371 on MESAQA and 0.628 on MedMCQA with Mistral-N. This shows that quoted-generation approaches can create an illusion of evidence grounding while failing to ensure faithful extraction. In addition, our strict extraction approach does not degrade extractive performance relative to SEMQA, demonstrating that faithfulness guarantees can be achieved without sacrificing answer correctness. In fact, on datasets like MedMCQA, enforcing these constraints yields statistically significant improvements (
+p
+<
+0.05
+p<0.05
+) in both EM and F1 for CHyD over SEMQA and NEST when using Llama-3.1 and Mistral-N. With Mistral-N, CHyD achieves an EM of 0.415, strongly outperforming SEMQA (0.309) and NEST (0.136).
+Conversely, NEST’s relaxed speculative decoding mechanism enables it to extract exact spans from the source, sometimes yielding a high EFA. However, these extractions are opportunistic and aimed at accelerating inference rather than evidence grounding. Consequently, they do not generally correspond to the supporting evidence, resulting in consistently lower EM and F1 scores than CHyD. Therefore, even though both leverage “copy-paste” mechanisms, their different objectives explain NEST’s consistently lower EM and F1 scores than CHyD across almost all configurations.
+Low Exact Match scores across all models on MESAQA occur because the EM metric requires the extracted span to match the gold answer exactly. Since gold answers in this abstractive dataset are complete free-form sentences, achieving an exact verbatim match is highly improbable. In such cases, the evaluated approaches tend to quote pertinent keywords rather than entire sentences, which also explains why Answer-Level Recall is not reported for this dataset.
+To further contextualise our results, we include the purely extractive DistilBERT baseline. As shown in Table
+4
+, this model achieves near-perfect Extraction Faithfulness Accuracy (0.994 on average) across all datasets, acting as an extractive upper bound. The slight deviation from a perfect 1.000 EFA occurs because DistilBERT predicts extraction boundaries at a subword-token level. When converting these predicted tokens back to text, the tokeniser’s decoding often normalises spacing and punctuation, meaning that the decoded string may not always exactly match the source content.
+Consequently, it achieves high Exact Match and F1 scores on extraction-friendly datasets like SEMAeroSQuAD. However, its performance collapses on the medical datasets, with Exact Match dropping to 0.022 on MedMCQA and 0.012 on MESAQA, highlighting a critical limitation of purely extractive models. Identifying the correct evidence on complex tasks, such as MedMCQA, requires advanced domain-specific reasoning capabilities that a standard extractive model lacks. Moreover, the Overall averages reveal that our approach, CHyD, combined with modern generalist LLMs, such as Qwen3, can achieve an overall EM score that surpasses the purely extractive DistilBERT performance (0.328 and 0.314, respectively). This demonstrates that CHyD effectively leverages LLMs’ superior reasoning capabilities to extract precise evidence.
+Overall, these results prove that speculative RAG approaches can be redesigned to enforce strict grounding constraints, providing verifiable faithfulness to the context in safety-critical domains.
+5.2.
+Answer Quality and Fluency
+Table
+5
+reports the overall fluency performance of the evaluated approaches across all datasets, using metrics such as ROUGE-L, BERTScore-F1, and the SEMQA score.
+SEMQA and NEST frequently achieve the highest scores on these generation-oriented metrics across datasets such as MESAQA, QuoteSum and SEMAeroSQuAD. This reflects their architectural optimisation for unconstrained, fluent answer generation and summarisation. Because standard QA metrics reward plausible paraphrasing, these baseline models score highly even when their extracted evidence is technically unfaithful.
+Furthermore, the extractive DistilBERT baseline results illustrate the trade-offs of bypassing language generation. While DistilBERT achieves near-zero inference latency (under 0.01 seconds across all configurations), this speed comes at a cost of answer fluency. Because this model can only output unformatted verbatim text spans from the context, it shows drops in distribution-based and generation-oriented metrics. For instance, on QuoteSum and the single-context SEMAeroSQuAD, its MAUVE scores collapse to 0.065 and 0.068, respectively, dropping well below those of the LLM-based approaches (which frequently exceed 0.85). Moreover, its ROUGE-L and BERTScore-F1 remain strictly inferior to those of the generative approaches on abstractive and semi-extractive tasks. This confirms that while pure extractive approaches excel at identifying evidence, they fail to generate grammatically coherent and properly formatted answers required by QA systems in critical domains.
+Although CHyD is not primarily designed to optimise paraphrasing fluency, it remains competitive on standard QA metrics despite enforcing strict extraction constraints during decoding. Furthermore, it improves exact extraction correctness, as discussed previously. On SEMAeroSQuAD (single-context), CHyD achieves a ROUGE-L of 0.663 with Llama-3.1, slightly outperforming SEMQA (0.662). Across almost all configurations, CHyD’s BERTScore-F1 remains within a few percentage points of the best-performing baseline, indicating that enforcing faithful evidence reproduction does not lead to a significant drop in answer quality or readability. In fact, the Overall column in Table
+5
+shows that the fluency trade-off is practically non-existent. For instance, with Llama-3.1, the overall ROUGE-L difference between the unconstrained SEMQA and our strictly constrained CHyD is 0.002, whereas with Mistral-N, CHyD achieves higher overall MAUVE and BERTScore-F1 scores.
+Moreover, enforcing verbatim extraction via a Suffix Tree increases latency. In tasks with longer contexts (MESAQA and SEMAeroSQuAD), CHyD shows a higher latency than SEMQA. For instance, on MESAQA, CHyD’s latency ranges from 6.014 to 6.583 seconds, compared to SEMQA’s 1.592 to 2.470 seconds. In safety-critical domains, such as aircraft maintenance, this increased latency is a necessary and highly acceptable trade-off to guarantee procedural compliance. Notably, CHyD still consistently achieves lower latency than NEST on datasets such as QuoteSum.
+Overall, these results highlight a significant trade-off in hybrid generation, where optimising fluency does not necessarily imply strong grounding or faithfulness to the retrieved context. In safety-critical domains, where any deviation from procedures is intolerable, faithful decoding and extractive-oriented evaluation criteria are therefore more appropriate than fluency-based metrics alone.
+5.3.
+Fluency-Faithfulness Trade-offs
+Based on the results in Tables
+4
+and
+5
+, the differences in extraction behaviour stem from the distinct objectives of the evaluated methods. SEMQA is designed to prioritise fluent and plausible answers in a semi-extractive format. Consequently, this approach often achieves high scores on generation-oriented metrics (such as ROUGE-L and MAUVE) even when its quoted spans are not exact verbatim copies of the original documents. These hallucinated quotes remain undetected by standard QA metrics but are effectively captured by the Extraction Faithfulness Accuracy (EFA), exposing a critical vulnerability in “fluency-first” approaches.
+In contrast, NEST primarily aims to accelerate inference by using a relaxed speculative decoding mechanism that opportunistically copies spans from the context. While this mechanism may sometimes yield exact evidence extraction, it does not guarantee the correctness of the copied evidence. As a result, NEST produces fluent and occasionally faster answers, but with inconsistent grounding guarantees, as reflected in its lower EM and F1 scores.
+CHyD adopts a different objective: rather than optimising fluency or latency, we prioritise extraction faithfulness by enforcing hard constraints during decoding whenever evidence is quoted. As a result, CHyD achieves near-perfect Extraction Faithfulness Accuracy (0.981 - 1.000) across all LLMs and datasets. This significantly outperforms SEMQA, whose EFA drops below 0.371 on the technical dataset MESAQA, and NEST, which lacks grounding guarantees. While our strict design may slightly limit the model’s stylistic freedom, it ensures that quoted evidence is always extracted from its context. Moreover, the overall results indicate that SEMQA’s average EFA is highly model-dependent (ranging from 0.639 with Mistral-N to 0.871 with Qwen3), whereas CHyD maintains a near-perfect, stable EFA (0.985 to 1.000) across the used LLMs.
+While the purely extractive baseline, DistilBERT, achieves the highest F1 and EM scores on QuoteSum and SEMAeroSQuAD, this encoder-only model is structurally restricted to outputting raw text spans from the context. As a result, it cannot generate conversational, grammatically correct answers, synthesise complex queries, extract multiple disconnected spans across different passages (as required by the dataset QuoteSum), or naturally integrate evidence into fluent sentences. This limitation is highlighted by its performance drop across all generation-oriented metrics, such as MAUVE and BERTScore-F1. The contribution of CHyD is not to surpass purely extractive models at their tasks, but rather to enable hybrid generation, which is necessary for safety-critical applications. CHyD achieves this by delivering near-perfect extraction faithfulness without sacrificing the global answer fluency.
+These results highlight a clear trade-off in hybrid generation. Optimising fluency or inference speed does not necessarily align with strong guarantees of faithfulness. In safety-critical domains like aircraft maintenance or medical QA, where strict compliance with certified documentation is mandatory, prioritising correctness over fluency is a necessary design choice, and a few seconds of latency is an acceptable trade-off for guaranteed procedural compliance.
+5.4.
+Qualitative Analysis
+Table
+6
+presents two representative failures of existing hybrid QA approaches. In Example 1, NEST extracts only the final digit of the numerical answer, producing a fluent but factually incorrect output. In Example 2, SEMQA generates a plausible quoted span (
+“anyone in the general public”
+) that is absent from the context. Moreover, in this example, NEST correctly answers the query, but the supporting evidence (
+“anyone”
+) is not among the extracted spans.
+In both cases, CHyD produces correct answers while ensuring that quoted spans are exact copies from the source documents. These examples highlight that neither answer fluency nor quoted generation alone can guarantee context faithfulness. Overall, the results show that enforcing faithfulness during decoding changes the behaviour of hybrid QA systems. While existing methods optimise efficiency or fluency, CHyD demonstrates that it is possible to achieve hybrid generation with near-perfect extraction faithfulness, a mandatory requirement in safety-critical applications.
+Table 6.
+Qualitative comparison of hybrid QA outputs using the Qwen3 model. Example 1 highlights a numerical extraction error by NEST, while Example 2 shows an unfaithful quoted generation by SEMQA. Verbatim extracted spans of evidence are highlighted in
+blue
+, verbatim extracted spans that do not match the evidence in
+light blue
+, and generated quotes not present in the context in
+red
+.
+Example 1: Numerical extraction error
+Query
+How many planes were allowed to be operated commercially although not in compliance with FAA safety regulations?
+Context
+… Jim Oberstar, former chairman of the committee said its investigation uncovered a pattern of regulatory abuse and widespread regulatory lapses, allowing
+117 aircraft
+to
+be
+operated commercially although not in compliance with FAA safety
+rules
+.
+Oberstar said …
+Gold answer
+117
+NEST
+1
+[1]
+aircraft were allowed
+[ to]
+be
+[ operated commercially although not in compliance with FAA safety]
+regulations
+[.]
+SEMQA
+[ 117 aircraft ]
+were allowed to be operated commercially although not in compliance with FAA safety rules.
+CHyD (Ours)
+[117]
+planes were allowed to be operated commercially although not in compliance with FAA safety regulations.
+Example 2: Hallucinated quoted span
+Query
+Who could be an air traffic controller irrespective of experience now because of the rule change?
+Context
+In 2014, the FAA changed a long-standing approach to air traffic control candidates that eliminated preferences based on training and experience at flight schools in favor of a personality test open to
+anyone
+irrespective
+of experience
+. The move was made to increase flight
+traffic controller
+racial diversity. Before the
+change
+, candidates who had completed coursework at participating colleges and universities could
+be
+“fast-tracked” for consideration…
+Gold answer
+anyone
+NEST
+Anyone could
+[ be]
+an air
+[ traffic controller]
+irrespective
+[ of experience]
+now because
+[ of]
+the rule
+[ change]
+.
+SEMQA
+Now,
+[ anyone in the general public ]
+could be an air traffic controller irrespective of experience because of the rule change.
+CHyD (Ours)
+Now,
+[ anyone ]
+could be an air traffic controller irrespective of experience because of the rule change.
+5.5.
+Answerability Detection
+Answerability detection is evaluated only on the SEMAeroSQuAD dataset, the only dataset in our experimental setup that contains unanswerable queries. While answerability is not a primary focus of this work, models are explicitly instructed to output
+“No answer”
+when the provided context lacks sufficient evidence, ensuring that extraction constraints are only applied when faithful spans exist.
+Table
+7
+reports the abstention performance of the evaluated approaches across both single-context and multi-context retrieval scenarios. We observe comparable accuracy across all LLMs in detecting unanswerable queries. Notably, Llama-3.1, Mistral-N and Qwen3 maintain strong abstention capabilities, achieving F1 scores above 0.88 across all approaches.
+Across nearly all configurations, CHyD achieves answerability detection metrics that are nearly identical to the unconstrained baseline SEMQA. For example, in the multi-context scenario, CHyD and SEMQA achieve an exact tie in accuracy (0.832) and F1 score (0.896) when using Llama-3.1. Similarly, with Qwen3, CHyD maintains highly competitive accuracy across both single- and multi-context scenarios, trailing SEMQA by less than 0.004.
+This indicates that enforcing faithfulness constraints via CHyD does not reduce the models’ ability to abstain when evidence is missing, even when applied across different model architectures.
+Table 7.
+Answerability detection performance on SEMAeroSQuAD (answerable vs unanswerable queries). Prec.: Precision, Rec.: Recall, Acc.: Accuracy. Note: Llama-3.1 refers to Llama-3.1-8B-Instruct, Mistral-N refers to Mistral-Nemo-Instruct-2407, and Qwen3 refers to Qwen3-4B-Instruct.
+Dataset / LLM
+Approach
+Prec.
+Rec.
+Acc.
+F1
+Prec.
+Rec.
+Acc.
+F1
+SEMAeroSQuAD
+single-context
+multi-context
+Llama-3.1
+NEST
+0.850
+0.973
+0.852
+0.908
+0.800
+0.989
+0.806
+0.885
+SEMQA
+0.880
+0.975
+0.878
+0.923
+0.840
+0.963
+0.832
+0.896
+CHyD (ours)
+0.870
+0.965
+0.867
+0.916
+0.840
+0.964
+0.832
+0.896
+Mistral-N
+NEST
+0.820
+0.990
+0.832
+0.899
+0.790
+0.996
+0.796
+0.880
+SEMQA
+0.840
+0.993
+0.849
+0.908
+0.800
+0.992
+0.811
+0.888
+CHyD (ours)
+0.810
+0.994
+0.824
+0.895
+0.790
+0.995
+0.801
+0.883
+Qwen3
+NEST
+0.790
+0.993
+0.800
+0.882
+0.820
+0.991
+0.828
+0.897
+SEMQA
+0.870
+0.985
+0.880
+0.925
+0.860
+0.979
+0.862
+0.914
+CHyD (ours)
+0.870
+0.984
+0.876
+0.923
+0.860
+0.977
+0.861
+0.914
+6.
+Discussion and Limitations
+This work explicitly prioritises faithfulness over fluency or latency, reflecting mandatory requirements in safety-critical environments, like aircraft maintenance, where answers must strictly adhere to certified documentation. In such settings, properties such as traceability, compliance, and exact reproduction of evidence are mandatory, not optional. Any deviation from the source documentation, even if the output is fluent, can have severe operational consequences.
+Enforcing strict decoding constraints inevitably limits the model’s expressive freedom and may reduce fluency or abstraction. In particular, constraining generation to verbatim extraction when creating quoted spans reduces paraphrasing flexibility and may lead to less fluent answers. However, our results show that this constraint eliminates a significant source of hallucination while preserving competitive answer quality. In safety-critical domains, correctness must take precedence over stylistic considerations, and our results demonstrate that this trade-off is necessary.
+CHyD’s first limitation is its reliance on the switching conditions. While extraction is guaranteed to be faithful once triggered, the model must still learn when to enter EEC mode. In rare cases, the model may skip or delay the extraction trigger (
+‘‘[’’
+) or produce token variants, leading to unquoted or unextracted spans. Future work could mitigate this limitation by fine-tuning the model with an explicit objective for mode switching and introducing dedicated control tokens into the vocabulary (e.g.
+‘‘<EEC>’’
+and
+‘‘</EEC>’’
+) to improve robustness and answer fluency. A second limitation concerns the model’s reduced ability to paraphrase or summarise evidence due to the hard extraction constraints, potentially making CHyD less suited for open-domain settings or creative applications.
+Additionally, strict decoding constraints increase CHyD’s latency compared with SEMQA. While our approach is not optimised for inference time, this increase is due to the evidence extraction phases and scales with the number of quoted spans rather than the length of the answer. This suggests that faithfulness guarantees can be achieved without sacrificing the benefits of hybrid generation. Finally, while SEMAeroSQuAD enables controlled evaluation of faithfulness in closed-domain settings, it is automatically generated and may therefore introduce biases from the generation process. Consequently, complementary human evaluation would be valuable for assessing answer fluency, comprehensiveness, and correctness.
+Finally, a critical distinction must be made between extractive faithfulness and reasoning faithfulness. CHyD provides a hard guarantee for the former: any content within brackets is a verbatim, verified span from the context. However, the reasoning (i.e. the decision of which span to extract) still resides with the base LLM. While CHyD eliminates hallucination within the evidence itself, the logical link between the query and the quoted span remains a subject for future research.
+Overall, our work demonstrates that speculative RAG, previously explored primarily for inference speed-up, can be reoriented to enforce strict evidence extraction. While approaches such as NEST focus on probabilistic span acceptance to improve efficiency, our results suggest that combining speculative RAG with strict faithfulness constraints could offer a promising direction for future research. In particular, strategies that integrate fast speculative decoding with constrained extraction may help improve efficiency while preserving correctness guarantees.
+7.
+Conclusion
+Generative AI has proven to be a highly effective approach for technical question answering. However, in safety-critical use cases where faithfulness guarantees are required, standard generative paradigms fall short. In this work, we showed that existing hybrid and semi-extractive QA approaches can produce fluent answers while altering the quoted spans, creating an illusion of evidence grounding without guaranteeing strong faithfulness to the retrieved context. In particular, methods such as SEMQA may modify quoted spans to improve fluency, citing, in some cases, spans that do not appear in the source documents. Such behaviour is unacceptable in safety-critical applications like aircraft maintenance, where answers must strictly match the certified documentation.
+We presented Constrained Hybrid Decoding (CHyD), a framework that enforces verbatim extraction at decoding time. By shifting the objective of hybrid generation from fluency or efficiency to correctness guarantees via strong extraction constraints, we provide a principled solution for safety-critical QA. While this framework yields a slight trade-off in fluency and modest reductions in generation-oriented metrics, such as ROUGE-L and BERTScore, it provides strong guarantees on evidence faithfulness.
+Our results demonstrate that hybrid generation can be made suitable for safety-critical domains by prioritising evidence correctness over fluency and latency. Although CHyD is not optimised for inference speed, we aim, in future work, to combine existing speculative decoding methods with faithfulness constraints to further improve efficiency. Overall, this work presents a concrete hybrid generation framework that meets the strict requirements of high-stakes domains, such as aircraft maintenance, thereby enabling the reliable deployment of Large Language Models in applications where faithfulness is non-negotiable.
+References
+Borgeaud
+et al.
+(2022)
+S. Borgeaud, A. Mensch, J. Hoffmann, T. Cai, E. Rutherford, K. Millican, G. B. Van Den Driessche, J. Lespiau, B. Damoc, A. Clark, D. De Las Casas, A. Guy, J. Menick, R. Ring, T. Hennigan, S. Huang, L. Maggiore, C. Jones, A. Cassirer, A. Brock, M. Paganini, G. Irving, O. Vinyals, S. Osindero, K. Simonyan, J. Rae, E. Elsen, and L. Sifre
+Improving language models by retrieving from trillions of tokens
+.
+In
+Proceedings of the 39th International Conference on Machine Learning
+,
+K. Chaudhuri, S. Jegelka, L. Song, C. Szepesvari, G. Niu, and S. Sabato (Eds.)
+,
+Proceedings of Machine Learning Research
+, Vol.
+162
+,
+pp. 2206–2240
+.
+External Links:
+Link
+Cited by:
+§2
+.
+Cheng
+et al.
+(2021)
+H. Cheng, Y. Shen, X. Liu, P. He, W. Chen, and J. Gao
+UnitedQA: A hybrid approach for open domain question answering
+.
+In
+Proceedings of the 59th Annual Meeting of the Association for Computational Linguistics and the 11th International Joint Conference on Natural Language Processing (Volume 1: Long Papers)
+,
+C. Zong, F. Xia, W. Li, and R. Navigli (Eds.)
+,
+Online
+,
+pp. 3080–3090
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2
+.
+Comanici
+et al.
+(2025)
+G. Comanici, E. Bieber, M. Schaekermann, I. Pasupat, N. Sachdeva, I. Dhillon, M. Blistein, O. Ram, D. Zhang, E. Rosen,
+et al.
+Gemini 2.5: pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities
+.
+External Links:
+2507.06261
+,
+Link
+Cited by:
+§4.1
+.
+Devlin
+et al.
+(2019)
+J. Devlin, M. Chang, K. Lee, and K. Toutanova
+BERT: pre-training of deep bidirectional transformers for language understanding
+.
+In
+Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)
+,
+J. Burstein, C. Doran, and T. Solorio (Eds.)
+,
+Minneapolis, Minnesota
+,
+pp. 4171–4186
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2
+.
+Dumitru
+et al.
+(2025)
+R. Dumitru, M. Yang, V. Yadav, and M. Surdeanu
+CopySpec: accelerating LLMs with speculative copy-and-paste
+.
+In
+Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing
+,
+C. Christodoulopoulos, T. Chakraborty, C. Rose, and V. Peng (Eds.)
+,
+Suzhou, China
+,
+pp. 26312–26343
+.
+External Links:
+Link
+,
+Document
+,
+ISBN 979-8-89176-332-6
+Cited by:
+§2
+.
+Gao
+et al.
+(2024)
+Y. Gao, Y. Xiong, X. Gao, K. Jia, J. Pan, Y. Bi, Y. Dai, J. Sun, and H. Wang
+Retrieval-augmented generation for large language models: a survey
+.
+External Links:
+2312.10997
+,
+Link
+Cited by:
+§1
+.
+Grattafiori
+et al.
+(2024)
+A. Grattafiori, A. Dubey, A. Jauhri, A. Pandey, A. Kadian, A. Al-Dahle, A. Letman, A. Mathur, A. Schelten, A. Vaughan,
+et al.
+The llama 3 herd of models
+.
+External Links:
+2407.21783
+,
+Link
+Cited by:
+2nd item
+.
+He
+et al.
+(2024)
+Z. He, Z. Zhong, T. Cai, J. Lee, and D. He
+REST: retrieval-based speculative decoding
+.
+In
+Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)
+,
+K. Duh, H. Gomez, and S. Bethard (Eds.)
+,
+Mexico City, Mexico
+,
+pp. 1582–1595
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§1
+,
+§2
+.
+Hokamp and Liu (2017)
+C. Hokamp and Q. Liu
+Lexically constrained decoding for sequence generation using grid beam search
+.
+In
+Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)
+,
+R. Barzilay and M. Kan (Eds.)
+,
+Vancouver, Canada
+,
+pp. 1535–1546
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2
+.
+Huang
+et al.
+(2025)
+L. Huang, W. Yu, W. Ma, W. Zhong, Z. Feng, H. Wang, Q. Chen, W. Peng, X. Feng, B. Qin,
+et al.
+A survey on hallucination in large language models: principles, taxonomy, challenges, and open questions
+.
+ACM Transactions on Information Systems
+43
+(
+2
+),
+pp. 1–55
+.
+External Links:
+Document
+Cited by:
+§1
+,
+§2
+.
+Ji
+et al.
+(2023)
+Z. Ji, N. Lee, R. Frieske, T. Yu, D. Su, Y. Xu, E. Ishii, Y. J. Bang, A. Madotto, and P. Fung
+Survey of hallucination in natural language generation
+.
+ACM Comput. Surv.
+55
+(
+12
+).
+External Links:
+ISSN 0360-0300
+,
+Link
+,
+Document
+Cited by:
+§1
+.
+Khandelwal
+et al.
+(2025)
+A. Khandelwal, M. Gupta, and P. Agrawal
+CoCoA: confidence- and context-aware adaptive decoding for resolving knowledge conflicts in large language models
+.
+In
+Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing
+,
+C. Christodoulopoulos, T. Chakraborty, C. Rose, and V. Peng (Eds.)
+,
+Suzhou, China
+,
+pp. 6846–6866
+.
+External Links:
+Link
+,
+Document
+,
+ISBN 979-8-89176-332-6
+Cited by:
+§2
+.
+Khandelwal
+et al.
+(2020)
+U. Khandelwal, O. Levy, D. Jurafsky, L. Zettlemoyer, and M. Lewis
+Generalization through memorization: nearest neighbor language models
+.
+In
+International Conference on Learning Representations (ICLR)
+,
+External Links:
+Link
+Cited by:
+§2
+.
+Lan
+et al.
+(2023)
+T. Lan, D. Cai, Y. Wang, H. Huang, and X. L. Mao
+Copy is all you need
+.
+In
+11th International Conference on Learning Representations, ICLR 2023
+,
+External Links:
+Link
+Cited by:
+§2
+.
+Leviathan
+et al.
+(2023)
+Y. Leviathan, M. Kalman, and Y. Matias
+Fast inference from transformers via speculative decoding
+.
+In
+Proceedings of the 40th International Conference on Machine Learning
+,
+A. Krause, E. Brunskill, K. Cho, B. Engelhardt, S. Sabato, and J. Scarlett (Eds.)
+,
+Proceedings of Machine Learning Research
+, Vol.
+202
+,
+pp. 19274–19286
+.
+External Links:
+Link
+Cited by:
+§2
+.
+Lewis
+et al.
+(2020)
+P. Lewis, E. Perez, A. Piktus, F. Petroni, V. Karpukhin, N. Goyal, H. Küttler, M. Lewis, W. Yih, T. Rocktäschel, S. Riedel, and D. Kiela
+Retrieval-augmented generation for knowledge-intensive nlp tasks
+.
+In
+Proceedings of the 34th International Conference on Neural Information Processing Systems
+,
+NIPS ’20
+,
+Red Hook, NY, USA
+.
+External Links:
+ISBN 9781713829546
+Cited by:
+§2
+.
+Li
+et al.
+(2024)
+M. Li, X. Chen, A. Holtzman, B. Chen, J. Lin, S. Yih, and V. Lin
+Nearest neighbor speculative decoding for LLM generation and attribution
+.
+Advances in Neural Information Processing Systems
+37
+,
+pp. 80987–81015
+.
+Cited by:
+§1
+,
+§2
+,
+§3
+,
+§4.1
+,
+§4.2
+,
+§4.3
+.
+Lin (2004)
+C. Lin
+ROUGE: a package for automatic evaluation of summaries
+.
+In
+Text Summarization Branches Out
+,
+Barcelona, Spain
+,
+pp. 74–81
+.
+External Links:
+Link
+Cited by:
+§4.3
+.
+Luo
+et al.
+(2022)
+M. Luo, K. Hashimoto, S. Yavuz, Z. Liu, C. Baral, and Y. Zhou
+Choose your QA model wisely: a systematic study of generative and extractive readers for question answering
+.
+In
+Proceedings of the 1st Workshop on Semiparametric Methods in NLP: Decoupling Logic from Knowledge
+,
+R. Das, P. Lewis, S. Min, J. Thai, and M. Zaheer (Eds.)
+,
+Dublin, Ireland and Online
+,
+pp. 7–22
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2
+.
+Mallick
+et al.
+(2023)
+P. Mallick, T. Nayak, and I. Bhattacharya
+Adapting pre-trained generative models for extractive question answering
+.
+In
+Proceedings of the Third Workshop on Natural Language Generation, Evaluation, and Metrics (GEM)
+,
+S. Gehrmann, A. Wang, J. Sedoc, E. Clark, K. Dhole, K. R. Chandu, E. Santus, and H. Sedghamiz (Eds.)
+,
+Singapore
+,
+pp. 128–137
+.
+External Links:
+Link
+Cited by:
+§2
+.
+Pal
+et al.
+(2022)
+A. Pal, L. K. Umapathi, and M. Sankarasubbu
+MedMCQA: a large-scale multi-subject multi-choice dataset for medical domain question answering
+.
+In
+Proceedings of the Conference on Health, Inference, and Learning
+,
+G. Flores, G. H. Chen, T. Pollard, J. C. Ho, and T. Naumann (Eds.)
+,
+Proceedings of Machine Learning Research
+, Vol.
+174
+,
+pp. 248–260
+.
+External Links:
+Link
+Cited by:
+Table 1
+,
+§4.1
+.
+Pillutla
+et al.
+(2021)
+K. Pillutla, S. Swayamdipta, R. Zellers, J. Thickstun, S. Welleck, Y. Choi, and Z. Harchaoui
+MAUVE: measuring the gap between neural text and human text using divergence frontiers
+.
+In
+Proceedings of the 35th International Conference on Neural Information Processing Systems
+,
+NIPS ’21
+,
+Red Hook, NY, USA
+.
+External Links:
+ISBN 9781713845393
+Cited by:
+§4.3
+.
+Rajpurkar
+et al.
+(2018)
+P. Rajpurkar, R. Jia, and P. Liang
+Know what you don’t know: unanswerable questions for SQuAD
+.
+In
+Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 2: Short Papers)
+,
+I. Gurevych and Y. Miyao (Eds.)
+,
+Melbourne, Australia
+,
+pp. 784–789
+.
+External Links:
+Link
+,
+Document
+Cited by:
+Table 1
+,
+§4.1
+.
+Sanh
+et al.
+(2019)
+V. Sanh, L. Debut, J. Chaumond, and T. Wolf
+DistilBERT, a distilled version of bert: smaller, faster, cheaper and lighter
+.
+In
+NeurIPS EMC2 Workshop
+,
+Cited by:
+§4.2
+.
+Schuster
+et al.
+(2024)
+T. Schuster, A. Lelkes, H. Sun, J. Gupta, J. Berant, W. Cohen, and D. Metzler
+SEMQA: semi-extractive multi-source question answering
+.
+In
+Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)
+,
+K. Duh, H. Gomez, and S. Bethard (Eds.)
+,
+Mexico City, Mexico
+,
+pp. 1363–1381
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§1
+,
+§1
+,
+Table 1
+,
+§2
+,
+§3
+,
+§4.1
+,
+§4.2
+,
+§4.3
+.
+See
+et al.
+(2017)
+A. See, P. J. Liu, and C. D. Manning
+Get to the point: summarization with pointer-generator networks
+.
+In
+Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)
+,
+R. Barzilay and M. Kan (Eds.)
+,
+Vancouver, Canada
+,
+pp. 1073–1083
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2
+.
+Sharma
+et al.
+(2024)
+S. Sharma, D. S. Yoon, F. Dernoncourt, D. Sultania, K. Bagga, M. Zhang, T. Bui, and V. Kotte
+Retrieval augmented generation for domain-specific question answering
+.
+arXiv preprint arXiv:2404.14760
+.
+Cited by:
+§2
+.
+Shi
+et al.
+(2024a)
+W. Shi, X. Han, M. Lewis, Y. Tsvetkov, L. Zettlemoyer, and W. Yih
+Trusting your evidence: hallucinate less with context-aware decoding
+.
+In
+Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 2: Short Papers)
+,
+K. Duh, H. Gomez, and S. Bethard (Eds.)
+,
+Mexico City, Mexico
+,
+pp. 783–791
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2
+.
+Shi
+et al.
+(2024b)
+W. Shi, S. Min, M. Yasunaga, M. Seo, R. James, M. Lewis, L. Zettlemoyer, and W. Yih
+REPLUG: retrieval-augmented black-box language models
+.
+In
+Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)
+,
+K. Duh, H. Gomez, and S. Bethard (Eds.)
+,
+Mexico City, Mexico
+,
+pp. 8371–8384
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2
+.
+Shuster
+et al.
+(2021)
+K. Shuster, S. Poff, M. Chen, D. Kiela, and J. Weston
+Retrieval augmentation reduces hallucination in conversation
+.
+In
+Findings of the Association for Computational Linguistics: EMNLP 2021
+,
+M. Moens, X. Huang, L. Specia, and S. W. Yih (Eds.)
+,
+Punta Cana, Dominican Republic
+,
+pp. 3784–3803
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§1
+.
+Signé
+et al.
+(2025)
+Q. Signé, M. Boughanem, J. G. Moreno, and T. Belkacem
+A substring extraction-based rag method for minimising hallucinations in aircraft maintenance question answering
+.
+In
+Proceedings of the 2025 International ACM SIGIR Conference on Innovative Concepts and Theories in Information Retrieval (ICTIR)
+,
+ICTIR ’25
+,
+New York, NY, USA
+,
+pp. 513–521
+.
+External Links:
+ISBN 9798400718618
+,
+Link
+,
+Document
+Cited by:
+§2
+,
+§4.1
+.
+Somasundaram
+et al.
+(2025)
+S. Somasundaram, A. Phukan, and A. Saxena
+PLD+: accelerating LLM inference by leveraging language model artifacts
+.
+In
+Findings of the Association for Computational Linguistics: NAACL 2025
+,
+L. Chiruzzo, A. Ritter, and L. Wang (Eds.)
+,
+Albuquerque, New Mexico
+,
+pp. 6075–6089
+.
+External Links:
+Link
+,
+Document
+,
+ISBN 979-8-89176-195-7
+Cited by:
+§2
+.
+team (2024)
+M. A. team
+Mistral nemo
+.
+External Links:
+Link
+Cited by:
+3rd item
+.
+Team (2025)
+Q. Team
+Qwen3 technical report
+.
+External Links:
+2505.09388
+,
+Link
+Cited by:
+1st item
+.
+Tonmoy
+et al.
+(2024)
+S. Tonmoy, S. Zaman, V. Jain, A. Rani, V. Rawte, A. Chadha, and A. Das
+A comprehensive survey of hallucination mitigation techniques in large language models
+.
+arXiv preprint arXiv:2401.01313
+.
+Cited by:
+§1
+,
+§2
+.
+Wang
+et al.
+(2025a)
+H. Wang, A. Prasad, E. Stengel-Eskin, and M. Bansal
+AdaCAD: adaptively decoding to balance conflicts between contextual and parametric knowledge
+.
+In
+Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)
+,
+L. Chiruzzo, A. Ritter, and L. Wang (Eds.)
+,
+Albuquerque, New Mexico
+,
+pp. 11636–11652
+.
+External Links:
+Link
+,
+Document
+,
+ISBN 979-8-89176-189-6
+Cited by:
+§2
+.
+Wang
+et al.
+(2025b)
+J. Wang, H. Huang, and H. Chen
+MESAQA: a dataset for multi-span contextual and evidence-grounded question answering
+.
+In
+Proceedings of the 31st International Conference on Computational Linguistics
+,
+O. Rambow, L. Wanner, M. Apidianaki, H. Al-Khalifa, B. D. Eugenio, and S. Schockaert (Eds.)
+,
+Abu Dhabi, UAE
+,
+pp. 10891–10901
+.
+External Links:
+Link
+Cited by:
+Table 1
+,
+§4.1
+.
+Worledge
+et al.
+(2024)
+T. Worledge, T. Hashimoto, and C. Guestrin
+The extractive-abstractive spectrum: uncovering verifiability trade-offs in llm generations
+.
+External Links:
+2411.17375
+,
+Link
+Cited by:
+§2
+.
+Yao
+et al.
+(2023)
+S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. R. Narasimhan, and Y. Cao
+ReAct: synergizing reasoning and acting in language models
+.
+In
+The Eleventh International Conference on Learning Representations
+,
+External Links:
+Link
+Cited by:
+§2
+.
+Zhang
+et al.
+(2020)
+T. Zhang, V. Kishore, F. Wu, K. Q. Weinberger, and Y. Artzi
+BERTScore: evaluating text generation with bert
+.
+In
+International Conference on Learning Representations
+,
+External Links:
+Link
+Cited by:
+§4.3
+.
+Zhao
+et al.
+(2026)
+P. Zhao, H. Zhang, Q. Yu, Z. Wang, Y. Geng, F. Fu, L. Yang, W. Zhang, J. Jiang, and B. Cui
+Retrieval-augmented generation for ai-generated content: a survey
+.
+Data Science and Engineering
+,
+pp. 1–29
+.
+Cited by:
+§1
+,
+§1
+,
+§2
+,
+§2
+.

@@ -1,0 +1,27 @@
+{
+  "success": false,
+  "stage": "access_token_preflight",
+  "draft_created": false,
+  "media_id": null,
+  "errcode": 40164,
+  "reason": "WeChat API rejected both currently tested outbound IP addresses because neither is in the account allowlist.",
+  "default_api_egress": "104.251.232.224",
+  "direct_api_egress": "121.32.254.149",
+  "dry_run": "passed",
+  "inline_image_count": 2,
+  "cover": "imgs/article-cover.png",
+  "cover_dimensions": [
+    1923,
+    818
+  ],
+  "center_square_crop": "passed",
+  "mobile_430px": "passed",
+  "local_article": "article-anti-ai.md",
+  "local_publish_preview": "wechat-publish-preview.html",
+  "historical_failure": true,
+  "resolved": true,
+  "resolved_by": "Publishing through the already configured sg-2c4g-reality node instead of the Smart Group route",
+  "original_next_step": "Add 104.251.232.224 to the Official Account API IP allowlist, then publish from article-anti-ai.md and verify the returned media_id with draft/get.",
+  "next_step": "No action needed for this draft. The earlier request to allowlist 104.251.232.224 is withdrawn.",
+  "verified_media_id": "GHixSPLvYVluGTAOLz6FeYCDtMzqx1XPGvQd9MNg84MqgNDnyT6l9qy5P_EK7e4y"
+}

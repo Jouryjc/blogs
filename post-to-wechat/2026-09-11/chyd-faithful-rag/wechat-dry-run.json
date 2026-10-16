@@ -1,0 +1,9 @@
+{
+  "articleType": "news",
+  "title": "RAG 引用也会编：CHyD 把原文约束写进解码",
+  "author": "蒸馏小余",
+  "digest": "RAG 找对资料，也可能把引用改写错。CHyD 在摘录阶段限制可生成的 token，让引文沿原文连续片段输出。拆解机制、实验结果，以及引用忠实仍不等于回答正确的边界。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-iriKt2/temp-article.html",
+  "contentLength": 18455,
+  "placeholderImageCount": 2
+}

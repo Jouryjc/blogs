@@ -1,0 +1,19 @@
+{
+  "path": "post-to-wechat/2026-09-29/worldlabs-amd-spatial-ai/worldlabs-amd-spatial-ai.md",
+  "title": "李飞飞宣布 World Labs 拟加入 AMD：空间智能要打通模型与硬件",
+  "chinese_chars_excluding_code": 1288,
+  "paragraph_count": 16,
+  "heading_count_h2_to_h4": 3,
+  "link_count": 10,
+  "image_count": 0,
+  "code_block_count": 0,
+  "cta_keyword_hits": [],
+  "ai_smell_hits": [
+    "真正"
+  ],
+  "warnings": [
+    "CTA/follow-conversion signals are weak.",
+    "No images found; WeChat technical articles often need at least one visual anchor.",
+    "Few subheadings; mobile scanning may be weak."
+  ]
+}

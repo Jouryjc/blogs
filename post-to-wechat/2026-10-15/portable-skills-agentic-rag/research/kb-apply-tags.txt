@@ -1,0 +1,5 @@
+CHANGED: 3   SKIPPED(already tagged): 195   ERRORS: 0
+--- changed files ---
+  + post-to-wechat/2026-10-15/portable-skills-agentic-rag/portable-skills-agentic-rag.md
+  + raw/portable-skills-2610-14428.md
+  + post-to-wechat/2026-10-15/portable-skills-agentic-rag/research-notes.md

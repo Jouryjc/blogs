@@ -20,6 +20,7 @@ moc:
 related:
   - "[[x-to-markdown/akshay_pachaar/2074502882812952666/your-kv-caching-is-broken]]"
   - "[[post-to-wechat/2026-08-21/lmcache-kv-cache/source/research-notes]]"
+  - "[[post-to-wechat/2026-09-08/kvmem-agent-workspace/kvmem-agent-workspace]]"
 ---
 
 # Agent 上下文越跑越贵，先把 KV Cache 从推理进程里拆出来

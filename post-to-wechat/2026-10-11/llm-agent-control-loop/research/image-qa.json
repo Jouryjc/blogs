@@ -1,0 +1,18 @@
+{
+  "cover_dimensions": [
+    1920,
+    819
+  ],
+  "cover_ratio": 2.3443223443223444,
+  "center_square": [
+    550,
+    0,
+    1369,
+    819
+  ],
+  "source_assets_untouched": true,
+  "inline_images": 3,
+  "cover_revision": "native-edit-crop-safe-v2",
+  "center_square_visual_review": "passed: all title text, workflow cards and labels survive centered1:1crop after native edit",
+  "body_diagrams_visual_review": "passed: all3diagrams checked at366px imagewidth within430pxpage; budgetbranch enlarged bynativeedit"
+}

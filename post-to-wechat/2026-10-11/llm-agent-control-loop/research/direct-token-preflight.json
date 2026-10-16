@@ -1,0 +1,8 @@
+{
+  "success": false,
+  "route": "direct, all proxy env removed",
+  "curl_exit": 0,
+  "error_code": 40164,
+  "error_exit_ip": "120.229.48.214",
+  "api_tls_and_json_reached": true
+}

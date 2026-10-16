@@ -1,0 +1,24 @@
+Date: 2026-10-11 Asia/Singapore
+Source spine: Maarten Grootendorst, A Visual Guide to LLM Agents, 2025-03-17.
+Original summary scope: Memory, Tools, Planning, multi-agent collaboration; mention ReAct/reflection at concept level. Not a full translation or exhaustive coverage. No original figures copied; no historical framework rankings or 2025 predictions carried forward.
+Raw capture: raw/maarten-llm-agents-20250317/source.html and raw/maarten-llm-agents-20250317.md. Body frozen; captured normalized-body SHA256 in capture.json.
+
+Primary verification conducted by research_check agent:
+1. Anthropic https://www.anthropic.com/engineering/building-effective-agents — workflows use predefined code paths; agents dynamically determine process/tool use; use simple solutions; environmental feedback and stopping conditions. Current draft /research URL redirects to this /engineering canonical location; canonical URL preferred.
+2. LangGraph https://docs.langchain.com/oss/python/langgraph/persistence — checkpoints store thread graph state at execution steps; support recovery and human intervention. Cross-thread store and semantic retrieval are separate concepts. In-memory saver does not survive process restart. No exactly-once side effect guarantee inferred.
+3. MCP https://modelcontextprotocol.io/docs/learn/architecture and https://modelcontextprotocol.io/specification/2026-07-28/architecture — Host manages clients/context/policies; Client communicates with Server; Server offers tools/resources/prompts. Tool access control and parameter validation remain system responsibilities. Avoid 2025 protocol/session details because current docs have changed.
+
+Independent editorial recommendations, not source author's measurements:
+- report task and failed-save scene are explicitly hypothetical teaching examples.
+- preserve current input, exact task progress, cross-task memory according to use; structured progress separates completion from retrieved anecdotes.
+- distinguish proposed tool call, execution response, verified external result.
+- idempotency/recovery method depends on actual external API. Does not promise all APIs support idempotency keys.
+- checkpoint alone cannot prevent a duplicate write after a timeout; query or idempotency mechanism required.
+- verify references against original sources; self-review does not certify existence.
+- budgets and failure counters are design advice, no invented default numeric threshold.
+- multi-agent value depends on independent work, distinct permissions/evidence or runtime decomposition; no benchmark/cost improvement promise.
+- handoff YAML is author-created teaching format and not a framework API.
+
+Voice: default xiaoyu-style.md, no user-selected sample; no invented personal testing or experience.
+Publication authorization: user explicitly requests credited Xiaoyu rewrite and push to Official Account draft box.
+Network tools: AgentKey MCP not exposed in this session; original source opened with built-in browser and archived via curl. Official supplemental sources verified via built-in web fallback.

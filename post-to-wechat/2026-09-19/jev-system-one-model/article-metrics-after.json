@@ -1,0 +1,19 @@
+{
+  "path": "article-anti-ai.md",
+  "title": null,
+  "chinese_chars_excluding_code": 1993,
+  "paragraph_count": 38,
+  "heading_count_h2_to_h4": 6,
+  "link_count": 1,
+  "image_count": 0,
+  "code_block_count": 0,
+  "cta_keyword_hits": [
+    "关注",
+    "收藏",
+    "清单"
+  ],
+  "ai_smell_hits": [],
+  "warnings": [
+    "No images found; WeChat technical articles often need at least one visual anchor."
+  ]
+}

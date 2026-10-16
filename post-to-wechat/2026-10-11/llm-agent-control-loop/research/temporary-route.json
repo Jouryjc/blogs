@@ -1,0 +1,29 @@
+{
+  "started_at": "2026-10-11T12:58:32Z",
+  "state": "stopped",
+  "proxy_url": "http://127.0.0.1:56915",
+  "pid": 45890,
+  "temporary_directory": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/xiaoyu-wechat-route-q7lqf6lw",
+  "source_config": "/Users/yjcjour/Desktop/Jouryjc/vpn/new-cnix.yaml",
+  "node_name": "sg-2c4g-reality",
+  "persistent_config_modified": false,
+  "system_proxy_modified": false,
+  "whitelist_modified": false,
+  "token_preflight_success": false,
+  "cleanup_complete": true,
+  "token_preflight_at": "2026-10-11T13:00:22.171Z",
+  "token_preflight_error": "non-json-response",
+  "previous_pid": 42223,
+  "binary_variant": "mihomo-smart",
+  "protocol_diagnosis": "Upstream VLESS/Reality connection fails certificate verification before the tunneled api.weixin.qq.com TLS session. Both app mihomo and mihomo-smart reproduce it.",
+  "upstream_error": "x509 certificate not trusted",
+  "same_node_in_three_existing_configs": true,
+  "configured_server_is_prior_whitelist_ip": true,
+  "resolved_upstream_ips": [
+    "34.21.201.61"
+  ],
+  "active_provider_has_prior_whitelist_server": false,
+  "cleanup_at": "2026-10-11T13:01:20Z",
+  "temporary_config_deleted": true,
+  "temporary_listener_closed": true
+}

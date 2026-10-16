@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "codex_result": {
+    "images": [
+      "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-16/gavel-native-skill-routing/illustrations/01-routing.png"
+    ],
+    "notes": "已使用原生 imagegen 生成并保存 1 张 PNG，1448×1086，4:3。已检查中文、向量库到 Glance 的连接及候选全文进入 Verdict 的流程，文件完整写入并验证。"
+  },
+  "codex_exit_code": 0,
+  "timed_out": false
+}

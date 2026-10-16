@@ -1,0 +1,15 @@
+{
+  "status": "verified_in_wechat_draft_box",
+  "media_id": "GHixSPLvYVluGTAOLz6FefPmZipt8JfA2pUiYM-qGwVjdVy0pi3fuC8ohFZG8KEV",
+  "title": "RAG 引用也会编：CHyD 把原文约束写进解码",
+  "published_source": "article-anti-ai.md",
+  "published_source_sha256": "a46395b564642f739bd36abef925dc5d90921d76b9172313a163726d853d098f",
+  "chinese_chars_including_captions": 3157,
+  "body_images": 2,
+  "cover_image": true,
+  "remote_readback_success": true,
+  "asset_get_200": 3,
+  "mobile_qa": "passed",
+  "source": "https://arxiv.org/abs/2609.10046",
+  "note": "Saved to Official Account draft box; not mass-sent to subscribers."
+}

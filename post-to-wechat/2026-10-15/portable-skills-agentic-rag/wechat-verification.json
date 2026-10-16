@@ -1,0 +1,48 @@
+{
+  "verified_at": "2026-10-15T15:28:16.889Z",
+  "success": true,
+  "media_id": "GHixSPLvYVluGTAOLz6FeW4-lfr0Mq792097xdHI3qL3Lh_w2J3Cl2HFixUiTnhf",
+  "title": "RAG 维护太重？Airbnb 用 Skill 简化客服流程",
+  "author": "蒸馏小余",
+  "digest": "Airbnb 把客服检索流程装进 Skill：Wiki 负责找路，原文负责举证，脚本负责验收。拆开 99.2% 与 83.3%，看清轻量方案的条件和代价。",
+  "inline_image_count": 3,
+  "thumb_media_id": "GHixSPLvYVluGTAOLz6FeQSSN84UIujG3Ek5JDz2m980D6y3BE2P0V0C--mWGycm",
+  "checks": {
+    "one_article": true,
+    "same_media_id": true,
+    "title_matches": true,
+    "author_matches": true,
+    "digest_matches": true,
+    "cover_present": true,
+    "three_inline_images": true,
+    "three_distinct_inline_images": true,
+    "four_distinct_assets": true,
+    "all_assets_http_200": true,
+    "no_placeholders_or_local_paths": true,
+    "source_reference_present": true,
+    "core_topics_present": true,
+    "classic_blue_present": true
+  },
+  "assets": [
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9pgOTFpLaHCiaibl29ZsYIsqPvUnuEsmfCZdB3Eo1xkaQe6WvW5s1LDm6jUMGv3Cle68Hua1pWKGibAhViae3B2CIxGvnEgXmw4ZPU/640?from=appmsg",
+      "http_status": 200,
+      "content_type": "image/jpeg"
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9qnfgDal5XOyK8CskpXfibO26XaZ7Af1zwpKlic4uHBeXtAXAY7RvMmVgzGZOFeHqGWc60o7MjolKyyjCelicZmiazAicr4p9QaHqvA/640?from=appmsg",
+      "http_status": 200,
+      "content_type": "image/jpeg"
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9oib0qHLGpB87kiaJ2ICrBjNWIcyGx7EsgawgklggrAqLDUtsI5TRvvJjxw3yDza6Y27WViaskbwI0UXDCNhjdtV6mq99Iy51zepM/640?from=appmsg",
+      "http_status": 200,
+      "content_type": "image/jpeg"
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9pyySILG3bdOZxictZzYIX3znowES2s4lgTR0XEcyoBwiavajBuoFEN7UMM7aWApCo7HickQngPmFVibXYNMw300icKeXJP5XTOVVpE/0?wx_fmt=jpeg",
+      "http_status": 200,
+      "content_type": "image/jpeg"
+    }
+  ]
+}

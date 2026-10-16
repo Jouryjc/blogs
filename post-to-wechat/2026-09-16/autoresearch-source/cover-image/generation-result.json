@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "images": [
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-09-16/autoresearch-source/imgs/article-cover.png"
+  ],
+  "width": 1923,
+  "height": 818,
+  "aspect_ratio": 2.3508557457,
+  "generation_method": "native image_gen tool in current task",
+  "source_image": "/Users/yjcjour/.codex/generated_images/01a0a7c7-474c-7f90-92bc-0f1ac82b8057/exec-b0e74b34-a7fe-470c-ab90-642f58addee5.png",
+  "prompt_file": "cover-prompt.md",
+  "style_reference": "../imgs/autoresearch-roles.png",
+  "iterations": 2,
+  "revision": "Narrowed the three-card central workflow after visual QA found the initial row exceeded the square crop safe area. All text and the complete workflow fit the final central square.",
+  "visual_qa": {
+    "text_legible": true,
+    "exact_requested_text": true,
+    "headline": ["让 Agent", "自己做实验"],
+    "workflow": ["改代码", "跑实验", "看结果"],
+    "other_text": ["autoresearch", "源码拆解"],
+    "extra_text_absent": true,
+    "central_square_safe": true,
+    "central_square_x": [552.5, 1370.5],
+    "workflow_approx_x": [590, 1333],
+    "notes": "Final source and copied workspace image were inspected with view_image. Headline, top label, all workflow cards and arrows, and closing label are contained inside the central square. Wings contain decorative engineer and robot only. Parent task will create and inspect the actual square preview."
+  }
+}

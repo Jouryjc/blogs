@@ -1,0 +1,39 @@
+{
+  "verified_at": "2026-09-29T06:12:45.999Z",
+  "success": true,
+  "media_id": "GHixSPLvYVluGTAOLz6Fec_PcbA-BSx9ezTLPiGiUe4M7frGsmSTYHUdFdCjQ2x7",
+  "title": "Agent 接多个模型，先把路由、协议和回退接稳：AutoJev 源码拆解",
+  "author": "蒸馏小余",
+  "digest": "沿一次 Agent 请求拆开 AutoJev：配置接管、模型路由、Jev 决策、协议转换、失败回退和本地信任边界。",
+  "inline_image_count": 2,
+  "thumb_media_id": "GHixSPLvYVluGTAOLz6FeckkXcxjkLfyvQQVJgwmm0mKmBW5hl4bPi61fQ5yvvuT",
+  "checks": {
+    "one_article": true,
+    "same_media_id": true,
+    "title_matches": true,
+    "author_matches": true,
+    "digest_matches": true,
+    "cover_present": true,
+    "two_inline_images": true,
+    "no_local_paths_or_placeholders": true,
+    "source_reference_present": true,
+    "mechanism_sections_present": true,
+    "classic_blue_present": true,
+    "all_assets_http_200": true,
+    "images_replaced": true
+  },
+  "assets": [
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9qergicoCQ1w1F7INwvqBia3h09ql6bmqcSIh4icKPicoibCpO1UNl8klTTYsu0qRuvrLPsic6ibYx2WjP6CABu4pfGpMktcoLRwGVicE0/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9qgQibJqtoOBsHAOJmg4mGftn8snQORq09t1DvIDib6YQ9HykLHvN34iblnlNC81ccfkxEOkjKHAYzM1JdBaY2ZU4cYRwFwLPROPs/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "http://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9rNvANDkRJEnibFnLibIhNUVX1oxUia0nHdWric2z3WVHbIObc1z0ZicuVbg4Ibicvicb2Qud6JKmnt5LuerqxSHXViaY48piaUd9h2Zgk8/0?wx_fmt=jpeg",
+      "http_status": 200
+    }
+  ]
+}

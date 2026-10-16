@@ -1,0 +1,7 @@
+{
+  "controlled_forward_cancel_exit": 0,
+  "purpose": "verify sharedclient restoresconfiguredforward onalive master",
+  "verification_pending": false,
+  "restored_forward_and_draft_get_passed": true,
+  "verified_media_id": "GHixSPLvYVluGTAOLz6FeXxGjYnx674gKHQPP-ZZArq4nnRS5y4ZOxOSfCILupVr"
+}

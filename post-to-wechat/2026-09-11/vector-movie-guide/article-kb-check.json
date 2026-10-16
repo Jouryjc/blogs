@@ -1,0 +1,11 @@
+{
+  "new_notes": 2,
+  "tags_changed": 2,
+  "tag_errors": 0,
+  "new_unclassified_notes": 0,
+  "existing_unclassified_files": 123,
+  "existing_unclassified_location": "site/README.md and site/node_modules",
+  "existing_dead_link": "reports/x-hot-ai-agent-engineering/2026-07-12.md",
+  "existing_dead_link_verified_in_HEAD": true,
+  "new_broken_wikilinks": 0
+}

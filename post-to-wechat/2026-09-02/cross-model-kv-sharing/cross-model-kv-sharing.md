@@ -22,6 +22,7 @@ related:
   - "[[post-to-wechat/2026-09-02/cross-model-kv-sharing/source/research-notes]]"
   - "[[post-to-wechat/2026-08-21/lmcache-kv-cache/lmcache-kv-cache]]"
   - "[[post-to-wechat/2026-08-30/llm-cache-four-layers/llm-cache-four-layers]]"
+  - "[[post-to-wechat/2026-09-08/kvmem-agent-workspace/kvmem-agent-workspace]]"
 ---
 
 # 模型切换别再重算长上下文：KV Cache 开始跨模型接力
