@@ -1,0 +1,62 @@
+[
+  {
+    "figure": 1,
+    "url": "https://arxiv.org/html/2610.28380v1/figure1_overview.png",
+    "file": "raw/oo-harness-2610.28380/imgs/figure-1.png",
+    "caption": "Figure 1: Three ways to organize harness adaptation. (a) A single global harness serves all tasks.\n(b) A router selects among independent harness implementations.\n(c) OO-Harness selects among specialized harnesses that share code through\ninheritance."
+  },
+  {
+    "figure": 2,
+    "url": "https://arxiv.org/html/2610.28380v1/train_test_setting.png",
+    "file": "raw/oo-harness-2610.28380/imgs/figure-2.png",
+    "caption": "Figure 2: Problem setting. We use a train/test split: harnesses evolve on discovery tasks and are\nevaluated on disjoint held-out tasks."
+  },
+  {
+    "figure": 3,
+    "url": "https://arxiv.org/html/2610.28380v1/figure2_method.png",
+    "file": "raw/oo-harness-2610.28380/imgs/figure-3.png",
+    "caption": "Figure 3: OO-Harness training and test-time execution. (1) Base execution records initialize task clusters. (2) The evolution agent builds and evaluates subclasses, updating\nlessons from execution feedback. (3) The resulting harness hierarchy, harness descriptions, and\nrouting lessons are frozen for testing. (4) The harness router uses the task, observable base trajectory,\nand frozen routing lessons to select a specialized harness or reuse the\nbase result."
+  },
+  {
+    "figure": 4,
+    "url": "https://arxiv.org/html/2610.28380v1/search_summary_main.svg",
+    "file": "raw/oo-harness-2610.28380/imgs/figure-4.svg",
+    "caption": "Figure 4: Global versus hierarchical harness optimization. Compared with Meta-Harness , OO-Harness shows (a) larger early training gains,\n(b) shorter recorded search time, and (c) higher held-out scores.\nCurves align runs by their fraction of recorded updates."
+  },
+  {
+    "figure": 5,
+    "url": "https://arxiv.org/html/2610.28380v1/inheritance_ablation.svg",
+    "file": "raw/oo-harness-2610.28380/imgs/figure-5.svg",
+    "caption": "Figure 5: Inheritance ablation on Workspace-Bench. We find that learning through inheritance outperforms Flat and Base-reset."
+  },
+  {
+    "figure": 6,
+    "url": "https://arxiv.org/html/2610.28380v1/cluster_comparison_main.svg",
+    "file": "raw/oo-harness-2610.28380/imgs/figure-6.svg",
+    "caption": "Figure 6: Learned clusters and an example router lesson. Panels (a,b) compare learned clusters (rows) with domains or task types\n(columns); cells count shared discovery tasks. AutomationBench clusters\nlargely reflect execution needs, while Workspace-Bench clusters largely follow\ntask types. Panel (c) schematically shows how repeated query-parsing\nerrors in a Base trajectory match a saved routing lesson, leading to\nselection of an API error-normalizer harness. Blank cells are zero;\nWorkspace-Bench column IDs match the numbered rows."
+  },
+  {
+    "figure": 7,
+    "url": "https://arxiv.org/html/2610.28380v1/ood_transfer.svg",
+    "file": "raw/oo-harness-2610.28380/imgs/figure-7.svg",
+    "caption": "Figure 7: Base reuse on the selected OOD test tasks. After evolution on the disjoint training split, OO-Harness reuses Base on\nevery test task, preserving its performance, while applying the learned Meta-Harness harness reduces PASS."
+  },
+  {
+    "figure": 8,
+    "url": "https://arxiv.org/html/2610.28380v1/document_backend_main.svg",
+    "file": "raw/oo-harness-2610.28380/imgs/figure-8.svg",
+    "caption": "Figure 8: Generating a Word document through the file backend. For the same illustrative write_file call, the base backend\nsaves text under a .docx filename; the specialized backend\nrenders the text into a binary document."
+  },
+  {
+    "figure": 9,
+    "url": "https://arxiv.org/html/2610.28380v1/shared_ancestor_case.svg",
+    "file": "raw/oo-harness-2610.28380/imgs/figure-9.svg",
+    "caption": "Figure 9: Adding execution checks through inheritance. Successive nodes add a missing-write completion check, a near-budget\nreminder, and tool-error guidance. Arrows show inheritance.\nThe filled node s29 is active; s9 and s12 are inactive ancestors\nthat supply inherited behavior."
+  },
+  {
+    "figure": 10,
+    "url": "https://arxiv.org/html/2610.28380v1/cluster_toolathlon_appendix.svg",
+    "file": "raw/oo-harness-2610.28380/imgs/figure-10.svg",
+    "caption": "Figure 10: Learned task clusters on Toolathlon-GYM. Rows are learned clusters and columns are evaluated AAH app groups.\nCells count shared discovery tasks, showing how a cluster can span\nseveral applications. Blank cells are zero; Base and unclustered tasks\nare omitted."
+  }
+]

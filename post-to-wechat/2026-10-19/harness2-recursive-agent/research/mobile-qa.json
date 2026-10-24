@@ -1,0 +1,75 @@
+{
+  "verified_at": "2026-10-19T00:04:26.381489+00:00",
+  "success": true,
+  "browser": "Google Chrome headless through Playwright",
+  "html": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/doocs-wechat-rendered.html",
+  "viewport": {
+    "width": 430,
+    "height": 920
+  },
+  "checks": {
+    "viewport_430px": true,
+    "no_document_overflow": true,
+    "no_body_overflow": true,
+    "no_overflowing_content_elements": true,
+    "three_inline_images": true,
+    "expected_original_paper_images": true,
+    "all_inline_images_loaded": true,
+    "no_placeholders": true,
+    "cover_ratio_2_35": true,
+    "cover_resolution_sufficient": true
+  },
+  "metrics": {
+    "viewport_width": 430,
+    "document_scroll_width": 430,
+    "body_scroll_width": 430,
+    "content_width": 382,
+    "page_height": 11501,
+    "overflowing_elements": [],
+    "inline_images": [
+      {
+        "src": "imgs/ppc.png",
+        "alt": "先跑一次，再改配置：Propose–Probe–Compose",
+        "loaded": true,
+        "natural_width": 1536,
+        "natural_height": 1024,
+        "rendered_width": 366,
+        "rendered_height": 244
+      },
+      {
+        "src": "imgs/layers.png",
+        "alt": "两层递归：任务内改配置，任务间留经验",
+        "loaded": true,
+        "natural_width": 1536,
+        "natural_height": 1024,
+        "rendered_width": 366,
+        "rendered_height": 244
+      },
+      {
+        "src": "imgs/budget.png",
+        "alt": "k 决定搜索宽度或深度，以及额外执行成本",
+        "loaded": true,
+        "natural_width": 1536,
+        "natural_height": 1024,
+        "rendered_width": 366,
+        "rendered_height": 244
+      }
+    ],
+    "unresolved_placeholders": false
+  },
+  "cover_metrics": {
+    "width": 1921,
+    "height": 819,
+    "ratio": 2.3455433455433456
+  },
+  "screenshots": [
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/research/mobile-first-screen.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/research/mobile-full.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/research/mobile-image-1.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/research/mobile-image-2.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/research/mobile-image-3.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/research/cover-wide-preview.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/research/cover-centered-square-preview.png"
+  ],
+  "visual_review": "Inspect article screenshots, original paper labels and centered square cover crop before delivery."
+}

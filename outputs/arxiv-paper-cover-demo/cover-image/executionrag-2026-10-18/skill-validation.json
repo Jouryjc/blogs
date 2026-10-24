@@ -1,0 +1,23 @@
+{
+  "skill": "/Users/yjcjour/.codex/skills/arxiv-paper-cover",
+  "structure_validation": "Skill is valid!",
+  "existing_skill_files_checked": 52,
+  "existing_skill_files_changed": [],
+  "forward_test": "Independent agent produced paper brief and prompt from local paper HTML without blocking questions",
+  "image_generation": "native image generation completed; image reviewed against source brief",
+  "files": {
+    "SKILL.md": "329043de4b9d2284aec2a3dd3519ae06a268a06b259e5200e75df62523e54217",
+    "references/brief-template.md": "4dd350a8e500c980d5fa60b74f49732e0bd64fb0fd0edcc6b1f770fe49f58184",
+    "references/professional-style.md": "6098a325d2670c614112f5d428c422570d79d89a9031037fb81ee7bdc51945ec",
+    "agents/openai.yaml": "40f0584c86f5ba398931d4bf3ab38994dea60c844e4b28d6246478616eb1f222",
+    "scripts/preview_cover.py": "b8ce91ee13be4a3a5e6968e1d83084db0d0581692c357125380b0b4f303bd070"
+  },
+  "sample_cover": "/Users/yjcjour/Documents/code/2026/4/blogs/outputs/arxiv-paper-cover-demo/cover-image/executionrag-2026-10-18/generated/paper-cover-executionrag.png",
+  "sample_dimensions": {
+    "width": 1880,
+    "height": 800
+  },
+  "sample_sha256": "fff6f717fec850d7b0712e243b1183e61ae4150ba6eb76988563921671083b3c",
+  "sample_geometry_pass": true,
+  "sample_visual_review": "passed; see cover-review.md"
+}

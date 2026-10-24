@@ -11,6 +11,10 @@ tags:
 
 ## 文章
 
+- [[tider-temporal-memory|Agent 记得内容却认错时间：TIDER 给检索加一道时间窗]] · 2026-10-20
+
+- [[harness2-recursive-agent|让 Agent 改进自己的工作流：谷歌 Harness² 上手与原理]] · 2026-10-19 · [[harness2-source|官方仓库原文]]
+
 - [[llm-agent-control-loop|Agent 任务跑不完，先把记忆、工具和验收接成闭环]] · 2026-10-11
 - [[kvmem-agent-workspace|Agent 压缩丢了细节，KVMem 把旧上下文存成 KV]] · 见 [[context-engineering]] / [[prompt-caching]] / [[agent-runtime]]
 - [[wechat-drafts/2026-08-10-agent-memory-observations/article|你的 Agent 什么都记得，却什么都不懂：记忆系统缺的不是检索，是模式识别]] · 见 [[knowledge-base]]
@@ -27,6 +31,10 @@ tags:
 - [[agents-md-claude-md|AGENTS.md / CLAUDE.md:把项目记忆写成工作契约]] · 见 [[claude-code]]
 
 ## 原始素材
+
+- [[tider-2610-23598|TIDER：长期 Agent 记忆的时间定位与双通道检索（论文原文）]] · arXiv:2610.23598
+
+- [[harness2-source|Harness²：递归改进 Agent 运行配置（官方仓库）]]
 
 - [[maarten-llm-agents-20250317|Maarten：A Visual Guide to LLM Agents（原文）]] · 解读 [[llm-agent-control-loop]]
 - [[post-to-wechat/2026-09-08/kvmem-agent-workspace/source/research-notes|KVMem 机制、实验边界与发布研究笔记]] · 解读 [[kvmem-agent-workspace]]

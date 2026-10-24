@@ -1,0 +1,75 @@
+{
+  "verified_at": "2026-10-20T23:55:43.770015+00:00",
+  "success": true,
+  "browser": "Google Chrome headless through Playwright",
+  "html": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/doocs-wechat-rendered.html",
+  "viewport": {
+    "width": 430,
+    "height": 920
+  },
+  "checks": {
+    "viewport_430px": true,
+    "no_document_overflow": true,
+    "no_body_overflow": true,
+    "no_overflowing_content_elements": true,
+    "three_inline_images": true,
+    "expected_original_paper_figures": true,
+    "all_inline_images_loaded": true,
+    "no_placeholders": true,
+    "cover_ratio_2_35": true,
+    "cover_resolution_sufficient": true
+  },
+  "metrics": {
+    "viewport_width": 430,
+    "document_scroll_width": 430,
+    "body_scroll_width": 430,
+    "content_width": 382,
+    "page_height": 9567,
+    "overflowing_elements": [],
+    "inline_images": [
+      {
+        "src": "imgs/paper/teaser1.png",
+        "alt": "原论文图 1：相似事件发生在不同时间，时间窗口帮助找回目标记忆",
+        "loaded": true,
+        "natural_width": 1993,
+        "natural_height": 699,
+        "rendered_width": 366,
+        "rendered_height": 128
+      },
+      {
+        "src": "imgs/paper/frame1.png",
+        "alt": "原论文图 2：TIDER 的时间定位、检索流程与 GRPO 训练总览",
+        "loaded": true,
+        "natural_width": 1514,
+        "natural_height": 865,
+        "rendered_width": 366,
+        "rendered_height": 209
+      },
+      {
+        "src": "imgs/paper/lifebench_controller_ablation_delta_heatmap.png",
+        "alt": "原论文图 4：固定检索与重排时，各定位器相对 TIDER 的准确率差值",
+        "loaded": true,
+        "natural_width": 458,
+        "natural_height": 338,
+        "rendered_width": 366,
+        "rendered_height": 270
+      }
+    ],
+    "unresolved_placeholders": false
+  },
+  "cover_metrics": {
+    "width": 1880,
+    "height": 800,
+    "ratio": 2.35
+  },
+  "screenshots": [
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/research/mobile-first-screen.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/research/mobile-full.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/research/mobile-image-1.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/research/mobile-image-2.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/research/mobile-image-3.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/research/cover-wide-preview.png",
+    "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/research/cover-centered-square-preview.png"
+  ],
+  "visual_review": "Inspect article screenshots, original paper figure labels and centered square cover crop before delivery."
+}

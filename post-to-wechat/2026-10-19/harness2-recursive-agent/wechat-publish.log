@@ -1,0 +1,21 @@
+[wechat-api] Theme: grace, color: #0F4C81, citeStatus: true
+[wechat-api] Rendering markdown with placeholders via md-to-wechat: grace, color: #0F4C81, citeStatus: true
+[wechat-api] HTML generated: /var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-LD9gsA/temp-article.html
+[wechat-api] Placeholder images: 3
+[wechat-api] Title: 让 Agent 改进自己的工作流：谷歌 Harness² 上手与原理
+[wechat-api] Author: 蒸馏小余
+[wechat-api] Digest: 从无密钥 demo 到真实任务，拆解 Harness² 如何用执行对照改进 Agent 的提示词、工...
+[wechat-api] Type: news
+[wechat-api] Credentials source: ~/.baoyu-skills/.env
+[wechat-api] Fetching access token...
+[wechat-api] Uploading body images...
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/imgs/ppc.png
+[wechat-api] Processed ppc.png for body upload: compressed 2.27MB source below 1MB, encoded as JPEG (82 quality)
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/imgs/layers.png
+[wechat-api] Processed layers.png for body upload: compressed 1.87MB source below 1MB, encoded as JPEG (82 quality)
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/imgs/budget.png
+[wechat-api] Processed budget.png for body upload: compressed 2.26MB source below 1MB, encoded as JPEG (82 quality)
+[wechat-api] Uploading cover: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/imgs/article-cover.png
+[wechat-api] Cover uploaded successfully, media_id: GHixSPLvYVluGTAOLz6FefgQFRvC8FNIL34rzexmrWVmDFpFed6TwaH9rTKWIFju
+[wechat-api] Publishing to draft...
+[wechat-api] Published successfully! media_id: GHixSPLvYVluGTAOLz6FeS-WLFVOpT_rLYDvl3d4NFOiAx10buLMOVMsXRV0Tdd4

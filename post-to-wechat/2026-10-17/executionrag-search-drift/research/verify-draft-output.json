@@ -1,0 +1,46 @@
+{
+  "verified_at": "2026-10-17T13:44:15.284Z",
+  "success": true,
+  "media_id": "GHixSPLvYVluGTAOLz6FeSox6LY3qpiLnaLtZZshDx-_60hL10HcI5NZ_SZdctII",
+  "title": "RAG 漏证据，先查 Agent 有没有搜偏",
+  "author": "蒸馏小余",
+  "digest": "ExecutionRAG 用持续更新的子问题清单纠正多跳搜索漂移。漏证据的失败减少了，答案改善却有限：搜索之后，还要核验证据是否足够。",
+  "inline_image_count": 3,
+  "thumb_media_id": "GHixSPLvYVluGTAOLz6FeX4VO3ekqTcXrFZ_RRCF9Ym67VxHjQ27OdUgnrFB2HAr",
+  "checks": {
+    "one_article": true,
+    "same_media_id": true,
+    "title_matches": true,
+    "author_matches": true,
+    "digest_matches": true,
+    "cover_present": true,
+    "three_inline_images": true,
+    "three_distinct_inline_images": true,
+    "four_distinct_assets": true,
+    "all_assets_http_200": true,
+    "no_placeholders_or_local_paths": true,
+    "source_reference_present": true,
+    "core_topics_present": true,
+    "search_drift_present": true,
+    "classic_blue_present": true,
+    "no_legacy_purple": true
+  },
+  "assets": [
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/ZeKURSu9o9ptx38y0yrXtJthBmibrwe4NcUT8ozBET3FBXm80EJIK4YVFJF0ibFzdNMZ5icHYjhNibmN2xzMVLzibVzmicGHEnArITgHibN2xqYZpo/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_png/ZeKURSu9o9quBhS4qld0oGkZP4t0SBDTxSbemhJFFl2E1ECLOkWRRsNwzibxpnUwAnGibBLibBgoHyZk5IT8URdia0xf8ADlFdqjlWyLxeou81s/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/ZeKURSu9o9ocqZAvasKNLiaOLsWQibaSQtMlib45MmAmiaRKQFo0BjuWnkibRkOoEwR9dcR3oDv8wn0QJ93dqcQEcQSjbxE6DLjZ9MJ72ajypJFY/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9oBXJ0eK2xIAtdia9icaWHd4diapIA4g2HOs7S0zrU3KkfmzvhUJhRgg6SxZad1YW6r5vQFzNeFN7ziaqlO2doymXkpP6jTv52twb8/0?wx_fmt=jpeg",
+      "http_status": 200
+    }
+  ]
+}

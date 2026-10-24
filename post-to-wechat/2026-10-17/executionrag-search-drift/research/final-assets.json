@@ -1,0 +1,37 @@
+{
+  "source_paper": "https://arxiv.org/abs/2610.21184",
+  "publication_source": "article-anti-ai.md",
+  "source_sha256": "6519af0f80012968d5ba7c77167cb30217263bb25e1b5db8bc95e6be61151dc6",
+  "original_paper_figures_in_body": 3,
+  "generated_body_figures": 0,
+  "generated_cover_images": 1,
+  "assets": {
+    "imgs/paper-fig1-method.png": {
+      "type": "original-paper-figure",
+      "figure": 1,
+      "source": "https://arxiv.org/html/2610.21184v1/figure/fig_method.png",
+      "operation": "byte copy of original PNG",
+      "sha256": "71270acdc45993fa3bc03fe295cab7329a696a2a59630b38c5a6c12789ce6a5a"
+    },
+    "imgs/paper-fig4-efficiency.png": {
+      "type": "original-paper-figure",
+      "figure": 4,
+      "source": "https://arxiv.org/html/2610.21184v1/fig_efficiency.svg",
+      "operation": "SVG rasterization only, no redrawing",
+      "sha256": "e042d6d905933323547521c24dcd683b966701b5b8dea67db9e009333b0d1a7c"
+    },
+    "imgs/paper-fig6-ablation.png": {
+      "type": "original-paper-figure",
+      "figure": 6,
+      "source": "https://arxiv.org/html/2610.21184v1/fig_ablation_musique.svg",
+      "operation": "SVG rasterization only, no redrawing",
+      "sha256": "cae90d831eb43c6aaa715a3f1ff312fcbe6959cf9b88134d7d67033e36ab4b88"
+    },
+    "imgs/article-cover.png": {
+      "type": "generated-editorial-cover",
+      "backend": "codex-image-gen",
+      "operation": "native image generation",
+      "sha256": "b489302c9a347b8b6579591c1e2af72a46b5b2290b6d00fcd0ef8c6a82e382cd"
+    }
+  }
+}

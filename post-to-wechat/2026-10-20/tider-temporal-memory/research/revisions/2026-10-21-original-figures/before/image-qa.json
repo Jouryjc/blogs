@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "generationMethod": "codex-image-gen script delegates to Codex native image generation; edits also native",
+  "attempt": 2,
+  "reviewedAgainst": "article-anti-ai.md",
+  "imageCount": 4,
+  "assets": [
+    {
+      "name": "time-confusion",
+      "width": 1672,
+      "height": 941,
+      "dir": "illustrations/tider/generated/time-confusion/attempt-2",
+      "checks": [
+        "中文无误；教学示意标识可读",
+        "搬家前火锅与搬家后饺子为两次事件",
+        "错误旧事件与正确新事件比较明确",
+        "底部 takeaway 完整"
+      ],
+      "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/imgs/time-confusion.png",
+      "source": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/illustrations/tider/generated/time-confusion/attempt-2/time-confusion.png",
+      "sha256": "b218c6f548624db2229e68c3d0778b928ed9b720ea1455a0e90db8a481af22e3",
+      "copyMatchesSource": true,
+      "generationResult": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/illustrations/tider/generated/time-confusion/attempt-2/result.json",
+      "generationSuccess": true,
+      "visualInspection": "passed",
+      "textErrors": []
+    },
+    {
+      "name": "dual-channel",
+      "width": 1672,
+      "height": 941,
+      "dir": "illustrations/tider/generated/dual-channel/attempt-2",
+      "checks": [
+        "问题与 top 30 时间线摘要输入 Qwen3-1.7B 定位器",
+        "时间控制线只到时间通道，语义通道常开并独立汇合",
+        "时间窗重叠候选、候选合并、距离重排、top 20 证据和下游回答模型顺序正确",
+        "所有中文和型号拼写清楚"
+      ],
+      "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/imgs/dual-channel.png",
+      "source": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/illustrations/tider/generated/dual-channel/attempt-2/dual-channel.png",
+      "sha256": "e37397d62cae8a657c2298f25b5e8f5ad53de5033e3dfed01d482c3fa0ffdba9",
+      "copyMatchesSource": true,
+      "generationResult": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/illustrations/tider/generated/dual-channel/attempt-2/result.json",
+      "generationSuccess": true,
+      "visualInspection": "passed",
+      "textErrors": []
+    },
+    {
+      "name": "training-feedback",
+      "width": 1536,
+      "height": 1024,
+      "dir": "illustrations/tider/generated/training-feedback/attempt-2",
+      "checks": [
+        "SFT 到 GRPO 方向正确",
+        "开关判断、窗口对齐、证据覆盖、答案正确四奖励完整",
+        "四路虚线反馈指回 GRPO，没有反向箭头歧义",
+        "底部日期格式对，不等于证据找得对文字完整"
+      ],
+      "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/imgs/training-feedback.png",
+      "source": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/illustrations/tider/generated/training-feedback/attempt-2/training-feedback.png",
+      "sha256": "8c48b7eeaab332c1eb7c3a1e96f773d6531f7f2c17a6040f6f61503d2ffde6ea",
+      "copyMatchesSource": true,
+      "generationResult": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/illustrations/tider/generated/training-feedback/attempt-2/result.json",
+      "generationSuccess": true,
+      "visualInspection": "passed",
+      "textErrors": []
+    },
+    {
+      "name": "article-cover",
+      "width": 1921,
+      "height": 819,
+      "dir": "cover-image/tider/generated/attempt-2",
+      "checks": [
+        "记得内容、认错时间两行标题准确",
+        "TIDER 时间窗检索副标题准确",
+        "时间窗 + 语义 → 证据微型流程完整",
+        "标题、副标题、核心流程位于居中 819×819 安全区；无实验数字",
+        "约 2.346:1，符合 2.35:1 容差，未经代码裁切"
+      ],
+      "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/imgs/article-cover.png",
+      "source": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/cover-image/tider/generated/attempt-2/article-cover.png",
+      "sha256": "da2b4283978a322f2834f12715afd3aa186ef8ded7289841fa2b4321af920802",
+      "copyMatchesSource": true,
+      "generationResult": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/cover-image/tider/generated/attempt-2/result.json",
+      "generationSuccess": true,
+      "visualInspection": "passed",
+      "textErrors": []
+    }
+  ],
+  "notes": [
+    "Old logs/results preserved as attempt-1-*",
+    "No Python/Pillow/HTML/SVG rendering or code crop used for production images",
+    "Native edit fixed dual-channel control line, training reward feedback arrows, and cover central safety margins",
+    "Image QA only; no article insertion or WeChat publishing by this subagent"
+  ]
+}

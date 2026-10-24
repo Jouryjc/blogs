@@ -1,0 +1,70 @@
+{
+  "success": true,
+  "media_id": "GHixSPLvYVluGTAOLz6FeZY8rEq31e9Ux5pvJUjxSYLhMtSbV3pnJPsqIlDfiayn",
+  "title": "Agent 总在同类任务上翻车？把执行策略分开改",
+  "author": "蒸馏小余",
+  "article_count": 1,
+  "inline_images": 10,
+  "cover_present": true,
+  "placeholder_count": 0,
+  "legacy_color_count": 0,
+  "primary_color_count": 27,
+  "mechanisms_present": true,
+  "assets": [
+    {
+      "status": 200,
+      "type": "image/jpeg",
+      "bytes": 74319
+    },
+    {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 224673
+    },
+    {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 153414
+    },
+    {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 443689
+    },
+    {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 148217
+    },
+    {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 152488
+    },
+    {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 179692
+    },
+    {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 101759
+    },
+    {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 153012
+    },
+    {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 44687
+    },
+    {
+      "status": 200,
+      "type": "image/png",
+      "bytes": 47045
+    }
+  ]
+}

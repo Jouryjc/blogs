@@ -1,0 +1,34 @@
+{
+  "source": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/cover-image/arxiv-paper-cover/2026-10-21-original-figures/generated/paper-cover-tider-temporal-memory.png",
+  "source_sha256": "3f5fff13a185d82e89bdac1c9a32b086aff776a436ffc53dfd80ff3c9d66a3a9",
+  "source_sha256_after": "3f5fff13a185d82e89bdac1c9a32b086aff776a436ffc53dfd80ff3c9d66a3a9",
+  "dimensions": {
+    "width": 1880,
+    "height": 800
+  },
+  "encoded_dimensions": {
+    "width": 1880,
+    "height": 800
+  },
+  "actual_aspect": 2.35,
+  "expected_aspect": 2.35,
+  "aspect_tolerance": 0.025,
+  "minimum_dimensions": {
+    "width": 940,
+    "height": 400
+  },
+  "checks": {
+    "aspect_matches": true,
+    "minimum_resolution": true,
+    "source_unchanged": true
+  },
+  "geometry_pass": true,
+  "checks_geometry_only": true,
+  "semantic_review": "required",
+  "outputs": {
+    "cover-wide-preview.png": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/cover-image/arxiv-paper-cover/2026-10-21-original-figures/qa/cover-wide-preview.png",
+    "cover-centered-square-preview.png": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/cover-image/arxiv-paper-cover/2026-10-21-original-figures/qa/cover-centered-square-preview.png",
+    "cover-qa.json": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/cover-image/arxiv-paper-cover/2026-10-21-original-figures/qa/cover-qa.json",
+    "cover-safearea-preview.png": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/cover-image/arxiv-paper-cover/2026-10-21-original-figures/qa/cover-safearea-preview.png"
+  }
+}

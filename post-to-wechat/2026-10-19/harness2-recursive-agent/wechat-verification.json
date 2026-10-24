@@ -1,0 +1,46 @@
+{
+  "verified_at": "2026-10-19T00:05:57.767Z",
+  "success": true,
+  "media_id": "GHixSPLvYVluGTAOLz6FeS-WLFVOpT_rLYDvl3d4NFOiAx10buLMOVMsXRV0Tdd4",
+  "title": "让 Agent 改进自己的工作流：谷歌 Harness² 上手与原理",
+  "author": "蒸馏小余",
+  "digest": "从无密钥 demo 到真实任务，拆解 Harness² 如何用执行对照改进 Agent 的提示词、工具和记忆，以及递归的成本与边界。",
+  "inline_image_count": 3,
+  "thumb_media_id": "GHixSPLvYVluGTAOLz6FefgQFRvC8FNIL34rzexmrWVmDFpFed6TwaH9rTKWIFju",
+  "checks": {
+    "one_article": true,
+    "same_media_id": true,
+    "title_matches": true,
+    "author_matches": true,
+    "digest_matches": true,
+    "cover_present": true,
+    "three_inline_images": true,
+    "three_distinct_inline_images": true,
+    "four_distinct_assets": true,
+    "all_assets_http_200": true,
+    "no_placeholders_or_local_paths": true,
+    "source_reference_present": true,
+    "core_topics_present": true,
+    "recursion_boundary_present": true,
+    "classic_blue_present": true,
+    "no_legacy_purple": true
+  },
+  "assets": [
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9rRDwbLhpEib5L9CnCWLGICXLnOQpWC6PCESxOSrKO7KyibnibRkib2XUfOxdlt0MJA4RqEuH1cHeGvE6VCXL4K2gurLw8DdpwxQn0/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9rdokH5pLfcahHznNPrKdYQGf80pgVkL99D0XSzeclDrgtic7Yn7Qj4fz1Imx8vK3m0zA2hxzSic8N2Y97OqGbr4PzT05zROCwFo/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9pW42VF9iaibiccHOpqNtZibsuaPPdP7iae2646zzVFUZ5XK58Zeiblf8vHwJZm2RA5Nryk2LyfpiblA5RZGrFkrPHIo3ZDAT49D479qA/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9p2kzlZmfZcf9EZyOyUicyWpiaCAvRD5EeIrpuk2YmuyCbNID9HRML2wbbkceLKHTP0B9SXCIdgbZWtElnm44ugNZ3MkgicFsHWxE/0?wx_fmt=jpeg",
+      "http_status": 200
+    }
+  ]
+}

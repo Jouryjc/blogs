@@ -1,0 +1,9 @@
+{
+  "articleType": "news",
+  "title": "RAG 漏证据，先查 Agent 有没有搜偏",
+  "author": "蒸馏小余",
+  "digest": "ExecutionRAG 用持续更新的子问题清单纠正多跳搜索漂移。漏证据的失败减少了，答案改善却有限：搜索之后，还要核验证据是否足够。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-EmwVsf/temp-article.html",
+  "contentLength": 14084,
+  "placeholderImageCount": 3
+}

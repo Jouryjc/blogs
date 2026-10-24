@@ -11,6 +11,10 @@ tags:
 
 ## 文章
 
+- [[oo-harness|Agent 总在同类任务上翻车？把执行策略分开改]] · 2026-10-22 · [[oo-harness-source|论文原文]]
+
+- [[harness2-recursive-agent|让 Agent 改进自己的工作流：谷歌 Harness² 上手与原理]] · 2026-10-19 · [[harness2-source|官方仓库原文]]
+
 - [[llm-agent-control-loop|Agent 任务跑不完，先把记忆、工具和验收接成闭环]] · 2026-10-11
 - [[autojev-source-analysis|Agent 接多个模型，先把路由、协议和回退接稳：AutoJev 源码拆解]] · 见 [[agent-design]] / [[agent-safety]]
 
@@ -55,6 +59,8 @@ tags:
 - [[outputs/ralph-orchestrator|Ralph Orchestrator:用一个循环让 AI Agent 自主完成复杂任务]]
 
 ## 原始素材
+
+- [[harness2-source|Harness²：递归改进 Agent 运行配置（官方仓库）]]
 
 - [[maarten-llm-agents-20250317|Maarten：A Visual Guide to LLM Agents（原文）]] · 解读 [[llm-agent-control-loop]]
 - [[autoresearch-228791f-source|autoresearch 源码事实与写作依据（228791f）]] · 见 [[agent-design]]

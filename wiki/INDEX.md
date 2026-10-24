@@ -27,6 +27,14 @@ tags:
 
 ## 🆕 最近文章
 
+- [[oo-harness|Agent 总在同类任务上翻车？把执行策略分开改]] · 2026-10-22 · [[oo-harness-source|论文原文]]
+
+- [[tider-temporal-memory|Agent 记得内容却认错时间：TIDER 给检索加一道时间窗]] · 2026-10-20 · [[tider-2610-23598|论文原文]]
+
+- [[harness2-recursive-agent|让 Agent 改进自己的工作流：谷歌 Harness² 上手与原理]] · 2026-10-19 · [[harness2-source|官方仓库原文]]
+
+- [[executionrag-search-drift|RAG 漏证据，先查 Agent 有没有搜偏]] · 2026-10-17 · [[executionrag-2610-21184|论文原文]]
+
 - [[portable-skills-agentic-rag|RAG 维护太重？Airbnb 用 Skill 简化客服流程]] · 2026-10-15 · [[portable-skills-2610-14428|Portable Skills：Airbnb 客服 Agentic RAG 论文原文]]
 
 - [[llm-agent-control-loop|Agent 任务跑不完，先把记忆、工具和验收接成闭环]] · 2026-10-11

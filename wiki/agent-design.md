@@ -11,6 +11,12 @@ Agent 与 AI 产品的设计方法与取舍:Claude Code 这类工具背后的设
 
 ## 文章
 
+- [[oo-harness|Agent 总在同类任务上翻车？把执行策略分开改]] · 2026-10-22 · [[oo-harness-source|论文原文]]
+
+- [[harness2-recursive-agent|让 Agent 改进自己的工作流：谷歌 Harness² 上手与原理]] · 2026-10-19 · [[harness2-source|官方仓库原文]]
+
+- [[executionrag-search-drift|RAG 漏证据，先查 Agent 有没有搜偏]] · 2026-10-17
+
 - [[llm-agent-control-loop|Agent 任务跑不完，先把记忆、工具和验收接成闭环]] · 2026-10-11
 - [[autojev-source-analysis|Agent 接多个模型，先把路由、协议和回退接稳：AutoJev 源码拆解]] · 见 [[agent-runtime]] / [[agent-safety]]
 - [[worldlabs-amd-spatial-ai|李飞飞宣布 World Labs 拟加入 AMD：世界模型要贴近 GPU]] · 见 [[ai-industry]]
@@ -44,6 +50,10 @@ Agent 与 AI 产品的设计方法与取舍:Claude Code 这类工具背后的设
 - [[multi-agent-team|多 Agent 为什么越跑越乱?从分工、交接到评审讲清楚]] · 见 [[agent-runtime]]
 
 ## 原始素材
+
+- [[harness2-source|Harness²：递归改进 Agent 运行配置（官方仓库）]]
+
+- [[executionrag-2610-21184|ExecutionRAG：多跳 RAG 搜索漂移与证据验证]] · arXiv:2610.21184
 
 - [[maarten-llm-agents-20250317|Maarten：A Visual Guide to LLM Agents（原文）]] · 解读 [[llm-agent-control-loop]]
 - [[to-seek-a-newer-world|李飞飞：To Seek a Newer World（X 长文）]] · 见 [[ai-industry]]

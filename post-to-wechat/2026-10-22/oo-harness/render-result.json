@@ -1,0 +1,68 @@
+{
+  "title": "Agent 总在同类任务上翻车？把执行策略分开改",
+  "author": "蒸馏小余",
+  "summary": "只查不写、生成伪 Word、提前结束：OO-Harness 把反复出现的执行问题写成可继承的专项策略，再根据任务和轨迹选择。拆解方法、10 张原图与实验边界。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-1uOWUM/temp-article.html",
+  "contentImages": [
+    {
+      "alt": "原论文图 1：全局策略、独立策略和继承式策略",
+      "originalPath": "imgs/figure-1.png",
+      "placeholder": "WECHATIMGPH_1",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-22/oo-harness/imgs/figure-1.png"
+    },
+    {
+      "alt": "原论文图 2：发现集与留出测试集",
+      "originalPath": "imgs/figure-2.png",
+      "placeholder": "WECHATIMGPH_2",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-22/oo-harness/imgs/figure-2.png"
+    },
+    {
+      "alt": "原论文图 3：演化与部署流程",
+      "originalPath": "imgs/figure-3.png",
+      "placeholder": "WECHATIMGPH_3",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-22/oo-harness/imgs/figure-3.png"
+    },
+    {
+      "alt": "原论文图 8：Word 文件后端特化",
+      "originalPath": "imgs/figure-8.png",
+      "placeholder": "WECHATIMGPH_4",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-22/oo-harness/imgs/figure-8.png"
+    },
+    {
+      "alt": "原论文图 9：完成检查的继承链",
+      "originalPath": "imgs/figure-9.png",
+      "placeholder": "WECHATIMGPH_5",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-22/oo-harness/imgs/figure-9.png"
+    },
+    {
+      "alt": "原论文图 6：任务组与路由经验",
+      "originalPath": "imgs/figure-6.png",
+      "placeholder": "WECHATIMGPH_6",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-22/oo-harness/imgs/figure-6.png"
+    },
+    {
+      "alt": "原论文图 10：跨应用的任务组",
+      "originalPath": "imgs/figure-10.png",
+      "placeholder": "WECHATIMGPH_7",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-22/oo-harness/imgs/figure-10.png"
+    },
+    {
+      "alt": "原论文图 4：与全局优化的对比",
+      "originalPath": "imgs/figure-4.png",
+      "placeholder": "WECHATIMGPH_8",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-22/oo-harness/imgs/figure-4.png"
+    },
+    {
+      "alt": "原论文图 5：继承方式消融",
+      "originalPath": "imgs/figure-5.png",
+      "placeholder": "WECHATIMGPH_9",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-22/oo-harness/imgs/figure-5.png"
+    },
+    {
+      "alt": "原论文图 7：陌生应用上的基础策略复用",
+      "originalPath": "imgs/figure-7.png",
+      "placeholder": "WECHATIMGPH_10",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-22/oo-harness/imgs/figure-7.png"
+    }
+  ]
+}

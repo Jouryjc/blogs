@@ -1,0 +1,17 @@
+{
+  "path": "post-to-wechat/2026-10-17/executionrag-search-drift/article-anti-ai.md",
+  "title": "RAG 漏证据，先查 Agent 有没有搜偏",
+  "chinese_chars_excluding_code": 2644,
+  "paragraph_count": 58,
+  "heading_count_h2_to_h4": 5,
+  "link_count": 6,
+  "image_count": 3,
+  "code_block_count": 0,
+  "cta_keyword_hits": [
+    "清单"
+  ],
+  "ai_smell_hits": [],
+  "warnings": [
+    "CTA/follow-conversion signals are weak."
+  ]
+}

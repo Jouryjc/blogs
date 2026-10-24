@@ -1,0 +1,37 @@
+{
+  "paper": "https://arxiv.org/html/2610.23598v1",
+  "license": "CC BY 4.0",
+  "selected_original_figures": [
+    {
+      "figure": "S1.F1",
+      "url": "https://arxiv.org/html/2610.23598v1/teaser1.png",
+      "file": "raw/arxiv-2610-23598/imgs/teaser1.png",
+      "caption": "Figure 1: Time-sensitive queries require evidence from a specific window, but semantic-only retrieval\nranks semantically similar memories from the wrong time. TIDER predicts a temporal window to define the temporal channel, and promotes temporally aligned evidence into the retrieved context.",
+      "sha256": "6f3c4e6c463b4c39d9df97cfa0ff3a4741fd0eff1686e0c4297516c03fb389d9",
+      "bytes": 171492,
+      "article_file": "post-to-wechat/2026-10-20/tider-temporal-memory/imgs/paper/teaser1.png",
+      "identical_to_original": true
+    },
+    {
+      "figure": "S3.F2",
+      "url": "https://arxiv.org/html/2610.23598v1/frame1.png",
+      "file": "raw/arxiv-2610-23598/imgs/frame1.png",
+      "caption": "Figure 2: Overview of TIDER. TIDER uses a temporal interval locator to decide whether a query requires temporal constraints and, if so, to predict explicit temporal windows. The windows define the temporal channel, whose candidates are merged with semantic candidates and reranked by temporal distance; non-temporal queries fall back to the semantic-only path. The locator is trained with GRPO under rewards for switch detection, window localization, evidence coverage, and answer correctness.",
+      "sha256": "1d45cbcfdaa80c16f224712f9bef7e569286dd3f9cde5822cc54ed31c9eca3dc",
+      "bytes": 231233,
+      "article_file": "post-to-wechat/2026-10-20/tider-temporal-memory/imgs/paper/frame1.png",
+      "identical_to_original": true
+    },
+    {
+      "figure": "S4.F4",
+      "url": "https://arxiv.org/html/2610.23598v1/lifebench_controller_ablation_delta_heatmap.png",
+      "file": "raw/arxiv-2610-23598/imgs/lifebench_controller_ablation_delta_heatmap.png",
+      "caption": "Figure 4: Locator substitution on LifeBench. Cells show accuracy differences (%) from TIDER; column headers show TIDER’s baseline scores.",
+      "sha256": "dd395f7f5972352829d48d97b7f1d1172de63c1b6069844af641747d075238c3",
+      "bytes": 40388,
+      "article_file": "post-to-wechat/2026-10-20/tider-temporal-memory/imgs/paper/lifebench_controller_ablation_delta_heatmap.png",
+      "identical_to_original": true
+    }
+  ],
+  "generated_body_figures_used": false
+}

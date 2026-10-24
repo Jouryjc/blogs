@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-10-17T13:42:48.276Z",
+  "source": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-17/executionrag-search-drift/article-anti-ai.md",
+  "html": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-17/executionrag-search-drift/doocs-wechat-rendered.html",
+  "title": "RAG 漏证据，先查 Agent 有没有搜偏",
+  "theme": "grace",
+  "color": "#0F4C81",
+  "inline_image_count": 3,
+  "inline_images": [
+    "imgs/paper-fig1-method.png",
+    "imgs/paper-fig4-efficiency.png",
+    "imgs/paper-fig6-ablation.png"
+  ],
+  "bytes": 21803
+}

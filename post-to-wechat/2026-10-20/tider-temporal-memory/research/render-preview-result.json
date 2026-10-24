@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-10-20T23:55:14.013Z",
+  "source": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/article-anti-ai.md",
+  "html": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/doocs-wechat-rendered.html",
+  "title": "Agent 记得内容却认错时间：TIDER 给检索加一道时间窗",
+  "theme": "grace",
+  "color": "#0F4C81",
+  "inline_image_count": 3,
+  "inline_images": [
+    "imgs/paper/teaser1.png",
+    "imgs/paper/frame1.png",
+    "imgs/paper/lifebench_controller_ablation_delta_heatmap.png"
+  ],
+  "bytes": 25099
+}

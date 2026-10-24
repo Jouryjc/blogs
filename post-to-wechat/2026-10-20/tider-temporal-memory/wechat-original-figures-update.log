@@ -1,0 +1,18 @@
+[wechat-api] Theme: grace, color: #0F4C81, citeStatus: true
+[wechat-api] Rendering markdown with placeholders via md-to-wechat: grace, color: #0F4C81, citeStatus: true
+[wechat-api] HTML generated: /var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-Einssu/temp-article.html
+[wechat-api] Placeholder images: 3
+[wechat-api] Title: Agent 记得内容却认错时间：TIDER 给检索加一道时间窗
+[wechat-api] Author: 蒸馏小余
+[wechat-api] Digest: Agent 从长期记忆里拿错往事，可能是时间相近度没有参与检索。拆解 TIDER 的时间定位、双通道...
+[wechat-api] Type: news
+[wechat-api] Credentials source: ~/.baoyu-skills/.env
+[wechat-api] Fetching access token...
+[wechat-api] Uploading body images...
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/imgs/paper/teaser1.png
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/imgs/paper/frame1.png
+[wechat-api] Uploading body image: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/imgs/paper/lifebench_controller_ablation_delta_heatmap.png
+[wechat-api] Uploading cover: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-20/tider-temporal-memory/imgs/article-cover.png
+[wechat-api] Cover uploaded successfully, media_id: GHixSPLvYVluGTAOLz6FeefERoisR89JdCtTOXLbyZJHWvXcDtXpbEJAVX19yIMY
+[wechat-api] Updating draft...
+[wechat-api] Updated successfully! media_id: GHixSPLvYVluGTAOLz6FeatxQT4sfSM7wMI1XRgYFstxiwQ2YoJ04R-pKeIcXRGw

@@ -1,0 +1,51 @@
+{
+  "verified_at": "2026-10-20T23:56:25.830Z",
+  "success": true,
+  "media_id": "GHixSPLvYVluGTAOLz6FeatxQT4sfSM7wMI1XRgYFstxiwQ2YoJ04R-pKeIcXRGw",
+  "title": "Agent 记得内容却认错时间：TIDER 给检索加一道时间窗",
+  "author": "蒸馏小余",
+  "digest": "Agent 从长期记忆里拿错往事，可能是时间相近度没有参与检索。拆解 TIDER 的时间定位、双通道召回与强化学习，读清准确率增益、延迟和中文落地边界。",
+  "inline_image_count": 3,
+  "thumb_media_id": "GHixSPLvYVluGTAOLz6FeefERoisR89JdCtTOXLbyZJHWvXcDtXpbEJAVX19yIMY",
+  "checks": {
+    "same_canonical_media_id": true,
+    "update_confirmed": true,
+    "original_figure_captions_present": true,
+    "generated_body_assets_replaced": true,
+    "new_paper_cover": true,
+    "one_article": true,
+    "same_media_id": true,
+    "title_matches": true,
+    "author_matches": true,
+    "digest_matches": true,
+    "cover_present": true,
+    "three_inline_images": true,
+    "three_distinct_inline_images": true,
+    "four_distinct_assets": true,
+    "all_assets_http_200": true,
+    "no_placeholders_or_local_paths": true,
+    "source_reference_present": true,
+    "core_topics_present": true,
+    "evaluation_boundaries_present": true,
+    "classic_blue_present": true,
+    "no_legacy_purple": true
+  },
+  "assets": [
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/ZeKURSu9o9pIyvhWYC6qLibVr268A5h9Zo89tAKicYyxicia3Lpxnb8icKfZeuS5TcYwx3anIZKf8652MqFQiawWURI6ic8WwYTicJLWkyDwdIG6Xdo/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_png/ZeKURSu9o9rhXvBmX6LfjolicIkSWpCdPOpqaOFiaUVicvtmCnNghRgoFgKSnrRuZUiay0RmttzxDn99icvGCDsvUcwTm8eMdn3LBw6G7iaGUuV5U/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/mmbiz_png/ZeKURSu9o9rjGzQia24KISwUv0nW9NWubZb5LXlZvc0nf6McjXm9lmlD8YptC7icicuq6r5JcwaT4rGTsg2kXje0ibDbnGn7FQXNmNicHMHQdic6g/640?from=appmsg",
+      "http_status": 200
+    },
+    {
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9rj47CH4xdrXBKuMBIe3lr7Xc5T9ibC3rehw7XT9Wicox8vJ9AiatCpsibIDYulwRHbs5kibVeySoCVEicWFT93H4sktpAKI98MqXFac/0?wx_fmt=jpeg",
+      "http_status": 200
+    }
+  ]
+}

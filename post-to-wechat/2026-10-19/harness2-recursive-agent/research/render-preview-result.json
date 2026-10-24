@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-10-19T00:04:23.681Z",
+  "source": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/article-anti-ai.md",
+  "html": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-19/harness2-recursive-agent/doocs-wechat-rendered.html",
+  "title": "让 Agent 改进自己的工作流：谷歌 Harness² 上手与原理",
+  "theme": "grace",
+  "color": "#0F4C81",
+  "inline_image_count": 3,
+  "inline_images": [
+    "imgs/ppc.png",
+    "imgs/layers.png",
+    "imgs/budget.png"
+  ],
+  "bytes": 35930
+}

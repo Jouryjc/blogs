@@ -11,6 +11,10 @@ tags:
 
 ## 文章
 
+- [[tider-temporal-memory|Agent 记得内容却认错时间：TIDER 给检索加一道时间窗]] · 2026-10-20
+
+- [[executionrag-search-drift|RAG 漏证据，先查 Agent 有没有搜偏]] · 2026-10-17
+
 - [[portable-skills-agentic-rag|RAG 维护太重？Airbnb 用 Skill 简化客服流程]] · 2026-10-15
 
 - [[chyd-faithful-rag|RAG 引用也会编：CHyD 把原文约束写进解码]] · 受约束摘录、EFA 与答案正确率的区别
@@ -31,6 +35,10 @@ tags:
 - [[claude-context-deep-dive|Claude Code 上下文管理深度拆解]] · 见 [[context-engineering]]
 
 ## 原始素材
+
+- [[tider-2610-23598|TIDER：长期 Agent 记忆的时间定位与双通道检索（论文原文）]] · arXiv:2610.23598
+
+- [[executionrag-2610-21184|ExecutionRAG：多跳 RAG 搜索漂移与证据验证]] · arXiv:2610.21184
 
 - [[portable-skills-2610-14428|Portable Skills：Airbnb 客服 Agentic RAG 论文原文]] · arXiv:2610.14428
 - [[post-to-wechat/2026-10-15/portable-skills-agentic-rag/research-notes|Portable Skills Agentic RAG 研究笔记]]

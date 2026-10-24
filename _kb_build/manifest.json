@@ -1,4 +1,28 @@
 {
+  "post-to-wechat/2026-10-17/executionrag-search-drift/executionrag-search-drift.md": {
+    "tags": [
+      "type/article",
+      "topic/rag",
+      "topic/agent-design",
+      "platform/wechat"
+    ],
+    "moc": [
+      "rag",
+      "agent-design"
+    ],
+    "related": [
+      "executionrag-2610-21184",
+      "chyd-faithful-rag",
+      "portable-skills-agentic-rag"
+    ]
+  },
+  "raw/arxiv-2610-21184/executionrag-2610-21184.md": {
+    "tags": [
+      "type/source",
+      "topic/rag",
+      "topic/agent-design"
+    ]
+  },
   "post-to-wechat/2026-10-15/portable-skills-agentic-rag/portable-skills-agentic-rag.md": {
     "tags": [
       "type/article",
@@ -2946,6 +2970,76 @@
       "maarten-llm-agents-20250317",
       "agent-loop-engineering",
       "multi-agent-team"
+    ]
+  },
+  "post-to-wechat/2026-10-19/harness2-recursive-agent/harness2-recursive-agent.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-design",
+      "topic/agent-runtime",
+      "topic/agent-memory",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-design",
+      "agent-runtime",
+      "agent-memory"
+    ],
+    "related": [
+      "harness2-source"
+    ]
+  },
+  "raw/harness2-20261019/harness2-source.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-design",
+      "topic/agent-runtime",
+      "topic/agent-memory"
+    ]
+  },
+  "raw/arxiv-2610-23598/tider-2610-23598.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-memory",
+      "topic/rag"
+    ]
+  },
+  "post-to-wechat/2026-10-20/tider-temporal-memory/tider-temporal-memory.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-memory",
+      "topic/rag",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-memory",
+      "rag"
+    ],
+    "related": [
+      "tider-2610-23598",
+      "agent-memory-never-forget"
+    ]
+  },
+  "post-to-wechat/2026-10-22/oo-harness/oo-harness.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-design",
+      "topic/agent-runtime",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-design",
+      "agent-runtime"
+    ],
+    "related": [
+      "oo-harness-source"
+    ]
+  },
+  "raw/oo-harness-2610.28380/oo-harness-source.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-design",
+      "topic/agent-runtime"
     ]
   }
 }
