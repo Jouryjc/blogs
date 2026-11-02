@@ -1,0 +1,14 @@
+{
+  "change": "visual design only; six-topic granularity and article text retained",
+  "structureBackend": "fireworks-tech-graph",
+  "finalBackend": "codex-image-gen native image generation/editing",
+  "styleReferences": [
+    "imgs/architecture.png",
+    "imgs/followup.png"
+  ],
+  "style": "warm cream paper, navy drawn contours, pencil pastel fills, meaningful object/character illustrations, compact editorial knowledge cards",
+  "rejected": "giant text in empty rounded rectangles; glossy capsules; only recoloring existing wireframes",
+  "nativeMayChange": "layout, geometry, iconography and proportions",
+  "mustPreserve": "entities, scope, directional semantics, conditions and technical boundaries",
+  "authoringRuleUpdated": true
+}

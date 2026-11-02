@@ -16,6 +16,7 @@ moc:
   - "[[agent-memory]]"
   - "[[knowledge-base]]"
 related:
+  - "[[agent-memory-observations]]"
   - "[[x-to-markdown/akshay_pachaar/2086451430580470095/your-agent-remembers-everything-and-understands-nothing]]"
 ---
 

@@ -27,6 +27,16 @@ tags:
 
 ## 🆕 最近文章
 
+- [[dsh-superagent-architecture|让 Agent 接住团队任务：拆解 dsh-superagent 的运行架构]] · 2026-11-01 · [[dsh-superagent-source|官方源码快照]]
+
+- [[agent-memory-evidence-groups|Agent 查到一堆事实，接下来怎么形成判断]] · 2026-10-31 · 重写版：事实签名、记录分组与模型归纳
+
+- [[agent-memory-observations|Agent 记得住却连不起来，给记忆补一层关联摘要]] · 2026-10-29 · Observations 精华解读与验收清单〔旧版〕
+
+- [[claude-code-review-evidence|AI 写得越快，代码审查越要拿出证据]] · 2026-10-28 · [[claude-code-review-source|X 原文]]
+
+- [[rag-chunk-update-cost|文档只改一点，RAG 却重算一大片]] · 2026-10-25 · [[chunk-recomputation-2610-31019|论文原文]]
+
 - [[oo-harness|Agent 总在同类任务上翻车？把执行策略分开改]] · 2026-10-22 · [[oo-harness-source|论文原文]]
 
 - [[tider-temporal-memory|Agent 记得内容却认错时间：TIDER 给检索加一道时间窗]] · 2026-10-20 · [[tider-2610-23598|论文原文]]

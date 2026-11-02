@@ -1,0 +1,21 @@
+{
+  "semanticChecks": [
+    "same six topics and fixed source commit",
+    "node meanings, directional relations and conditions match article",
+    "no added sandbox, storage product or unconditional authorization claim"
+  ],
+  "visualChecks": [
+    "uses original cream/navy hand-drawn editorial references",
+    "semantic illustrations participate in explanation",
+    "clear hierarchy and varied objects/shapes",
+    "not giant text in empty boxes; not glossy diagram buttons",
+    "short landscape composition; main relation readable at phone width"
+  ],
+  "workflowChecks": [
+    "fireworks structural SVG and PNG exist and validate",
+    "codex-image-gen native result exists",
+    "actual native edit references include structural and style images",
+    "no recolored SVG passed off as native final"
+  ],
+  "articleScope": "replace six body images; retain progressive article text and cover"
+}

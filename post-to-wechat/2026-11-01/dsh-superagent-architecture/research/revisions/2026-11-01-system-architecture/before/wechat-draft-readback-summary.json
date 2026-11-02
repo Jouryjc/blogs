@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "status": "draft",
+  "verifiedAt": "2026-11-01T01:20:25.849Z",
+  "title": "让 Agent 接住团队任务：拆解 dsh-superagent 的运行架构",
+  "author": "蒸馏小余",
+  "bodyImages": 2,
+  "checks": {
+    "oneArticle": true,
+    "title": true,
+    "author": true,
+    "digest": true,
+    "twoBodyImages": true,
+    "cover": true,
+    "noPlaceholders": true,
+    "headings": true,
+    "keyFacts": true,
+    "classicBlue": true,
+    "noLegacyPurple": true,
+    "noWikiLinks": true
+  },
+  "assets": [
+    {
+      "asset": "figure-1",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "figure-2",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "cover",
+      "httpStatus": "200",
+      "ok": true
+    }
+  ]
+}

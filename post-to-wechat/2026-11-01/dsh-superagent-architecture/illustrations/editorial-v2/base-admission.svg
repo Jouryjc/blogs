@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720">
+<style>text{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif}</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="8.4" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8" fill="#10284c"/></marker></defs>
+<rect x="0" y="0" width="960" height="720" rx="0" fill="#fbf5e8" stroke="none" stroke-width="0"/>
+<rect x="168" y="24" width="624" height="61" rx="16" fill="#fff0b8" stroke="#10284c" stroke-width="2.5"/>
+<text x="480" y="65" text-anchor="middle" fill="#10284c" font-size="36" font-weight="750">能不能接单，先看两道判断</text>
+<text x="480" y="110" text-anchor="middle" fill="#10284c" font-size="24" font-weight="500">准入检查由代码做，工作意图由模型理解</text>
+<rect x="55" y="135" width="850" height="110" rx="20" fill="#dceeff" stroke="#10284c" stroke-width="2.5"/>
+<path d="M128,138 L170,155 V188 Q168,219 128,237 Q88,219 86,188 V155 Z" fill="#dff1e6" stroke="#10284c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M108,183 L123,200 L152,166" fill="none" stroke="#10284c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="523" y="177" text-anchor="middle" fill="#10284c" font-size="30" font-weight="700">Gate 准入检查</text>
+<text x="523" y="216" text-anchor="middle" fill="#10284c" font-size="27" font-weight="500">身份 · 来源 · 接入规则</text>
+<path d="M260,245 V280" fill="none" stroke="#10284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M705,245 V280" fill="none" stroke="#10284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="198.0" y="251" width="124" height="30" rx="4" fill="#fbf5e8" stroke="none" stroke-width="0"/>
+<text x="260" y="272" text-anchor="middle" fill="#10284c" font-size="23" font-weight="500">明确请求</text>
+<rect x="643.0" y="251" width="124" height="30" rx="4" fill="#fbf5e8" stroke="none" stroke-width="0"/>
+<text x="705" y="272" text-anchor="middle" fill="#10284c" font-size="23" font-weight="500">推断候选</text>
+<rect x="55" y="290" width="406" height="324" rx="20" fill="#edf4fc" stroke="#10284c" stroke-width="2.5"/>
+<rect x="499" y="290" width="406" height="324" rx="20" fill="#eff7ef" stroke="#10284c" stroke-width="2.5"/>
+<rect x="107.0" y="336.0" width="82" height="60" rx="14" fill="#dceeff" stroke="#10284c" stroke-width="2.5"/>
+<circle cx="128" cy="363" r="7" fill="#10284c" stroke="#10284c" stroke-width="0"/>
+<circle cx="168" cy="363" r="7" fill="#10284c" stroke="#10284c" stroke-width="0"/>
+<path d="M130,380 Q148,390 166,380" fill="none" stroke="#10284c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="148" y1="336.0" x2="148" y2="320.0" stroke="#10284c" stroke-width="3" stroke-linecap="round"/>
+<circle cx="148" cy="314.0" r="6" fill="#fff0b8" stroke="#10284c" stroke-width="3"/>
+<path d="M97.0,360 V380 M199.0,360 V380" fill="none" stroke="#10284c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="319" y="351" text-anchor="middle" fill="#10284c" font-size="28" font-weight="700">主会话</text>
+<text x="319" y="390" text-anchor="middle" fill="#10284c" font-size="28" font-weight="500">理解与路由</text>
+<path d="M260,415 V455" fill="none" stroke="#10284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="208.0" y="423" width="104" height="30" rx="4" fill="#fbf5e8" stroke="none" stroke-width="0"/>
+<text x="260" y="444" text-anchor="middle" fill="#10284c" font-size="23" font-weight="500">接受时</text>
+<path d="M106,479 H164 L181,496 V573 H106 Z" fill="#fff0b8" stroke="#10284c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M164,479 V496 H181" fill="none" stroke="#10284c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="118" y1="513" x2="169" y2="513" stroke="#10284c" stroke-width="2" stroke-linecap="round"/>
+<line x1="118" y1="527" x2="169" y2="527" stroke="#10284c" stroke-width="2" stroke-linecap="round"/>
+<line x1="118" y1="541" x2="169" y2="541" stroke="#10284c" stroke-width="2" stroke-linecap="round"/>
+<path d="M122,534 L135,547 L165,515" fill="none" stroke="#2b7957" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+<text x="313" y="508" text-anchor="middle" fill="#10284c" font-size="29" font-weight="700">创建 Ticket</text>
+<text x="313" y="550" text-anchor="middle" fill="#10284c" font-size="27" font-weight="500">记录授权范围</text>
+<path d="M548,331 H602 L619,348 V415 H548 Z" fill="#fbf5e8" stroke="#10284c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M602,331 V348 H619" fill="none" stroke="#10284c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="560" y1="365" x2="607" y2="365" stroke="#10284c" stroke-width="2" stroke-linecap="round"/>
+<line x1="560" y1="379" x2="607" y2="379" stroke="#10284c" stroke-width="2" stroke-linecap="round"/>
+<line x1="560" y1="393" x2="607" y2="393" stroke="#10284c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="598" cy="371" r="25" fill="#fffdf5" stroke="#10284c" stroke-width="3"/>
+<line x1="616" y1="389" x2="640" y2="413" stroke="#10284c" stroke-width="8" stroke-linecap="round"/>
+<path d="M586,372 L595,380 L611,360" fill="none" stroke="#10284c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<text x="766" y="350" text-anchor="middle" fill="#10284c" font-size="27" font-weight="700">Assessment</text>
+<text x="766" y="388" text-anchor="middle" fill="#10284c" font-size="28" font-weight="500">按规则研判</text>
+<path d="M705,418 V452" fill="none" stroke="#10284c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="521" y="470" width="177" height="123" rx="15" fill="#eee5f8" stroke="#10284c" stroke-width="2.5"/>
+<path d="M537,493 H554 L571,510 V543 H537 Z" fill="#fbf5e8" stroke="#10284c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M554,493 V510 H571" fill="none" stroke="#10284c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<line x1="549" y1="527" x2="559" y2="527" stroke="#10284c" stroke-width="2" stroke-linecap="round"/>
+<line x1="549" y1="541" x2="559" y2="541" stroke="#10284c" stroke-width="2" stroke-linecap="round"/>
+<line x1="549" y1="555" x2="559" y2="555" stroke="#10284c" stroke-width="2" stroke-linecap="round"/>
+<text x="620" y="500" text-anchor="middle" fill="#10284c" font-size="25" font-weight="700">observe</text>
+<text x="611" y="553" text-anchor="middle" fill="#10284c" font-size="27" font-weight="700">仅记录</text>
+<rect x="717" y="470" width="165" height="123" rx="15" fill="#dff1e6" stroke="#10284c" stroke-width="2.5"/>
+<circle cx="744" cy="500" r="13" fill="#f3fff5" stroke="#10284c" stroke-width="3"/>
+<path d="M737,499 L743,505 L753,491" fill="none" stroke="#10284c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="814" y="500" text-anchor="middle" fill="#10284c" font-size="26" font-weight="700">auto</text>
+<text x="800" y="540" text-anchor="middle" fill="#10284c" font-size="24" font-weight="500">规则满足</text>
+<text x="800" y="575" text-anchor="middle" fill="#10284c" font-size="24" font-weight="500">才创建任务</text>
+<rect x="68" y="639" width="824" height="48" rx="12" fill="#fff0b8" stroke="none" stroke-width="0"/>
+<text x="480" y="674" text-anchor="middle" fill="#10284c" font-size="28" font-weight="700">只展示准入通过后的主要分支</text>
+<text x="925" y="708" text-anchor="end" fill="#607086" font-size="16" font-weight="500">依据源码整理 · 6337fc8</text>
+</svg>

@@ -1,0 +1,15 @@
+{
+  "path": "post-to-wechat/2026-10-31/agent-memory-evidence-groups/article-anti-ai.md",
+  "title": "Agent 查到一堆事实，接下来怎么形成判断",
+  "chinese_chars_excluding_code": 2628,
+  "paragraph_count": 50,
+  "heading_count_h2_to_h4": 5,
+  "link_count": 7,
+  "image_count": 1,
+  "code_block_count": 2,
+  "cta_keyword_hits": [],
+  "ai_smell_hits": [],
+  "warnings": [
+    "CTA/follow-conversion signals are weak."
+  ]
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#2463a6"/></marker></defs>
+<style>text{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;fill:#183653} .bold{font-weight:650}</style>
+<rect width="720" height="620" fill="#fffaf0"/>
+<text x="360" y="51" font-size="34" text-anchor="middle" class="bold">追问先回到原任务</text>
+<text x="360" y="95" font-size="26" text-anchor="middle">已有任务负责时，不重复接单</text>
+<rect x="210" y="128" width="300" height="72" rx="16" fill="#fff0d9" stroke="#96b7d7" stroke-width="2"/>
+<text x="360.0" y="174.0" font-size="29" text-anchor="middle" class="bold">人类补充消息</text>
+<path d="M360,200 L360,257" fill="none" stroke="#2463a6" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="302.0" y="212" width="116" height="34" rx="5" fill="#fffaf0"/>
+<text x="360" y="237" font-size="24" text-anchor="middle">订阅投递</text>
+<rect x="210" y="260" width="300" height="88" rx="16" fill="#edf5fc" stroke="#96b7d7" stroke-width="2"/>
+<text x="360.0" y="296" font-size="29" text-anchor="middle" class="bold">原任务执行器</text>
+<text x="360.0" y="329" font-size="24" text-anchor="middle">保留工作上下文</text>
+<path d="M300,348 L300,382 L180,382 L180,429" fill="none" stroke="#2463a6" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="134.5" y="385" width="91" height="34" rx="5" fill="#fffaf0"/>
+<text x="180" y="410" font-size="24" text-anchor="middle">范围内</text>
+<path d="M420,348 L420,382 L540,382 L540,429" fill="none" stroke="#2463a6" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="494.5" y="385" width="91" height="34" rx="5" fill="#fffaf0"/>
+<text x="540" y="410" font-size="24" text-anchor="middle">超范围</text>
+<rect x="50" y="432" width="260" height="88" rx="16" fill="#e5f5ec" stroke="#96b7d7" stroke-width="2"/>
+<text x="180.0" y="468" font-size="29" text-anchor="middle" class="bold">继续原任务</text>
+<text x="180.0" y="501" font-size="24" text-anchor="middle">不扩大授权</text>
+<rect x="410" y="432" width="260" height="88" rx="16" fill="#f1ebfb" stroke="#96b7d7" stroke-width="2"/>
+<text x="540.0" y="468" font-size="28" text-anchor="middle" class="bold">交回待评估</text>
+<text x="540.0" y="501" font-size="24" text-anchor="middle">全部持有者交回后</text>
+<text x="360" y="580" font-size="29" text-anchor="middle" class="bold">上下文增加，不自动扩大授权</text>
+</svg>

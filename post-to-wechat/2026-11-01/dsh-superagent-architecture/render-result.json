@@ -1,0 +1,44 @@
+{
+  "title": "让 Agent 接住团队任务：拆解 dsh-superagent 的运行架构",
+  "author": "蒸馏小余",
+  "summary": "从一条 GitHub 请求出发，拆开 dsh-superagent 的消息接入、授权判断、任务派工、持续跟进与故障恢复，看清团队 Agent 怎样接住工作。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-0fh0FI/temp-article.html",
+  "contentImages": [
+    {
+      "alt": "整体分工：接入、编排、执行、状态与宿主",
+      "originalPath": "imgs/progressive-overview.png",
+      "placeholder": "WECHATIMGPH_1",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/progressive-overview.png"
+    },
+    {
+      "alt": "讨论、任务与派工分别保存",
+      "originalPath": "imgs/progressive-domain.png",
+      "placeholder": "WECHATIMGPH_2",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/progressive-domain.png"
+    },
+    {
+      "alt": "接单判断：准入后区分明确请求与推断候选",
+      "originalPath": "imgs/progressive-admission.png",
+      "placeholder": "WECHATIMGPH_3",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/progressive-admission.png"
+    },
+    {
+      "alt": "后续消息先交给原任务，超范围再交回",
+      "originalPath": "imgs/progressive-followup.png",
+      "placeholder": "WECHATIMGPH_4",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/progressive-followup.png"
+    },
+    {
+      "alt": "执行状态与业务任务状态分开",
+      "originalPath": "imgs/progressive-execution.png",
+      "placeholder": "WECHATIMGPH_5",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/progressive-execution.png"
+    },
+    {
+      "alt": "先保存状态与待办，再执行外部动作",
+      "originalPath": "imgs/progressive-durability.png",
+      "placeholder": "WECHATIMGPH_6",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/progressive-durability.png"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "commit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "sourceEvidence": {
+    "overview": [
+      "src/index.ts:8-23",
+      "src/app/runtime.ts:98-166",
+      "src/app/http.ts:156-212",
+      "src/app/outbox.ts:24-50"
+    ],
+    "domain": [
+      "src/core/model.ts:22-39",
+      "src/core/model.ts:135-181",
+      "src/core/tickets.ts:37-55",
+      "src/core/tickets.ts:168-179"
+    ]
+  },
+  "scope": "Visual redesign only. Same six-figure reading granularity; no prose or publishing changes.",
+  "invariants": [
+    "Overview separates source, orchestration, execution, result return, human panel and two infrastructure supports",
+    "Domain sample shows two messages in one thread, two distinct tickets, and two assignments for the SAME ticket",
+    "No sandbox, long-term-memory or exactly-once claims"
+  ],
+  "styleContract": "Keep semantics and topology, allow composition/layout/shape redesign. Use original architecture/followup as style references, not rejected minimalist images."
+}

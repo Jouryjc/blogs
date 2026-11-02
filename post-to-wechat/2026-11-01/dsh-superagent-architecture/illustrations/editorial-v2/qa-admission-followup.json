@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-01",
+  "sourceCommit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "workflow": "fireworks semantic SVG and illustrated composition → codex-image-gen native redesign using three real image references → structural + aesthetic visual review",
+  "finalRasterPolicy": "No code drawing used as final generated raster; final files exact copies of native images",
+  "baseValidation": [
+    "xmllint --noout passed",
+    "rsvg-convert PNG export passed"
+  ],
+  "styleReferences": [
+    "../../imgs/architecture.png",
+    "../../imgs/followup.png"
+  ],
+  "geometryPolicy": "Semantic constraints fixed; composition, spacing and illustration freely redesigned",
+  "figures": {
+    "admission": {
+      "file": "final-admission.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "base": "base-admission.svg",
+      "basePNG": "base-admission.png",
+      "prompt": "prompt-admission.md",
+      "generationRecord": "generation-admission.json",
+      "nativeEditAttempts": 1,
+      "nativeRasterAccepted": true,
+      "sha256": "eb6d920135d18a9f3985c1fd5ab1e2769c971e9ea7408414a675cd74e2158597",
+      "visualReview": "passed by generating child and current agent",
+      "semanticReview": "passed: source-backed entities, arrows, conditions and original scope preserved",
+      "styleReview": "matches original cream-paper, navy hand-drawn, colored-pencil editorial reference; semantic illustrations carry the explanation; no plain large-text rectangle fallback",
+      "checkedLabels": [
+        "Gate 准入检查",
+        "身份 · 来源 · 接入规则",
+        "明确请求",
+        "推断候选",
+        "主会话 理解与路由",
+        "接受时",
+        "创建 Ticket 记录授权范围",
+        "Assessment 按规则研判",
+        "observe 仅记录",
+        "auto 规则满足才创建任务"
+      ],
+      "checkedSemantics": [
+        "Two admitted branches; explicit still needs main Session interpretation",
+        "observe/auto only under inferred assessment",
+        "Left creation conditional on acceptance",
+        "Scope reminder only admitted branches shown"
+      ]
+    },
+    "followup": {
+      "file": "final-followup.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "base": "base-followup.svg",
+      "basePNG": "base-followup.png",
+      "prompt": "prompt-followup.md",
+      "generationRecord": "generation-followup.json",
+      "nativeEditAttempts": 1,
+      "nativeRasterAccepted": true,
+      "sha256": "af19cb613f78d2ece4bb19e2c5b794d35d158389597804b9d2b1465430447f54",
+      "visualReview": "passed by generating child and current agent",
+      "semanticReview": "passed: source-backed entities, arrows, conditions and original scope preserved",
+      "styleReview": "matches original cream-paper, navy hand-drawn, colored-pencil editorial reference; semantic illustrations carry the explanation; no plain large-text rectangle fallback",
+      "checkedLabels": [
+        "订阅投递",
+        "原任务执行器",
+        "保留工作上下文",
+        "范围内",
+        "继续原任务",
+        "保留原授权",
+        "超范围",
+        "交回待评估",
+        "全部持有者交回后再评估",
+        "上下文可以增加，授权不会自动扩大"
+      ],
+      "checkedSemantics": [
+        "Human follow-up routed through subscription to existing executor",
+        "In-scope work continues without scope expansion",
+        "Out-of-scope message handed back, not directly accepted",
+        "All-owner handback condition included"
+      ]
+    }
+  },
+  "mobileQA": {
+    "viewport": 390,
+    "scrollWidth": 390,
+    "images": [
+      {
+        "file": "final-admission.png",
+        "loaded": true,
+        "naturalWidth": 1536,
+        "naturalHeight": 1024,
+        "displayWidth": 326,
+        "displayHeight": 217
+      },
+      {
+        "file": "final-followup.png",
+        "loaded": true,
+        "naturalWidth": 1536,
+        "naturalHeight": 1024,
+        "displayWidth": 326,
+        "displayHeight": 217
+      }
+    ]
+  },
+  "mobileReading": "At 326px body width the main branches and narrative are readable; finer criteria are also explained in captions/body",
+  "mobileScreenshot": "mobile-admission-followup.png",
+  "scopeLimits": [
+    "No article or publishing edits",
+    "No new source behavior claims",
+    "No actual DSH deployment or code tests run"
+  ]
+}

@@ -11,6 +11,8 @@ Agent 与 AI 产品的设计方法与取舍:Claude Code 这类工具背后的设
 
 ## 文章
 
+- [[dsh-superagent-architecture|让 Agent 接住团队任务：拆解 dsh-superagent 的运行架构]] · 2026-11-01 · [[dsh-superagent-source|官方源码快照]]
+
 - [[oo-harness|Agent 总在同类任务上翻车？把执行策略分开改]] · 2026-10-22 · [[oo-harness-source|论文原文]]
 
 - [[harness2-recursive-agent|让 Agent 改进自己的工作流：谷歌 Harness² 上手与原理]] · 2026-10-19 · [[harness2-source|官方仓库原文]]

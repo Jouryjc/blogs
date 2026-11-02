@@ -1,0 +1,19 @@
+{
+  "backend": "codex-image-gen native image edit",
+  "attempts": 2,
+  "nativeRasterAccepted": false,
+  "candidate": "beautified/system-architecture-polished.png",
+  "candidateDimensions": [
+    1015,
+    1550
+  ],
+  "reason": "原生编辑将 Effects→Store 同库连线添加反向箭头；二次修正仍有多余线段，未通过严格结构保真检查。",
+  "resolutionPlan": "保留源码验证的SVG几何、文字和箭头，从美化候选借鉴配色完成code-native矢量视觉整理，并导出2880×4400高清PNG。",
+  "finalAccepted": "dsh-superagent-system-architecture-final.png",
+  "finalMethod": "保留SVG结构的矢量视觉整理",
+  "finalDimensions": [
+    2880,
+    4400
+  ],
+  "finalVisualCheck": "passed"
+}

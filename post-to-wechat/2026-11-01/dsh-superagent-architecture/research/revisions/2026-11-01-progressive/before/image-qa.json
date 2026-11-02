@@ -1,0 +1,39 @@
+{
+  "article-cover": {
+    "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/article-cover.png",
+    "width": 2350,
+    "height": 1000,
+    "bytes": 3274504,
+    "file_integrity": "passed",
+    "visual_qa": "passed",
+    "safe_crop": "All title/subtitle/flow labels inside centered 1000x1000 region (x=675..1675), visually checked."
+  },
+  "architecture": {
+    "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/architecture.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2088565,
+    "file_integrity": "passed",
+    "visual_qa": "passed",
+    "notes": "Chinese labels and serpentine arrows 1→2→3↓4→5→6 correct. DeepSeek Harness host separated from orchestration."
+  },
+  "followup": {
+    "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/followup.png",
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2393987,
+    "file_integrity": "passed",
+    "visual_qa": "passed",
+    "notes": "Three lanes correct; no-Eval claim scoped to follow-ups delivered to existing Ticket. Explicit human stop prevents automatic resume."
+  },
+  "system-architecture": {
+    "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/system-architecture.png",
+    "width": 2880,
+    "height": 4400,
+    "file_integrity": "passed",
+    "visual_qa": "passed",
+    "sourceStructureReview": "passed",
+    "all104TextNodesAnd28PathsPreserved": true,
+    "readingNote": "Full map supports tap-to-enlarge; retain readable surrounding explanation and focused diagrams."
+  }
+}

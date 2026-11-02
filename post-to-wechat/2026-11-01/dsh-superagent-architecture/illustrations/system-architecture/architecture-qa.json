@@ -1,0 +1,22 @@
+{
+  "syntax": "xmllint --noout passed",
+  "rsvg": "export to regular PNG passed; /dev/null is rejected by installed rsvg-convert as not regular file",
+  "renderedPng": [
+    2880,
+    4400
+  ],
+  "allMarkerReferencesResolve": true,
+  "visualInspection": "passed after fixes for Effects line spacing, bottom legend overlap, Policy and SourceScope call directions, server/client boundary label",
+  "arrowSemantics": {
+    "blue": "calls or dependency / input",
+    "purple": "callback/feedback",
+    "gray dashed": "asynchronous actions",
+    "green dashed": "persistent-state reads and writes",
+    "orange": "control / scheduling"
+  },
+  "visualLimit": "This is a full system map: readers should tap to enlarge; existing focused flow diagrams can remain for mobile explanation.",
+  "sha256": {
+    "dsh-superagent-system-architecture.svg": "d34ae25fa38f6f06eff05010bb8e3941d1b758a0e1924fbe1f8fb6ec6ce2e3c8",
+    "dsh-superagent-system-architecture.png": "1801c18326c325c3405151f5bd75c503e3961eac7cae5591782bda9d775dfde2"
+  }
+}

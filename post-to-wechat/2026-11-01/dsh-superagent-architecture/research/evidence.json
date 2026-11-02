@@ -1,0 +1,67 @@
+{
+  "repository": "deepseek-ai/dsh-superagent-prototype",
+  "commit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "analysisDate": "2026-11-01",
+  "method": [
+    "direct-source-review",
+    "official-doc-crosscheck",
+    "existing-unit-tests"
+  ],
+  "tests": {
+    "files": [
+      "core-engine.spec.ts",
+      "policy.spec.ts",
+      "followups.spec.ts",
+      "stage.spec.ts",
+      "assessment.spec.ts"
+    ],
+    "passed": 495,
+    "failed": 0,
+    "fullCheckRun": false,
+    "realDeploymentRun": false
+  },
+  "boundaries": [
+    "Research prototype; not an official DeepSeek product",
+    "One GitHub repository with optional Feishu",
+    "Independent directories are not a security sandbox",
+    "Mandate scope has semantic enforcement limits",
+    "Effects and source idempotence do not prove all external operations exactly-once"
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+      "role": "primary repository; fixed snapshot archived in raw"
+    },
+    {
+      "url": "https://www.deepseek.com/en/harness/",
+      "role": "official host context; live checked"
+    }
+  ],
+  "revision": {
+    "date": "2026-11-01",
+    "reason": "用户要求源码系列必须提供整个系统架构图",
+    "sourceFilesAdded": [
+      "src/app/runtime.ts",
+      "src/core/ports.ts",
+      "src/app/http.ts",
+      "src/app/views/",
+      "src/sources/registry.ts"
+    ],
+    "baseDiagram": "illustrations/system-architecture/dsh-superagent-system-architecture.svg",
+    "structuralReview": "research/article-source-architecture-review.md",
+    "remoteEditorialChangePreserved": "首屏一段说明被后台删除；已保留删除，不恢复旧稿"
+  },
+  "currentRevision": {
+    "name": "progressive",
+    "date": "2026-11-01",
+    "bodyFigures": 6,
+    "readingOrder": "overall responsibilities then objects, admission, follow-up, delivery and recovery",
+    "denseDependencyMap": "archived, absent from article body",
+    "textReview": "article-progressive-review.md",
+    "imageQA": [
+      "illustrations/progressive/qa-a.json",
+      "illustrations/progressive/qa-b.json"
+    ],
+    "sourceTestsRerun": false
+  }
+}

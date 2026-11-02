@@ -1,0 +1,10 @@
+{
+  "newNotes": 2,
+  "newUnclassified": 0,
+  "existingUnclassified": 123,
+  "newBrokenLinks": 0,
+  "existingBrokenLinks": 1,
+  "rawReadmeBodyPreserved": true,
+  "canonicalMatchesPublishBody": true,
+  "rawTagging": "Manually added tags because apply_tags substring type/ matches prototype/ in source URL; no build script changes."
+}

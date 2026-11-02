@@ -1,0 +1,440 @@
+Reading additional input from stdin...
+2026-11-01T03:59:55.654969Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T03:59:55.658451Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T03:59:55.663506Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T03:59:55.671445Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T03:59:55.677312Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T03:59:56.607376Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T03:59:56.824021Z  WARN codex_skills::interface: ignoring interface.icon_small: icon path with '..' must resolve under plugin assets/
+2026-11-01T03:59:56.824053Z  WARN codex_skills::interface: ignoring interface.icon_large: icon path with '..' must resolve under plugin assets/
+2026-11-01T03:59:57.073479Z  WARN codex_features: unknown feature key in config: remote_connections
+OpenAI Codex v0.163.0
+--------
+workdir: /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/native-durability
+model: gpt-6-astra
+provider: OpenAI
+approval: never
+sandbox: danger-full-access
+reasoning effort: ultra
+reasoning summaries: none
+session id: 01a19543-911e-7610-a98e-643d1ec056cf
+--------
+user
+You are a child Codex run called by the codex-image-gen skill.
+
+Task: generate image file(s) from the user's prompt and save them into the required output directory.
+
+User image prompt:
+"""你是中文技术知识卡的插画设计师。用户明确嫌上一版“巨字+空方框”太丑，这次必须恢复初始参考图的精致手绘工程图解风格。请用原生 image generation/edit 完成，不允许只输出SVG渲染或用代码把底图变色假装原生图。
+
+工作顺序：先view_image看下面四个图；原生工具调用 referenced_image_paths 必须实际包含四个绝对路径：第一张仅为信息结构与文案底稿，第二/第三张提供最初视觉风格；第四张是本次已审美验收的总览图，优先统一到第四张的新整套风格。不能把第二/第三张的逻辑、文字抄进新图。
+- /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/base-durability.png
+- /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/architecture.png
+- /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/imgs/followup.png
+- /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/final-overview.png
+
+视觉目标：1536×1024、3:2横版，奶油纸张、深海军蓝略不规则的手绘描线、低饱和淡蓝/薄荷/黄/紫铅笔排线填色、黄色马克笔标题带、精致便签与资料档案、物件小场景、鲜明易识别的工程图标。原始两张风格参考那样，有可爱的工程师/机器人辅助讲解。必须有视觉叙事，而不是仅给矩形加图标：终端像一个工作现场、报告像一份真实画出来的报告、审核有操作PR的人、数据落盘有账本和队列。可重新安排构图、卡片形状、字大小及画面重心；这是视觉重设计，不锁原图坐标！只锁信息含义、节点、方向和边界。图形场景应占约三分之一到一半，不要满图都是超大文字；标题低于画面高度15%，标签短而清楚，主次有层次，所有主要标签在手机上可辨。
+
+拒绝：干净企业PPT、光滑发亮圆角胶囊、巨大字海报、纯文字方框、大片无意义留白、阴影玻璃感、无语义装饰、增加新模块、错箭头、缩小为不可读细字。请从原始style refs借鉴粗细线与铅笔细节，不能再沿用前次progressive图的扁平空框视觉。
+
+内容规范：
+标题：“先记下要做什么，再执行”。副标题：“服务重启后，沿着已保存的记录恢复”。
+左侧一个完整“同一笔数据库事务”分组，里面分别画任务账本“保存状态”和堆叠待办卡“登记动作”，中间加号，下方一个SQLite存储圆柱，短注“状态与待办一起落盘”。这两个写入在一个事务，不是两个外部服务。
+中间 Effects 的齿轮/调度工作台，标签“Effects 调度执行”。从事务分组向它的箭头上写“提交后”，表示外部动作在事务提交后才执行。
+右侧上方编程worker的终端工作场景，标签“执行任务”；右侧下方信封/发件盘飞向讨论网页，标签“发送回复”，小标“Outbox → 渠道”。这两路都由Effects分出去，不要画所有任务经Outbox。
+从Effects下方返回左侧存储的细回环箭头标“重启读取”，表现从已保存的待办恢复。
+底部结论条：“提交之后执行，失败后按记录重试”。不要增加“恰好一次”“永不丢失”“任意命令无缝续跑”的保证。
+
+标记仅需右下角短注“依据源码整理 · 6337fc8”。只输出一张最终原生PNG，文件名 final-durability.png。出图后用view_image查看是否有中文字错、节点缺失、箭头或条件漂移，且是否明显恢复style refs的视觉层次；如果有明显错误，最多做一次定向原生编辑修复。不可自动把SVG底图当成最终结果，也不把没美化的底图声称成功。最终回复实际文件路径和如实QA。"""
+
+Required output directory:
+/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/native-durability
+
+Requirements:
+- Use Codex's native image generation capability/tool if available.
+- Generate 1 image file(s).
+- Save final raster files directly in the output directory unless the user's prompt explicitly asks for subfolders.
+- Prefer filenames beginning with "final-durability" and extensions .png, .jpg, .jpeg, or .webp.
+- Wait until files are fully written before finishing.
+- Do not use remote stock images.
+- Do not create placeholder images with code unless the user explicitly asked for a diagram/SVG/code-generated image.
+- If native image generation is unavailable, do not fake success. Explain the blocker.
+
+Final response:
+Return raw JSON only, with this shape:
+{"images":["/absolute/path/to/image.png"],"notes":"short status or blocker"}
+
+warning: Codex is ignoring 5 unrecognized configuration settings. Check for typos or deprecated settings.
+  user (/Users/yjcjour/.codex/config.toml): `disable_response_storage` is ignored.
+  user (/Users/yjcjour/.codex/config.toml): `features.remote_connections` is ignored.
+  user (/Users/yjcjour/.codex/config.toml): `model_providers.OpenAI.service_tier` is ignored.
+  ... and 2 more ignored settings.
+warning: Codex is ignoring 5 unrecognized configuration settings. Check for typos or deprecated settings.
+  user (/Users/yjcjour/.codex/config.toml): `disable_response_storage` is ignored.
+  user (/Users/yjcjour/.codex/config.toml): `features.remote_connections` is ignored.
+  user (/Users/yjcjour/.codex/config.toml): `model_providers.OpenAI.service_tier` is ignored.
+  ... and 2 more ignored settings.
+hook: SessionStart
+hook: SessionStart Completed
+2026-11-01T03:59:58.970448Z  WARN codex_features: unknown feature key in config: remote_connections
+codex
+我会使用原生 imagegen 技能，先查看四张参考图，再按第四张的视觉风格重绘，并检查中文标签、箭头和事务边界。
+
+exec
+/bin/zsh -lc 'cat /Users/yjcjour/.codex/skills/.system/imagegen/SKILL.md' in /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/native-durability
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+2026-11-01T04:00:04.941963Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:00:18.767968Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:00:18.791568Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:00:19.362320Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:00:21.782350Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:00:28.214248Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:01:18.774462Z  WARN codex_features: unknown feature key in config: remote_connections
+codex
+原生图已生成，账本、待办队列、机器人调度台和终端工作现场都已恢复手绘层次。我正在核对中文与箭头，并确认最终 PNG 的尺寸和保存路径。
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import shutil, struct, hashlib
+src = Path('/Users/yjcjour/.codex/generated_images/01a19543-911e-7610-a98e-643d1ec056cf/exec-3d51919b-e28d-43de-8b3b-b5bb8c1f1921.png')
+dst = Path('/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/native-durability/final-durability.png')
+dst.parent.mkdir(parents=True, exist_ok=True)
+shutil.copy2(src, dst)
+b = dst.read_bytes()
+assert b[:8] == b'\\x89PNG\\r\\n\\x1a\\n'
+print({'path': str(dst), 'bytes': len(b), 'dimensions': struct.unpack('>II', b[16:24]), 'copy_verified': hashlib.sha256(b).digest() == hashlib.sha256(src.read_bytes()).digest()})
+PY" in /Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/native-durability
+ succeeded in 0ms:
+{'path': '/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/native-durability/final-durability.png', 'bytes': 2599244, 'dimensions': (1536, 1024), 'copy_verified': True}
+
+2026-11-01T04:01:29.258464Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:01:31.585459Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:01:42.370701Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:01:42.571915Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:01:44.977446Z  WARN codex_features: unknown feature key in config: remote_connections
+collab: Wait
+2026-11-01T04:01:52.431166Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:01:52.526587Z  WARN codex_features: unknown feature key in config: remote_connections
+2026-11-01T04:01:58.019819Z  WARN codex_features: unknown feature key in config: remote_connections
+codex
+{"images":["/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/native-durability/final-durability.png"],"notes":"已使用原生图像生成工具并实际传入四张参考图，保存为 1536×1024 PNG，文件完整性已验证。已用 view_image 检查并独立复核：未发现明显中文字错误、节点缺失或箭头漂移；同一事务边界、提交后执行、两路分支及重启读取均正确，手绘场景与第四张参考图风格一致，无需修复。"}
+tokens used
+25,274
+{"images":["/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/native-durability/final-durability.png"],"notes":"已使用原生图像生成工具并实际传入四张参考图，保存为 1536×1024 PNG，文件完整性已验证。已用 view_image 检查并独立复核：未发现明显中文字错误、节点缺失或箭头漂移；同一事务边界、提交后执行、两路分支及重启读取均正确，手绘场景与第四张参考图风格一致，无需修复。"}

@@ -1,0 +1,26 @@
+[
+  {
+    "figure": 1,
+    "width": 1008,
+    "height": 576,
+    "source": "raw/arxiv-2610-31019/imgs/figure-1.svg",
+    "rendered": "post-to-wechat/2026-10-24/rag-chunk-update-cost/imgs/figure-1.png",
+    "conversion": "original SVG rendered at 4x, no content edits"
+  },
+  {
+    "figure": 2,
+    "width": 1008,
+    "height": 576,
+    "source": "raw/arxiv-2610-31019/imgs/figure-2.svg",
+    "rendered": "post-to-wechat/2026-10-24/rag-chunk-update-cost/imgs/figure-2.png",
+    "conversion": "original SVG rendered at 4x, no content edits"
+  },
+  {
+    "figure": 3,
+    "width": 998,
+    "height": 515,
+    "source": "raw/arxiv-2610-31019/imgs/figure-3.svg",
+    "rendered": "post-to-wechat/2026-10-24/rag-chunk-update-cost/imgs/figure-3.png",
+    "conversion": "original SVG rendered at 4x, no content edits"
+  }
+]

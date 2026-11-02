@@ -1,0 +1,23 @@
+[
+  {
+    "number": 1,
+    "source_url": "https://arxiv.org/html/2610.31019v1/fig_edit_band_means_zh.svg",
+    "original_file": "raw/arxiv-2610-31019/imgs/figure-1.svg",
+    "sha256": "1a270318a8cd0afc6f5e0634d02b50782a0928eceff45d99da4f6beb1185bd7c",
+    "original_caption": "Fig. 1: Mean recompute fraction by edit-size band, 58 Chinese common-success primary articles, frozen parameters (Table III ); descriptive only."
+  },
+  {
+    "number": 2,
+    "source_url": "https://arxiv.org/html/2610.31019v1/fig_edit_band_means_en.svg",
+    "original_file": "raw/arxiv-2610-31019/imgs/figure-2.svg",
+    "sha256": "97605df96c4a05432de9c8378cee2e7211dea89abc8a34b28f530bbf7c32490e",
+    "original_caption": "Fig. 2: Mean recompute fraction by edit-size band, 58 English common-success primary articles, frozen parameters (Table III ); descriptive only."
+  },
+  {
+    "number": 3,
+    "source_url": "https://arxiv.org/html/2610.31019v1/fig2_position.svg",
+    "original_file": "raw/arxiv-2610-31019/imgs/figure-3.svg",
+    "sha256": "a8863b284c54be1fec46cb6fdd016ccaba9a490dad751b59193e90f93c494d8a",
+    "original_caption": "Fig. 3: Controlled 1% insertions at the start, middle, and end of two Chinese and three English development articles: mean recompute fraction by chunker. Cases where any chunker failed are excluded."
+  }
+]

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">
+<style>text{font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif}</style>
+<defs><marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0,10 3.5,0 7" fill="#2971B8"/></marker></defs>
+<rect width="960" height="640" fill="#FBF5E8"/>
+<rect x="152" y="16" width="656" height="52" rx="20" fill="#FFF0AD" stroke="#FFF0AD" stroke-width="2.4"/>
+<text x="480" y="54" font-size="35" font-weight="700" text-anchor="middle" fill="#102B50">ready 是交卷，不一定是结束</text>
+<text x="480" y="88" font-size="23" font-weight="400" text-anchor="middle" fill="#102B50">以跟进 PR 的任务为例</text>
+<rect x="40" y="118" width="880" height="420" rx="24" fill="#FFFDF7" stroke="#94B4CB" stroke-width="2.4" stroke-dasharray="8 6"/>
+<rect x="65" y="102" width="226" height="38" rx="10" fill="#DAEDF8" stroke="#94B4CB" stroke-width="2.4"/>
+<text x="178" y="129" font-size="25" font-weight="700" text-anchor="middle" fill="#102B50">同一任务 Ticket</text>
+<rect x="65" y="168" width="230" height="224" rx="20" fill="#EAF5FF" stroke="#9BBBD3" stroke-width="2.4"/>
+<rect x="97" y="188" width="152" height="93" rx="10" fill="#E5F3FF" stroke="#102B50" stroke-width="2.4"/>
+<path d="M105 211H241" fill="none" stroke="#102B50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110" cy="200" r="3" fill="#102B50"/>
+<circle cx="122" cy="200" r="3" fill="#102B50"/>
+<circle cx="134" cy="200" r="3" fill="#102B50"/>
+<path d="M140 230l-14 12 14 12 M194 230l14 12-14 12 M174 225l-12 34" fill="none" stroke="#102B50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173.0 281v15 m-35 0h70" fill="none" stroke="#102B50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M192 279h30l12 12h35v33h-77Z" fill="#FFE8A0" stroke="#102B50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="180" y="350" font-size="28" font-weight="700" text-anchor="middle" fill="#102B50">独立会话与目录</text>
+<text x="180" y="378" font-size="21" font-weight="400" text-anchor="middle" fill="#102B50">Session · 工作目录</text>
+<rect x="365" y="168" width="230" height="224" rx="20" fill="#FFF4CE" stroke="#CBB973" stroke-width="2.4"/>
+<path d="M435 185h62l18 18v93h-80Z" fill="#FFFDF7" stroke="#102B50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M497 185v18h18" fill="none" stroke="#102B50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M447 221h52" fill="none" stroke="#102B50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M447 235h45" fill="none" stroke="#102B50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M447 249h55" fill="none" stroke="#102B50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="521" cy="281" r="22" fill="#D5EFDD" stroke="#102B50" stroke-width="3"/>
+<path d="M509 281l9 9 16-21" fill="none" stroke="#408C75" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="480" y="350" font-size="28" font-weight="700" text-anchor="middle" fill="#102B50">提交 ready 报告</text>
+<text x="480" y="378" font-size="23" font-weight="400" text-anchor="middle" fill="#102B50">代码可供审查</text>
+<rect x="665" y="168" width="230" height="224" rx="20" fill="#E8F4EB" stroke="#94BAA9" stroke-width="2.4"/>
+<rect x="726" y="191" width="137" height="92" rx="9" fill="#FFFFFF" stroke="#102B50" stroke-width="2.4"/>
+<text x="795" y="221" font-size="29" font-weight="700" text-anchor="middle" fill="#102B50">PR</text>
+<path d="M750 239h92 M750 257h70" fill="none" stroke="#102B50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="710" cy="242" r="20" fill="#FFE1C8" stroke="#102B50" stroke-width="3"/>
+<path d="M690 239q0-32 37-10l-7 9-12-11-9 17" fill="#102B50" stroke="#102B50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M676 312q0-50 34-50t34 50" fill="#CBE4FA" stroke="#102B50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M718 285l24 14 19-30" fill="none" stroke="#102B50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="780" y="350" font-size="27" font-weight="700" text-anchor="middle" fill="#102B50">人工审查 / 跟进</text>
+<text x="780" y="378" font-size="23" font-weight="400" text-anchor="middle" fill="#102B50">任务仍然存在</text>
+<path d="M295 280H365" fill="none" stroke="#2971B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M595 280H665" fill="none" stroke="#2971B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="73" y="433" width="536" height="76" rx="16" fill="#F0E9FA" stroke="#B7A1CE" stroke-width="2.4"/>
+<text x="341" y="464" font-size="26" font-weight="700" text-anchor="middle" fill="#102B50">PR 已合并 / 关闭</text>
+<text x="341" y="493" font-size="24" font-weight="400" text-anchor="middle" fill="#102B50">并且后续工作已处理</text>
+<path d="M609 471H695" fill="none" stroke="#2971B8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="614.6" y="432" width="72.80000000000001" height="30" fill="#FBF5E8" opacity=".96"/>
+<text x="651" y="452" font-size="20" font-weight="400" text-anchor="middle" fill="#102B50">条件满足</text>
+<rect x="695" y="438" width="178" height="68" rx="16" fill="#DFF1E7" stroke="#408C75" stroke-width="2.4"/>
+<text x="784" y="479" font-size="30" font-weight="700" text-anchor="middle" fill="#102B50">任务结束</text>
+<path d="M780 392V416H341V433" fill="none" stroke="#2971B8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="80" y="570" width="800" height="45" rx="20" fill="#FFF0AD" stroke="#FFF0AD" stroke-width="2.4"/>
+<text x="480" y="601" font-size="30" font-weight="700" text-anchor="middle" fill="#102B50">仍有后续工作：继续原任务</text>
+<text x="911" y="634" font-size="14" font-weight="400" text-anchor="end" fill="#61718B">6337fc8 · 依据源码整理</text>
+</svg>

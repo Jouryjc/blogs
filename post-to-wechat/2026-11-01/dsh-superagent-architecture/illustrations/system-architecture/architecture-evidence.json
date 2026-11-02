@@ -1,0 +1,509 @@
+{
+  "repository": "/tmp/dsh-superagent-source-20261101",
+  "commit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "diagramType": "component-dependency architecture",
+  "renderer": "fireworks-tech-graph; Python list SVG + rsvg-convert",
+  "designSize": [
+    1440,
+    2200
+  ],
+  "pngSize": [
+    2880,
+    4400
+  ],
+  "nodes": [
+    {
+      "id": "runtime",
+      "title": "Runtime / Setup / 状态锁",
+      "source": "src/app/runtime.ts",
+      "lines": [
+        87,
+        166
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/runtime.ts#L87",
+      "claim": "构建 Store、Registry、Sessions、Settings、Assessor、Executor、Outbox、Engine、Passes；并不承担领域规则"
+    },
+    {
+      "id": "runtime-lifecycle",
+      "title": "启动恢复 / 关闭",
+      "source": "src/app/runtime.ts",
+      "lines": [
+        201,
+        250
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/runtime.ts#L201",
+      "claim": "准备主会话、同步成员、恢复执行、启动调度；关闭时排空并释放资源"
+    },
+    {
+      "id": "sources",
+      "title": "GitHub / 飞书 Source 插件",
+      "source": "src/sources/github.ts",
+      "lines": [
+        112,
+        122
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/sources/github.ts#L112",
+      "claim": "以 SourceKind 注册到 Runtime 的 registry，并用 SourceContext 接入"
+    },
+    {
+      "id": "feishu",
+      "title": "飞书可选接入",
+      "source": "src/sources/feishu.ts",
+      "lines": [
+        132,
+        145
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/sources/feishu.ts#L132",
+      "claim": "注册 feishuKind 并启动其监听组件"
+    },
+    {
+      "id": "registry",
+      "title": "SourceRegistry 与 SourceScope",
+      "source": "src/sources/registry.ts",
+      "lines": [
+        13,
+        110
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/sources/registry.ts#L13",
+      "claim": "保存 source kind/instance、读取 scope 与 channel；Engine 构造参数 scope: sources"
+    },
+    {
+      "id": "sourcehost",
+      "title": "SourceHost / SourceContext",
+      "source": "src/sources/host.ts",
+      "lines": [
+        23,
+        70
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/sources/host.ts#L23",
+      "claim": "Source 插件面对窄 host/context 接口，不直接拿全应用服务"
+    },
+    {
+      "id": "http",
+      "title": "HTTP API / Views 读写分离",
+      "source": "src/app/http.ts",
+      "lines": [
+        145,
+        227
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/http.ts#L145",
+      "claim": "GET 调 views/read 查询；动作调用 Engine；配置交给 Settings/Prompts。不是所有写都由 Engine 执行"
+    },
+    {
+      "id": "views",
+      "title": "管理面板视图",
+      "source": "src/app/views/overview.ts",
+      "lines": [
+        38,
+        78
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/views/overview.ts#L38",
+      "claim": "从 Store、Source 状态、health 组合读视图，按 ticketStage 选择待人工任务"
+    },
+    {
+      "id": "engine",
+      "title": "Engine 五部件及事务",
+      "source": "src/core/engine.ts",
+      "lines": [
+        24,
+        84
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/core/engine.ts#L24",
+      "claim": "Engine 内建 Intake、Evals、Tickets、Assignments、Replies；同步命令包在 repo.atomic 中"
+    },
+    {
+      "id": "ports",
+      "title": "核心六端口",
+      "source": "src/core/ports.ts",
+      "lines": [
+        12,
+        133
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/core/ports.ts#L12",
+      "claim": "SourceScope、Policy、Assessor、Executor、Outbox、Repositories；图中的调用方向遵循 caller→callee"
+    },
+    {
+      "id": "policy",
+      "title": "Gate / Mandate / 模式",
+      "source": "src/policy.ts",
+      "lines": [
+        191,
+        239
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/policy.ts#L191",
+      "claim": "确定性准入和旧 Mandate复验；不能把scope文本解释为OS强制隔离"
+    },
+    {
+      "id": "settings",
+      "title": "Settings 保存及 policyChanged",
+      "source": "src/app/settings.ts",
+      "lines": [
+        156,
+        185
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/settings.ts#L156",
+      "claim": "保存配置及版本；策略变化时通知 Engine；Prompts 并不是生成Policy的代码主体"
+    },
+    {
+      "id": "prompts",
+      "title": "角色 Prompt 组装",
+      "source": "src/app/prompts.ts",
+      "lines": [
+        92,
+        145
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/prompts.ts#L92",
+      "claim": "Policy段根据当前settings生成；按角色组装 prompt；版本化配置"
+    },
+    {
+      "id": "passes",
+      "title": "Passes 调度",
+      "source": "src/app/passes.ts",
+      "lines": [
+        28,
+        68
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/passes.ts#L28",
+      "claim": "2秒/按需，合并并发调度；先effects.kick再engine.evaluateDue，不等待整个任务执行完"
+    },
+    {
+      "id": "assessor",
+      "title": "MasterAssessor 入队评估",
+      "source": "src/app/assessment.ts",
+      "lines": [
+        89,
+        115
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/assessment.ts#L89",
+      "claim": "request排队assessment，handler投递主Session；explicit走route而非完整Assessment"
+    },
+    {
+      "id": "executor",
+      "title": "DshExecutor + WorkerSlots",
+      "source": "src/executor/dsh.ts",
+      "lines": [
+        171,
+        268
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/executor/dsh.ts#L171",
+      "claim": "实现Executor端口，注册launch/delivery；prepare为可配置命令，独立目录不等于安全沙箱"
+    },
+    {
+      "id": "outbox",
+      "title": "Outbox / Channel 回传",
+      "source": "src/app/outbox.ts",
+      "lines": [
+        23,
+        50
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/outbox.ts#L23",
+      "claim": "receipt与reply effect原子保存；handler实际发送，经SourceRegistry.send走来源Channel"
+    },
+    {
+      "id": "effects",
+      "title": "持久副作用队列",
+      "source": "src/app/effects.ts",
+      "lines": [
+        46,
+        144
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/effects.ts#L46",
+      "claim": "enqueue写同一个Store.db中的effect表，提交后kick、按类执行handler、失败退避"
+    },
+    {
+      "id": "store",
+      "title": "Store / SQLite",
+      "source": "src/app/store.ts",
+      "lines": [
+        51,
+        82
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/store.ts#L51",
+      "claim": "实现Repositories，单个SQLite使用WAL，保存领域表、outbox/effect及KV"
+    },
+    {
+      "id": "store-atomic",
+      "title": "Store事务与afterCommit",
+      "source": "src/app/store.ts",
+      "lines": [
+        140,
+        152
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/store.ts#L140",
+      "claim": "提交后才执行afterCommit；图中的事务不会使外部网络动作可以回滚"
+    },
+    {
+      "id": "sessions",
+      "title": "Sessions / AgentDelivery",
+      "source": "src/app/sessions.ts",
+      "lines": [
+        93,
+        173
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/sessions.ts#L93",
+      "claim": "注册relay/notice handlers，通过sessionController创建装饰主/工作会话，以AgentDelivery去重"
+    },
+    {
+      "id": "notices",
+      "title": "Notices 转换事件 / 汇报",
+      "source": "src/app/notices.ts",
+      "lines": [
+        92,
+        140
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/app/notices.ts#L92",
+      "claim": "将领域事件和 worker 汇报组织为主 Session 消息；并非外部平台的独立消息服务"
+    },
+    {
+      "id": "host",
+      "title": "DSH 宿主依赖",
+      "source": "src/index.ts",
+      "lines": [
+        8,
+        21
+      ],
+      "url": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/src/index.ts#L8",
+      "claim": "宿主提供agents/sessionController/sessionPersistence/workspace/tools/skills/webServer/llm/subprocess；此仓库只装配Runtime"
+    }
+  ],
+  "edges": [
+    {
+      "from": "GitHub/Feishu",
+      "to": "Source plugins",
+      "label": "platform events",
+      "kind": "call",
+      "evidence": [
+        "sources",
+        "feishu"
+      ]
+    },
+    {
+      "from": "Web Panel",
+      "to": "HTTP API",
+      "label": "HTTP requests",
+      "kind": "call",
+      "evidence": [
+        "http"
+      ]
+    },
+    {
+      "from": "Source plugins",
+      "to": "SourceRegistry",
+      "label": "register kind",
+      "kind": "control",
+      "evidence": [
+        "sources",
+        "feishu",
+        "registry"
+      ]
+    },
+    {
+      "from": "Source plugins",
+      "to": "Engine",
+      "label": "receive via SourceContext/Runtime/Passes",
+      "kind": "call",
+      "evidence": [
+        "sourcehost",
+        "passes",
+        "runtime"
+      ]
+    },
+    {
+      "from": "Engine",
+      "to": "SourceRegistry",
+      "label": "SourceScope",
+      "kind": "call",
+      "evidence": [
+        "ports",
+        "runtime"
+      ]
+    },
+    {
+      "from": "HTTP API",
+      "to": "Engine",
+      "label": "mutation commands",
+      "kind": "call",
+      "evidence": [
+        "http"
+      ]
+    },
+    {
+      "from": "HTTP API + Views",
+      "to": "Store",
+      "label": "read views",
+      "kind": "store",
+      "evidence": [
+        "http",
+        "views"
+      ]
+    },
+    {
+      "from": "Passes",
+      "to": "Engine",
+      "label": "evaluateDue",
+      "kind": "control",
+      "evidence": [
+        "passes"
+      ]
+    },
+    {
+      "from": "Engine",
+      "to": "Policy",
+      "label": "current Policy / gate / revalidate",
+      "kind": "call",
+      "evidence": [
+        "ports",
+        "policy",
+        "runtime"
+      ]
+    },
+    {
+      "from": "Settings",
+      "to": "Policy",
+      "label": "settingsPolicy getter",
+      "kind": "control",
+      "evidence": [
+        "policy",
+        "runtime"
+      ]
+    },
+    {
+      "from": "Engine",
+      "to": "Store",
+      "label": "Repositories atomic",
+      "kind": "store",
+      "evidence": [
+        "engine",
+        "store-atomic"
+      ]
+    },
+    {
+      "from": "Engine",
+      "to": "MasterAssessor",
+      "label": "Assessor.request",
+      "kind": "call",
+      "evidence": [
+        "ports",
+        "assessor"
+      ]
+    },
+    {
+      "from": "MasterAssessor/main tools",
+      "to": "Engine",
+      "label": "decide / explicit route",
+      "kind": "callback",
+      "evidence": [
+        "assessor",
+        "engine"
+      ]
+    },
+    {
+      "from": "Engine",
+      "to": "DshExecutor",
+      "label": "start / deliver",
+      "kind": "call",
+      "evidence": [
+        "ports",
+        "executor"
+      ]
+    },
+    {
+      "from": "DshExecutor",
+      "to": "Engine",
+      "label": "assignmentStarted / inputsDelivered / report",
+      "kind": "callback",
+      "evidence": [
+        "ports",
+        "executor"
+      ]
+    },
+    {
+      "from": "Engine",
+      "to": "Outbox",
+      "label": "send",
+      "kind": "call",
+      "evidence": [
+        "ports",
+        "outbox"
+      ]
+    },
+    {
+      "from": "MasterAssessor",
+      "to": "Effects",
+      "label": "assessment enqueue",
+      "kind": "async",
+      "evidence": [
+        "assessor"
+      ]
+    },
+    {
+      "from": "DshExecutor",
+      "to": "Effects",
+      "label": "launch/delivery enqueue",
+      "kind": "async",
+      "evidence": [
+        "executor"
+      ]
+    },
+    {
+      "from": "Outbox",
+      "to": "Effects",
+      "label": "reply enqueue",
+      "kind": "async",
+      "evidence": [
+        "outbox"
+      ]
+    },
+    {
+      "from": "Effects",
+      "to": "Store",
+      "label": "effect rows in same SQLite",
+      "kind": "store",
+      "evidence": [
+        "effects",
+        "store"
+      ]
+    },
+    {
+      "from": "session-facing effect handlers",
+      "to": "Sessions",
+      "label": "ensure / prompt / relay / notice",
+      "kind": "async",
+      "evidence": [
+        "assessor",
+        "executor",
+        "sessions"
+      ]
+    },
+    {
+      "from": "Outbox reply handler",
+      "to": "GitHub/Feishu",
+      "label": "SourceRegistry.send → Channel",
+      "kind": "async",
+      "evidence": [
+        "outbox",
+        "registry"
+      ]
+    },
+    {
+      "from": "Sessions",
+      "to": "DSH host services",
+      "label": "sessionController / persistence / tools / prompts",
+      "kind": "call",
+      "evidence": [
+        "sessions",
+        "host"
+      ]
+    }
+  ],
+  "abstractionNotes": [
+    "The dashed boundary is the server-side runtime, not the entire bundle; client Web Panel is drawn separately.",
+    "Source receive is a logical input path via Runtime and Passes, not a claimed direct import of Engine in each Source plugin.",
+    "Engine is the single writer of the core domain records; Source metadata, settings, prompts, receipts and effect rows retain their owning writers.",
+    "Effects→Sessions only represents session-facing handlers. reply dispatch goes via Outbox and SourceRegistry/Channel.",
+    "Settings/Prompts is a visual group; settingsPolicy constructs the Policy, while Prompts composes role instructions.",
+    "The diagram omits some dependency arrows for readability. Text inside nodes documents shared services; it does not mean a sequential pipeline.",
+    "No long-term-memory/vector database or OS sandbox is inferred.",
+    "Changing permission semantics by prompt text is not guaranteed; scope is textual and Sessions set danger-full-access."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "status": "recovered",
+  "wrapper_status": "timed_out_preserved_in_original_generation_json",
+  "artifacts": [
+    {
+      "native_source": "/Users/yjcjour/.codex/generated_images/01a18fef-14e3-7282-9123-6cb7814e9d9b/exec-d933b13f-070f-4cd8-81d2-48fa23a43e4b.png",
+      "recovered_path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-31/agent-memory-evidence-groups/imgs/article-cover.png",
+      "size": [
+        1921,
+        819
+      ],
+      "status": "recovered_native_output_after_wrapper_timeout"
+    },
+    {
+      "native_source": "/Users/yjcjour/.codex/generated_images/01a18fef-14e3-7700-b31a-70b927a648cd/exec-c8b68bb6-d5cd-4015-9c24-9779d9662ef3.png",
+      "recovered_path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-31/agent-memory-evidence-groups/illustrations/derived-context.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "status": "recovered_native_output_after_wrapper_timeout"
+    }
+  ],
+  "cover_qa": "1921x819; center square x551..1370 contains headline and 3 process cards; text clear",
+  "diagram_qa": "Main pipeline, observation-to-query and E5 update arcs correct. Residual standalone arrowhead left of user-question card; solid link to original-records still has arrowheads at both ends, so retrieval direction may be ambiguous. No further generation per parent instruction."
+}

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680">
+<style>text{font-family:"PingFang SC","Microsoft YaHei",sans-serif;fill:#10213e} .title{font-size:39px;font-weight:800} .head{font-size:29px;font-weight:700} .label{font-size:23px}</style>
+<defs><marker id="blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#377baa"/></marker><marker id="orange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#db8b46"/></marker></defs>
+<rect width="960" height="680" fill="#faf4e8"/>
+<rect x="120" y="24" width="720" height="60" rx="22" fill="#fff0a9" stroke="#10213e" stroke-width="2.5"/>
+<text x="480" y="66" text-anchor="middle" class="title">讨论、任务、派工，要分开记</text>
+<rect x="90" y="118" width="780" height="152" rx="20" fill="#dcecf9" stroke="#10213e" stroke-width="2.5"/>
+<text x="480" y="153" text-anchor="middle" class="head">一段讨论 Thread</text>
+<circle cx="131" cy="194" r="14" fill="#f7d5b7" stroke="#10213e" stroke-width="2.5"/>
+<path d="M109,242 V227 Q109,210 131,210 Q153,210 153,227 V242" fill="#d1e8f5" stroke="#10213e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="170" y="178" width="270" height="66" rx="14" fill="#fffaf4" stroke="#10213e" stroke-width="2.5"/>
+<text x="305" y="220" text-anchor="middle" class="label" style="font-size:25px">消息 1 · Trigger</text>
+<circle cx="521" cy="194" r="14" fill="#f7d5b7" stroke="#10213e" stroke-width="2.5"/>
+<path d="M499,242 V227 Q499,210 521,210 Q543,210 543,227 V242" fill="#d1e8f5" stroke="#10213e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="560" y="178" width="270" height="66" rx="14" fill="#fffaf4" stroke="#10213e" stroke-width="2.5"/>
+<text x="695" y="220" text-anchor="middle" class="label" style="font-size:25px">消息 2 · Trigger</text>
+<path d="M480,270 V299 H270 V326" fill="none" stroke="#377baa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M480,299 H730 V326" fill="none" stroke="#377baa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="376.0" y="276" width="208" height="30" rx="5" fill="#faf4e8"/>
+<text x="480" y="300" text-anchor="middle" class="label" style="font-size:21px">可对应多个任务</text>
+<rect x="65" y="332" width="405" height="132" rx="18" fill="#d9eddf" stroke="#10213e" stroke-width="2.5"/>
+<path d="M87,350 H129 L145,366 V434 H87 Z" fill="#fffaf4" stroke="#10213e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129,350 V366 H145" fill="none" stroke="#10213e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M97,380 H135" fill="none" stroke="#10213e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M97,394 H135" fill="none" stroke="#10213e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M97,408 H135" fill="none" stroke="#10213e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="305" y="376" text-anchor="middle" class="head">分页修复 · Ticket</text>
+<text x="305" y="415" text-anchor="middle" class="label" style="font-size:24px">授权范围随任务保存</text>
+<path d="M164,440 H442" fill="none" stroke="#7fab8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="565" y="332" width="330" height="132" rx="18" fill="#fff0cb" stroke="#10213e" stroke-width="2.5"/>
+<path d="M585,350 H617 L633,366 V425 H585 Z" fill="#fffaf4" stroke="#10213e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M617,350 V366 H633" fill="none" stroke="#10213e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M595,380 H623" fill="none" stroke="#10213e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M595,394 H623" fill="none" stroke="#10213e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M595,408 H623" fill="none" stroke="#10213e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="758" y="379" text-anchor="middle" class="head">另一个任务</text>
+<text x="758" y="417" text-anchor="middle" class="label" style="font-size:24px">拥有独立授权</text>
+<path d="M267,464 V494 H190 V520" fill="none" stroke="#377baa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<path d="M267,494 H510 V520" fill="none" stroke="#377baa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<rect x="335.0" y="470" width="166" height="30" rx="5" fill="#faf4e8"/>
+<text x="418" y="494" text-anchor="middle" class="label" style="font-size:21px">原任务重试</text>
+<rect x="65" y="525" width="250" height="95" rx="15" fill="#e8def0" stroke="#10213e" stroke-width="2.5"/>
+<rect x="82" y="541" width="57" height="49" rx="10" fill="#fffaf4" stroke="#10213e" stroke-width="2.5"/>
+<path d="M82,563 H139" fill="none" stroke="#10213e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="95" cy="552" r="3" fill="#efb392" stroke="#10213e" stroke-width="2.5"/>
+<circle cx="109" cy="552" r="3" fill="#f1d28a" stroke="#10213e" stroke-width="2.5"/>
+<circle cx="123" cy="552" r="3" fill="#a3cfbd" stroke="#10213e" stroke-width="2.5"/>
+<text x="221" y="560" text-anchor="middle" class="label" style="font-size:25px">第 1 次派工</text>
+<text x="221" y="599" text-anchor="middle" class="label" style="font-size:22px">Assignment</text>
+<rect x="385" y="525" width="250" height="95" rx="15" fill="#e8def0" stroke="#10213e" stroke-width="2.5"/>
+<rect x="402" y="541" width="57" height="49" rx="10" fill="#fffaf4" stroke="#10213e" stroke-width="2.5"/>
+<path d="M402,563 H459" fill="none" stroke="#10213e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="415" cy="552" r="3" fill="#efb392" stroke="#10213e" stroke-width="2.5"/>
+<circle cx="429" cy="552" r="3" fill="#f1d28a" stroke="#10213e" stroke-width="2.5"/>
+<circle cx="443" cy="552" r="3" fill="#a3cfbd" stroke="#10213e" stroke-width="2.5"/>
+<text x="541" y="560" text-anchor="middle" class="label" style="font-size:25px">第 2 次派工</text>
+<text x="541" y="599" text-anchor="middle" class="label" style="font-size:22px">Assignment</text>
+<rect x="700" y="525" width="195" height="95" rx="12" fill="#fffaf4" stroke="#10213e" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="796" y="561" text-anchor="middle" class="label" style="font-size:26px">任务保留</text>
+<text x="796" y="598" text-anchor="middle" class="label" style="font-size:23px">执行可以重来</text>
+<text x="480" y="659" text-anchor="middle" class="label" style="font-size:25px">这是局部示例，讨论与任务不是一对一</text>
+</svg>

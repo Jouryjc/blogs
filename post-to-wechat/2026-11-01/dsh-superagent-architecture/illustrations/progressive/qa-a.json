@@ -1,0 +1,134 @@
+{
+  "overview": {
+    "baseSvg": "base-overview.svg",
+    "basePng": "base-overview.png",
+    "designSize": [
+      720,
+      640
+    ],
+    "exportSize": [
+      1440,
+      1280
+    ],
+    "minimumTextSize": 24.0,
+    "allLabels": [
+      "先看整体：接单、执行、回传",
+      "人工处理",
+      "GitHub",
+      "飞书可选",
+      "接单与编排",
+      "判断与分派",
+      "任务执行",
+      "修改与验证",
+      "回到原讨论",
+      "运行支撑",
+      "SQLite 持久状态",
+      "DSH 宿主",
+      "会话 · 模型 · 工具",
+      "蓝线：任务流　橙线：人工处理",
+      "依据源码整理 · 6337fc8"
+    ],
+    "syntax": "xmllint and rsvg passed",
+    "mobileProof": "mobile-overview.png",
+    "mobileVisualCheck": "326px render inspected; primary blocks and flow legible without zoom",
+    "nativeBeauty": "accepted after visual comparison",
+    "finalPng": "final-overview.png",
+    "editableStructureSvg": "final-overview.svg",
+    "nativeDimensions": [
+      1330,
+      1182
+    ],
+    "semanticChecks": "all labels, nodes and arrow directions preserved; no new state or dependency",
+    "sha256": "77f2f6ddaa40664879a3778feba57b2f454cbec8105ea3549584034035a17df3",
+    "nativeMobileCheck": "390px viewport / 326px content inspected, primary relationships readable"
+  },
+  "domain": {
+    "baseSvg": "base-domain.svg",
+    "basePng": "base-domain.png",
+    "designSize": [
+      720,
+      640
+    ],
+    "exportSize": [
+      1440,
+      1280
+    ],
+    "minimumTextSize": 24.0,
+    "allLabels": [
+      "任务不等于讨论，也不等于派工",
+      "一段讨论 Thread",
+      "消息 1 · Trigger",
+      "消息 2 · Trigger",
+      "可对应多个任务",
+      "修复分页 · Ticket",
+      "授权范围随任务保存",
+      "另一项任务",
+      "另有自己的授权",
+      "第 1 次派工",
+      "Assignment",
+      "第 2 次派工",
+      "Assignment",
+      "原任务重试",
+      "示例：任务保留，执行可以重来",
+      "依据源码整理 · 6337fc8"
+    ],
+    "syntax": "xmllint and rsvg passed",
+    "mobileProof": "mobile-domain.png",
+    "mobileVisualCheck": "326px render inspected; primary blocks and flow legible without zoom",
+    "nativeBeauty": "accepted after visual comparison",
+    "finalPng": "final-domain.png",
+    "editableStructureSvg": "final-domain.svg",
+    "nativeDimensions": [
+      1330,
+      1182
+    ],
+    "semanticChecks": "all labels, nodes and arrow directions preserved; no new state or dependency",
+    "sha256": "d1ef6a5188dbd5fc8fcd5ed0a5852b4d47f8e8007fb4e9a82301119f9efcd00b",
+    "nativeMobileCheck": "390px viewport / 326px content inspected, primary relationships readable"
+  },
+  "admission": {
+    "baseSvg": "base-admission.svg",
+    "basePng": "base-admission.png",
+    "designSize": [
+      720,
+      640
+    ],
+    "exportSize": [
+      1440,
+      1280
+    ],
+    "minimumTextSize": 24.0,
+    "allLabels": [
+      "接单分两步：准入，再理解意图",
+      "Gate：代码检查准入",
+      "看身份、来源与规则",
+      "明确请求",
+      "推断候选",
+      "主会话理解与路由",
+      "接单 · 附加 · 忽略",
+      "Assessment 研判",
+      "核对主动工作规则",
+      "接受时",
+      "创建任务 Ticket",
+      "保存授权范围",
+      "observe：只记录",
+      "auto：规则满足",
+      "才创建任务",
+      "只展示通过准入后的主要分支",
+      "依据源码整理 · 6337fc8"
+    ],
+    "syntax": "xmllint and rsvg passed",
+    "mobileProof": "mobile-admission.png",
+    "mobileVisualCheck": "326px render inspected; primary blocks and flow legible without zoom",
+    "nativeBeauty": "accepted after visual comparison",
+    "finalPng": "final-admission.png",
+    "editableStructureSvg": "final-admission.svg",
+    "nativeDimensions": [
+      1330,
+      1182
+    ],
+    "semanticChecks": "Gate split, explicit main Session interpretation, inferred Assessment, observe/auto outcomes and all labels preserved",
+    "sha256": "bd0277a4462260a2c02b812c777e27a6996fb3ff3e31627be8ecb65348526fad",
+    "nativeMobileCheck": "390px viewport / 326px content inspected; both branches and mode labels readable"
+  }
+}

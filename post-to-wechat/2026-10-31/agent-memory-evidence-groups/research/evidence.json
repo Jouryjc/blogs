@@ -1,0 +1,17 @@
+{
+  "checked_date": "2026-10-31",
+  "editorial_scope": "New original mechanism-focused commentary; no full translation; no reuse of previous prose or source illustrations",
+  "source": "https://x.com/akshay_pachaar/status/2086451430580470095",
+  "source_author": "Akshay Pachaar",
+  "sponsor": "Zep",
+  "author_report_only": ["signatures contain two entities and relation type", "episode overlap graph and connected component grouping", "deterministic grouping before LLM synthesis", "LLM receives entities, relationships, chronological episodes"],
+  "official_sources": {
+    "https://help.getzep.com/observations": ["cross-entity evidence-backed derived context", "structural pattern analysis", "regeneration and retirement", "read-only"],
+    "https://help.getzep.com/episodes": ["raw artifacts and original source retention", "messages, text and JSON"],
+    "https://help.getzep.com/facts": ["time-stamped edge claims", "world validity distinct from recorded timestamps"],
+    "https://help.getzep.com/zep-vs-graphiti": ["open source temporal graph framework vs managed service with Observations"]
+  },
+  "original_teaching_material": ["O17/X/I9 installation records E1-E4", "directional triples as pedagogical keys", "prompt constraints", "inverted-index grouping prototype", "edge cases involving bridge removal, relation change, unrelated order", "materialized-result analogy", "query-time vs precomputed tradeoff"],
+  "not_claimed": ["full source code verification of Zep algorithm", "signature serialization or direction handling in production", "measured performance benefit", "Graphiti includes hosted Observations", "group connectivity proves causality", "source record guarantees factual truth"],
+  "prior_draft_failure": "Too much generic acceptance advice; omitted the two graph views, complete signatures, transitive grouping and algorithm/LLM division of work."
+}

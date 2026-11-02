@@ -1,0 +1,9 @@
+{
+  "articleType": "news",
+  "title": "让 Agent 接住团队任务：拆解 dsh-superagent 的运行架构",
+  "author": "蒸馏小余",
+  "digest": "从一条 GitHub 请求出发，拆开 dsh-superagent 的消息接入、授权判断、任务派工、持续跟进与故障恢复，看清团队 Agent 怎样接住工作。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-NLxugX/temp-article.html",
+  "contentLength": 30219,
+  "placeholderImageCount": 6
+}

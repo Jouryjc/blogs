@@ -1,0 +1,53 @@
+{
+  "sourceCommit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "scope": "compact progressive figures A",
+  "figures": {
+    "overview": {
+      "nodes": 7,
+      "purpose": "whole-system responsibility map at one abstraction level",
+      "source": [
+        "src/index.ts:8-23",
+        "src/app/runtime.ts:98-166",
+        "src/core/ports.ts:48-82"
+      ],
+      "boundary": "Core labels collapse several classes; SQLite and DSH host remain distinct support blocks.",
+      "diagramType": "compact architecture overview"
+    },
+    "domain": {
+      "purpose": "different lifetimes of conversation, authorized work, execution attempt",
+      "source": [
+        "src/core/model.ts:22-39",
+        "src/core/model.ts:135-181",
+        "src/core/model.ts:211-233",
+        "src/core/tickets.ts:37-55",
+        "src/core/tickets.ts:168-179"
+      ],
+      "boundary": "One illustrative thread with two Tickets; first Ticket retries its Assignment. No one-to-one Thread/Ticket claim.",
+      "diagramType": "domain relationship teaching example"
+    },
+    "admission": {
+      "purpose": "deterministic gate versus model routing; proactive observe/auto outcomes",
+      "source": [
+        "src/policy.ts:40-60",
+        "src/policy.ts:191-212",
+        "src/app/assessment.ts:109-115"
+      ],
+      "boundary": "Only admitted branches drawn; explicit still requires main Session interpretation; observe/auto constraints shown only under inferred assessment.",
+      "diagramType": "branched admission flow"
+    }
+  },
+  "designSize": [
+    720,
+    640
+  ],
+  "pngSize": [
+    1440,
+    1280
+  ],
+  "mobileProofWidth": 326,
+  "typeSize": {
+    "headings": 34,
+    "nodeHeadings": "28–30",
+    "supporting": "24–26"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "scope": "admission/followup editorial v2",
+  "sourceCommit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "designDecision": "source-backed topology; native visual layout free to change; explicit original artwork references supplied",
+  "semanticReferences": [
+    "../progressive/evidence-a.json",
+    "../progressive/evidence-b.json"
+  ],
+  "styleReferences": [
+    "../../imgs/architecture.png",
+    "../../imgs/followup.png"
+  ],
+  "baseDesignSize": [
+    960,
+    720
+  ],
+  "baseExportSize": [
+    1920,
+    1440
+  ],
+  "delivery": "native raster only after visual/semantic review; editable base retained"
+}

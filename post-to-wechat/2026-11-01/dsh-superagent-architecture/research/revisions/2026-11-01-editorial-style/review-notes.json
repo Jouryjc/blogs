@@ -1,0 +1,21 @@
+{
+  "scope": "style and composition of six figures; article text preserved",
+  "approvedByRoot": [
+    "overview",
+    "domain",
+    "admission",
+    "followup",
+    "execution",
+    "durability"
+  ],
+  "observations": {
+    "overview": "Message windows, routing robot, terminal, human decision panel, database and DSH host are meaningful illustrations; request and return paths preserved.",
+    "domain": "Thread groups messages; tickets fork at Thread level; two Assignment attempts share one task.",
+    "admission": "Gate branches correctly; explicit request still needs model routing and acceptance; observe and auto are confined to inferred candidates.",
+    "followup": "In-scope continuation and handback branches preserved; all-holder condition retained.",
+    "execution": "Ready report leads to review; example ends only under PR and remaining-work conditions.",
+    "durability": "Task ledger and pending work share transaction; external actions after commit; worker and Outbox branches; restart reads stored records; only GitHub/Feishu shown."
+  },
+  "pending": [],
+  "styleReference": "initial hand-drawn figures; cream/navy/pencil editorial graphic quality restored"
+}

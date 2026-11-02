@@ -1,0 +1,64 @@
+{
+  "commit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "date": "2026-11-01",
+  "scope": "3 progressive mechanism diagrams, not an exhaustive architecture map",
+  "figures": {
+    "followup": {
+      "title": "追问先回到原任务",
+      "designSize": [
+        720,
+        620
+      ],
+      "source": [
+        "src/core/intake.ts:38-59",
+        "src/core/model.ts:75-89",
+        "src/core/evals.ts:183-201",
+        "src/core/tickets.ts:112-148"
+      ],
+      "claim": "已有任务持有的人类追问先交原执行器；超范围可交回。图示简化一个执行器，全部持有者交回后才进入重新评估。",
+      "bodyCaveats": [
+        "context-only订阅不赋权、不恢复结束任务",
+        "人明确停止任务不被普通追问自动恢复"
+      ]
+    },
+    "execution": {
+      "title": "一轮执行结束，任务未必结束",
+      "designSize": [
+        720,
+        620
+      ],
+      "source": [
+        "src/executor/dsh.ts:24",
+        "src/executor/dsh.ts:440-469",
+        "src/core/assignments.ts:95-133",
+        "src/core/tickets.ts:74-101"
+      ],
+      "claim": "每Ticket对应独立工作Session/目录；跟进PR的任务在ready之后仍可能等待审核/后续工作，结束还受followsDone等条件约束。",
+      "bodyCaveats": [
+        "图是跟进PR任务的示例，不是所有Ticket的完整状态机",
+        "未跟进Thread的Ticket可在ready报告后completed",
+        "独立目录不等于安全沙箱"
+      ]
+    },
+    "durability": {
+      "title": "先保存待办，再执行动作",
+      "designSize": [
+        720,
+        640
+      ],
+      "source": [
+        "src/app/store.ts:140-152",
+        "src/app/effects.ts:60-65",
+        "src/app/effects.ts:103-144",
+        "src/app/outbox.ts:24-50",
+        "src/executor/dsh.ts:524-535"
+      ],
+      "claim": "同事务保存状态与副作用意图；提交后运行handler；执行任务和发送回复是不同效果，只有回复经过Outbox。服务重启后依据持久记录恢复。",
+      "bodyCaveats": [
+        "不保证任意外部动作exactly-once",
+        "本图不穷举relay/notice/assessment等队列类型",
+        "重启读取箭头表示恢复的状态依赖，不表示每次执行都重启"
+      ]
+    }
+  }
+}

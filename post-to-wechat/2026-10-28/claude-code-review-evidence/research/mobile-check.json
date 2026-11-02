@@ -1,0 +1,49 @@
+{
+  "viewport": 390,
+  "scrollWidth": 390,
+  "overflow": false,
+  "images": [
+    {
+      "complete": true,
+      "naturalWidth": 1448,
+      "width": 326
+    }
+  ],
+  "h2Count": 4,
+  "listItems": [
+    {
+      "display": "list-item",
+      "style": "disc"
+    },
+    {
+      "display": "list-item",
+      "style": "disc"
+    },
+    {
+      "display": "list-item",
+      "style": "disc"
+    },
+    {
+      "display": "list-item",
+      "style": "decimal"
+    },
+    {
+      "display": "list-item",
+      "style": "decimal"
+    },
+    {
+      "display": "list-item",
+      "style": "decimal"
+    },
+    {
+      "display": "list-item",
+      "style": "decimal"
+    },
+    {
+      "display": "list-item",
+      "style": "decimal"
+    }
+  ],
+  "noPlaceholders": true,
+  "success": true
+}

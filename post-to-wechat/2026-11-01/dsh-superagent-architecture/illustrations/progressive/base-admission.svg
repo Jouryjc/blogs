@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="640" viewBox="0 0 720 640">
+<style>text{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;fill:#163858} .main{font-weight:650}</style>
+<defs>
+<marker id="blue" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#2768BD"/></marker>
+<marker id="orange" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#D97828"/></marker>
+</defs>
+<rect width="720" height="640" fill="#FFFCF5"/>
+<text x="360" y="49" text-anchor="middle" font-size="34" class="main">接单分两步：准入，再理解意图</text>
+<rect x="100" y="84" width="520" height="86" rx="16" fill="#FFF0DE" stroke="#E3A062" stroke-width="2"/>
+<text x="360" y="119" text-anchor="middle" font-size="30" class="main">Gate：代码检查准入</text>
+<text x="360" y="154" text-anchor="middle" font-size="26">看身份、来源与规则</text>
+<path d="M360 170 V199 H180 V245" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<path d="M360 199 H540 V245" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<rect x="119.0" y="198" width="122" height="34" rx="5" fill="#FFFCF5"/>
+<text x="180" y="221" text-anchor="middle" font-size="26">明确请求</text>
+<rect x="479.0" y="198" width="122" height="34" rx="5" fill="#FFFCF5"/>
+<text x="540" y="221" text-anchor="middle" font-size="26">推断候选</text>
+<rect x="35" y="245" width="290" height="108" rx="16" fill="#EAF3FF" stroke="#87ABD0" stroke-width="2"/>
+<text x="180" y="284" text-anchor="middle" font-size="28" class="main">主会话理解与路由</text>
+<text x="180" y="326" text-anchor="middle" font-size="26">接单 · 附加 · 忽略</text>
+<rect x="395" y="245" width="290" height="108" rx="16" fill="#E5F5ED" stroke="#7FB39B" stroke-width="2"/>
+<text x="540" y="281" text-anchor="middle" font-size="27" class="main">Assessment 研判</text>
+<text x="540" y="317" text-anchor="middle" font-size="26">核对主动工作规则</text>
+<path d="M180 353 V451" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<rect x="135.0" y="391" width="90" height="32" rx="5" fill="#FFFCF5"/>
+<text x="180" y="412" text-anchor="middle" font-size="24">接受时</text>
+<rect x="35" y="451" width="290" height="90" rx="16" fill="#FFF4D9" stroke="#D5B15C" stroke-width="2"/>
+<text x="180" y="488" text-anchor="middle" font-size="29" class="main">创建任务 Ticket</text>
+<text x="180" y="523" text-anchor="middle" font-size="26">保存授权范围</text>
+<path d="M540 353 V391" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<rect x="395" y="391" width="290" height="150" rx="16" fill="#F2EBFA" stroke="#B9A1D4" stroke-width="2"/>
+<text x="540" y="431" text-anchor="middle" font-size="26" class="main">observe：只记录</text>
+<text x="540" y="474" text-anchor="middle" font-size="26" class="main">auto：规则满足</text>
+<text x="540" y="512" text-anchor="middle" font-size="27" class="main">才创建任务</text>
+<text x="360" y="580" text-anchor="middle" font-size="25">只展示通过准入后的主要分支</text>
+<text x="360" y="618" text-anchor="middle" font-size="24" style="fill:#607086">依据源码整理 · 6337fc8</text>
+</svg>

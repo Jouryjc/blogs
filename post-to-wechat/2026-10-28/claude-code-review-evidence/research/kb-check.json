@@ -1,0 +1,54 @@
+{
+  "checked_date": "2026-10-31",
+  "scope": "Verify existing Claude Code review article and archived source; no metadata or wiki edits necessary",
+  "canonical": "post-to-wechat/2026-10-28/claude-code-review-evidence/claude-code-review-evidence.md",
+  "source": "raw/addyosmani-code-review-2114604912520921136/claude-code-review-source.md",
+  "manifest_and_tags": {
+    "both_registered": true,
+    "type_and_topic_tags_present": true,
+    "article_related_points_to_source": true,
+    "source_body_unchanged": true,
+    "source_body_sha256": "f426f38d5176604be953f6221522123904f2c81e77f7de532e5d8ca5eff3fca5"
+  },
+  "wiki_pages": {
+    "wiki/claude-code.md": "article and source linked",
+    "wiki/agent-safety.md": "article and source linked",
+    "wiki/INDEX.md": "article and source linked"
+  },
+  "apply_tags": {
+    "preflight_pending_files": 0,
+    "changed": 0,
+    "skipped": 212,
+    "errors": 0
+  },
+  "inventory": {
+    "first_class": 265,
+    "attachments": 639,
+    "unclassified": 123,
+    "target_unclassified": [],
+    "unclassified_by_root": {
+      "site": 123
+    },
+    "unclassified_note": "Existing site/README.md and nested site/node_modules package documentation; same count already recorded by earlier 2026-10-31 article audit."
+  },
+  "wikilinks": {
+    "unresolved": 1,
+    "ambiguous": 0,
+    "target_issues": [],
+    "existing_issue": {
+      "file": "reports/x-hot-ai-agent-engineering/2026-07-12.md",
+      "line": 46,
+      "target": "wechat-drafts/2026-06-18-skill-self-improvement-loop",
+      "verified_in_HEAD": true,
+      "blame_commit": "632fa7b7",
+      "blame_date": "2026-07-14",
+      "cause": "Target is a directory; actual article.md exists underneath it. Left untouched as unrelated."
+    }
+  },
+  "success_for_target_package": true,
+  "repository_global_checks_clean": false,
+  "files_changed_by_this_audit": [
+    "research/kb-check.json",
+    "research/kb-inventory.log"
+  ]
+}

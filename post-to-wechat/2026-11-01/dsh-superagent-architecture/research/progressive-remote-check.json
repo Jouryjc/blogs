@@ -1,0 +1,51 @@
+{
+  "viewport": 390,
+  "scrollWidth": 390,
+  "images": [
+    {
+      "loaded": true,
+      "width": 1080,
+      "height": 959,
+      "displayHeight": 296.578125
+    },
+    {
+      "loaded": true,
+      "width": 1080,
+      "height": 959,
+      "displayHeight": 296.578125
+    },
+    {
+      "loaded": true,
+      "width": 1080,
+      "height": 959,
+      "displayHeight": 296.578125
+    },
+    {
+      "loaded": true,
+      "width": 1080,
+      "height": 930,
+      "displayHeight": 287.609375
+    },
+    {
+      "loaded": true,
+      "width": 1080,
+      "height": 930,
+      "displayHeight": 287.609375
+    },
+    {
+      "loaded": true,
+      "width": 1080,
+      "height": 959,
+      "displayHeight": 296.578125
+    }
+  ],
+  "headings": [
+    "先认清分工：谁接消息，谁决定，谁执行",
+    "第一步：把“讨论什么”和“正在做什么”分开",
+    "第二步：能接什么，由规则和模型各管一部分",
+    "第三步：同事补了一句话，交给正在做事的人",
+    "第四步：代码写好了，任务未必结束",
+    "第五步：服务重启后，沿着已保存的事实恢复"
+  ],
+  "noPlaceholders": true
+}

@@ -1,0 +1,113 @@
+{
+  "repository": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+  "commit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "activeRevision": "editorial-v2",
+  "bodyFigures": [
+    {
+      "path": "imgs/progressive-overview.png",
+      "nativeFinal": "illustrations/editorial-v2/final-overview.png",
+      "semanticSvg": "illustrations/editorial-v2/base-overview.svg",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "f0b17c5b6c5a741be50e409d4b5b1dc8d118b9e32073f3b314c941425a8b08f7",
+      "backend": "fireworks-tech-graph + codex-image-gen native visual redesign",
+      "styleReferences": [
+        "imgs/architecture.png",
+        "imgs/followup.png"
+      ],
+      "semanticQA": "passed",
+      "styleQA": "passed: illustrated scenes and original hand-drawn family restored"
+    },
+    {
+      "path": "imgs/progressive-domain.png",
+      "nativeFinal": "illustrations/editorial-v2/final-domain.png",
+      "semanticSvg": "illustrations/editorial-v2/base-domain.svg",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "505c18e98f53b6878df0fa5121ae7ffadff17ba04812e73c9dfac5e838db77f3",
+      "backend": "fireworks-tech-graph + codex-image-gen native visual redesign",
+      "styleReferences": [
+        "imgs/architecture.png",
+        "imgs/followup.png"
+      ],
+      "semanticQA": "passed",
+      "styleQA": "passed: illustrated scenes and original hand-drawn family restored"
+    },
+    {
+      "path": "imgs/progressive-admission.png",
+      "nativeFinal": "illustrations/editorial-v2/final-admission.png",
+      "semanticSvg": "illustrations/editorial-v2/base-admission.svg",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "eb6d920135d18a9f3985c1fd5ab1e2769c971e9ea7408414a675cd74e2158597",
+      "backend": "fireworks-tech-graph + codex-image-gen native visual redesign",
+      "styleReferences": [
+        "imgs/architecture.png",
+        "imgs/followup.png"
+      ],
+      "semanticQA": "passed",
+      "styleQA": "passed: illustrated scenes and original hand-drawn family restored"
+    },
+    {
+      "path": "imgs/progressive-followup.png",
+      "nativeFinal": "illustrations/editorial-v2/final-followup.png",
+      "semanticSvg": "illustrations/editorial-v2/base-followup.svg",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "af19cb613f78d2ece4bb19e2c5b794d35d158389597804b9d2b1465430447f54",
+      "backend": "fireworks-tech-graph + codex-image-gen native visual redesign",
+      "styleReferences": [
+        "imgs/architecture.png",
+        "imgs/followup.png"
+      ],
+      "semanticQA": "passed",
+      "styleQA": "passed: illustrated scenes and original hand-drawn family restored"
+    },
+    {
+      "path": "imgs/progressive-execution.png",
+      "nativeFinal": "illustrations/editorial-v2/final-execution.png",
+      "semanticSvg": "illustrations/editorial-v2/base-execution.svg",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "3ec38ccd36e6754e9e28de008b8ba6eb57f8efcc40e304e8323f64d728b2dd1b",
+      "backend": "fireworks-tech-graph + codex-image-gen native visual redesign",
+      "styleReferences": [
+        "imgs/architecture.png",
+        "imgs/followup.png"
+      ],
+      "semanticQA": "passed",
+      "styleQA": "passed: illustrated scenes and original hand-drawn family restored"
+    },
+    {
+      "path": "imgs/progressive-durability.png",
+      "nativeFinal": "illustrations/editorial-v2/final-durability.png",
+      "semanticSvg": "illustrations/editorial-v2/base-durability.svg",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "e5c7e6c0aec9ce43f9387adf77e5013efdd99c69be765f614f06221b871dcc3d",
+      "backend": "fireworks-tech-graph + codex-image-gen native visual redesign",
+      "styleReferences": [
+        "imgs/architecture.png",
+        "imgs/followup.png"
+      ],
+      "semanticQA": "passed",
+      "styleQA": "passed: illustrated scenes and original hand-drawn family restored"
+    }
+  ],
+  "cover": "imgs/article-cover.png",
+  "articleTextChanged": false,
+  "granularity": "six focused diagrams, overview to details",
+  "previousFigureSet": "research/revisions/2026-11-01-editorial-style/before/image-provenance.json"
+}

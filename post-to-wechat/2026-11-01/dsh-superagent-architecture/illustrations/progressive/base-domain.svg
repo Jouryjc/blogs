@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="640" viewBox="0 0 720 640">
+<style>text{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;fill:#163858} .main{font-weight:650}</style>
+<defs>
+<marker id="blue" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#2768BD"/></marker>
+<marker id="orange" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#D97828"/></marker>
+</defs>
+<rect width="720" height="640" fill="#FFFCF5"/>
+<text x="360" y="49" text-anchor="middle" font-size="34" class="main">任务不等于讨论，也不等于派工</text>
+<rect x="35" y="88" width="650" height="137" rx="16" fill="#F0F5FB" stroke="#90A9C3" stroke-width="2"/>
+<text x="360" y="124" text-anchor="middle" font-size="29" class="main">一段讨论 Thread</text>
+<rect x="58" y="145" width="280" height="56" rx="16" fill="#FFFFFF" stroke="#AEC2D6" stroke-width="2"/>
+<text x="198" y="182" text-anchor="middle" font-size="26">消息 1 · Trigger</text>
+<rect x="382" y="145" width="280" height="56" rx="16" fill="#FFFFFF" stroke="#AEC2D6" stroke-width="2"/>
+<text x="522" y="182" text-anchor="middle" font-size="26">消息 2 · Trigger</text>
+<path d="M360 225 V252 H180 V282" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<path d="M360 252 H540 V282" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<rect x="267.0" y="241" width="186" height="32" rx="5" fill="#FFFCF5"/>
+<text x="360" y="262" text-anchor="middle" font-size="24">可对应多个任务</text>
+<rect x="35" y="282" width="290" height="100" rx="16" fill="#E5F5ED" stroke="#7FB39B" stroke-width="2"/>
+<text x="180" y="321" text-anchor="middle" font-size="28" class="main">修复分页 · Ticket</text>
+<text x="180" y="358" text-anchor="middle" font-size="24">授权范围随任务保存</text>
+<rect x="395" y="282" width="290" height="100" rx="16" fill="#E5F5ED" stroke="#7FB39B" stroke-width="2"/>
+<text x="540" y="321" text-anchor="middle" font-size="28" class="main">另一项任务</text>
+<text x="540" y="358" text-anchor="middle" font-size="26">另有自己的授权</text>
+<path d="M180 382 V452" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<rect x="35" y="452" width="290" height="88" rx="16" fill="#F2EBFA" stroke="#B9A1D4" stroke-width="2"/>
+<text x="180" y="487" text-anchor="middle" font-size="29" class="main">第 1 次派工</text>
+<text x="180" y="521" text-anchor="middle" font-size="26">Assignment</text>
+<rect x="395" y="452" width="290" height="88" rx="16" fill="#F2EBFA" stroke="#B9A1D4" stroke-width="2"/>
+<text x="540" y="487" text-anchor="middle" font-size="29" class="main">第 2 次派工</text>
+<text x="540" y="521" text-anchor="middle" font-size="26">Assignment</text>
+<path d="M325 496 H360 V420 H540 V452" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<rect x="381.0" y="407" width="138" height="32" rx="5" fill="#FFFCF5"/>
+<text x="450" y="428" text-anchor="middle" font-size="24">原任务重试</text>
+<text x="360" y="580" text-anchor="middle" font-size="26" class="main">示例：任务保留，执行可以重来</text>
+<text x="360" y="618" text-anchor="middle" font-size="24" style="fill:#607086">依据源码整理 · 6337fc8</text>
+</svg>

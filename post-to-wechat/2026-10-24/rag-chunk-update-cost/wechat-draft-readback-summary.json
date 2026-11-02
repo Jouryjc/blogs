@@ -1,0 +1,47 @@
+{
+  "verifiedAt": "2026-10-25T23:44:19.171Z",
+  "media_id": "[REDACTED_MEDIA_ID]",
+  "articleCount": 1,
+  "title": "文档只改一点，RAG 却重算一大片",
+  "author": "蒸馏小余",
+  "digest": "文档改了多少，和向量需要重算多少，是两件事。用真实修订看清分块边界、缓存命中与更新成本，再决定递归分块和 CDC 怎么选。",
+  "imageCount": 3,
+  "thumb_media_id": "[REDACTED_MEDIA_ID]",
+  "checks": {
+    "title": true,
+    "author": true,
+    "imageCount": true,
+    "cover": true,
+    "noPlaceholders": true,
+    "figureCaptions": true,
+    "classicBlue": true,
+    "noLegacyPurple": true
+  },
+  "assetChecks": [
+    {
+      "kind": "figure-1",
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/ZeKURSu9o9qHxHUE7019wqf90gibmg9PpX1TTE7kJe1iaULZtrN8XZmfez0wbpLiaqDSctKMK2rxyqxGVU3ZXN0pibUhN5HQmZm2tjIPm2awJR4/640?from=appmsg",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "kind": "figure-2",
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/ZeKURSu9o9r1ldDTALMV1rDS7dKAGBe6QBx606KOg2fqws2ibbX0gx05Mt8LBiaSqQ71Ur8doxgDfdWwNUjJczPfReo9yp2Pd4K6PibATrcm6E/640?from=appmsg",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "kind": "figure-3",
+      "url": "https://mmbiz.qpic.cn/sz_mmbiz_png/ZeKURSu9o9pWJ5KjXSGdVzpL8Em842BRGLzy1OibicvayFbeFU6j3b7BkofAzWfBUgkqNjEdsfGygicjniaRVhibCkbXl29Wu3RG7IwSMibBxygec/640?from=appmsg",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "kind": "cover",
+      "url": "http://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9o2YwaezaY1Pwia14uoerPsXLGF4RsRDSZkDIRfPHcR4jWlH5hrYefZPu8RibRCZO8qDDcLaXicM2FPp1Oq3cQOMbrY3wBj3Xib7O4/0?wx_fmt=jpeg",
+      "httpStatus": "200",
+      "ok": true
+    }
+  ],
+  "success": true
+}

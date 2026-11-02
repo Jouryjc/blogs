@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+  "commit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "retrieved_date": "2026-11-01",
+  "license": "MIT",
+  "archive": "source-6337fc8.tar.gz",
+  "archive_sha256": "39679d93658210fecd36bbcac4c5129c60325c97f901023791f1dba447ad455b",
+  "readme_body_preserved": true,
+  "supplemental_source": "https://www.deepseek.com/en/harness/"
+}

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="640" viewBox="0 0 720 640">
+<style>text{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;fill:#163858} .main{font-weight:650}</style>
+<defs>
+<marker id="blue" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#2768BD"/></marker>
+<marker id="orange" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="10" markerHeight="8" orient="auto"><path d="M0 0 L10 4 L0 8Z" fill="#D97828"/></marker>
+</defs>
+<rect width="720" height="640" fill="#FFFCF5"/>
+<text x="360" y="49" text-anchor="middle" font-size="34" class="main">先看整体：接单、执行、回传</text>
+<rect x="270" y="80" width="180" height="60" rx="16" fill="#FFF0DE" stroke="#E3A062" stroke-width="2"/>
+<text x="360" y="120" text-anchor="middle" font-size="28" class="main">人工处理</text>
+<path d="M360 140 V210" fill="none" stroke="#D97828" stroke-width="3" marker-end="url(#orange)"/>
+<rect x="35" y="210" width="180" height="100" rx="16" fill="#EAF3FF" stroke="#87ABD0" stroke-width="2"/>
+<text x="125" y="250" text-anchor="middle" font-size="30" class="main">GitHub</text>
+<text x="125" y="286" text-anchor="middle" font-size="26">飞书可选</text>
+<rect x="270" y="210" width="180" height="100" rx="16" fill="#EAF3FF" stroke="#87ABD0" stroke-width="2"/>
+<text x="360" y="250" text-anchor="middle" font-size="28" class="main">接单与编排</text>
+<text x="360" y="286" text-anchor="middle" font-size="26">判断与分派</text>
+<rect x="505" y="210" width="180" height="100" rx="16" fill="#E5F5ED" stroke="#7FB39B" stroke-width="2"/>
+<text x="595" y="250" text-anchor="middle" font-size="30" class="main">任务执行</text>
+<text x="595" y="286" text-anchor="middle" font-size="26">修改与验证</text>
+<path d="M215 260 H270" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<path d="M450 260 H505" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<rect x="260" y="370" width="200" height="70" rx="16" fill="#FFF4D9" stroke="#D5B15C" stroke-width="2"/>
+<text x="360" y="413" text-anchor="middle" font-size="28" class="main">回到原讨论</text>
+<path d="M595 310 V405 H460" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<path d="M260 405 H125 V310" fill="none" stroke="#2768BD" stroke-width="3" marker-end="url(#blue)"/>
+<text x="360" y="476" text-anchor="middle" font-size="26" class="main">运行支撑</text>
+<rect x="35" y="500" width="300" height="70" rx="16" fill="#F0F4F7" stroke="#A0ADBB" stroke-width="2"/>
+<text x="185" y="544" text-anchor="middle" font-size="28" class="main">SQLite 持久状态</text>
+<rect x="385" y="500" width="300" height="70" rx="16" fill="#E8F5F3" stroke="#85B7B0" stroke-width="2"/>
+<text x="535" y="530" text-anchor="middle" font-size="28" class="main">DSH 宿主</text>
+<text x="535" y="560" text-anchor="middle" font-size="24">会话 · 模型 · 工具</text>
+<text x="360" y="596" text-anchor="middle" font-size="24" style="fill:#607086">蓝线：任务流　橙线：人工处理</text>
+<text x="360" y="628" text-anchor="middle" font-size="24" style="fill:#607086">依据源码整理 · 6337fc8</text>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "viewport": 390,
+  "scrollWidth": 390,
+  "images": [
+    {
+      "file": "final-admission.png",
+      "loaded": true,
+      "naturalWidth": 1536,
+      "naturalHeight": 1024,
+      "displayWidth": 326,
+      "displayHeight": 217
+    },
+    {
+      "file": "final-followup.png",
+      "loaded": true,
+      "naturalWidth": 1536,
+      "naturalHeight": 1024,
+      "displayWidth": 326,
+      "displayHeight": 217
+    }
+  ]
+}

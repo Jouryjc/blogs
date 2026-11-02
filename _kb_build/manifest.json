@@ -1,4 +1,27 @@
 {
+  "post-to-wechat/2026-10-24/rag-chunk-update-cost/rag-chunk-update-cost.md": {
+    "tags": [
+      "type/article",
+      "topic/rag",
+      "topic/knowledge-base",
+      "platform/wechat"
+    ],
+    "moc": [
+      "rag",
+      "knowledge-base"
+    ],
+    "related": [
+      "chunk-recomputation-2610-31019",
+      "rag-ideablock"
+    ]
+  },
+  "raw/arxiv-2610-31019/chunk-recomputation-2610-31019.md": {
+    "tags": [
+      "type/source",
+      "topic/rag",
+      "topic/knowledge-base"
+    ]
+  },
   "post-to-wechat/2026-10-17/executionrag-search-drift/executionrag-search-drift.md": {
     "tags": [
       "type/article",
@@ -2353,7 +2376,8 @@
       "knowledge-base"
     ],
     "related": [
-      "x-to-markdown/akshay_pachaar/2086451430580470095/your-agent-remembers-everything-and-understands-nothing"
+      "x-to-markdown/akshay_pachaar/2086451430580470095/your-agent-remembers-everything-and-understands-nothing",
+      "agent-memory-observations"
     ]
   },
   "x-to-markdown/akshay_pachaar/2086451430580470095/your-agent-remembers-everything-and-understands-nothing.md": {
@@ -2367,7 +2391,9 @@
       "knowledge-base"
     ],
     "related": [
-      "wechat-drafts/2026-08-10-agent-memory-observations/article"
+      "wechat-drafts/2026-08-10-agent-memory-observations/article",
+      "agent-memory-observations",
+      "agent-memory-evidence-groups"
     ]
   },
   "post-to-wechat/2026-08-30/rag-knowledge-gap-canaries/rag-knowledge-gap-canaries.md": {
@@ -3040,6 +3066,87 @@
       "type/source",
       "topic/agent-design",
       "topic/agent-runtime"
+    ]
+  },
+  "post-to-wechat/2026-10-28/claude-code-review-evidence/claude-code-review-evidence.md": {
+    "tags": [
+      "type/article",
+      "topic/claude-code",
+      "topic/agent-safety",
+      "platform/wechat"
+    ],
+    "moc": [
+      "claude-code",
+      "agent-safety"
+    ],
+    "related": [
+      "claude-code-review-source"
+    ]
+  },
+  "raw/addyosmani-code-review-2114604912520921136/claude-code-review-source.md": {
+    "tags": [
+      "type/source",
+      "topic/claude-code",
+      "topic/agent-safety"
+    ]
+  },
+  "post-to-wechat/2026-10-28/agent-memory-observations/agent-memory-observations.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-memory",
+      "topic/knowledge-base",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-memory",
+      "knowledge-base"
+    ],
+    "related": [
+      "x-to-markdown/akshay_pachaar/2086451430580470095/your-agent-remembers-everything-and-understands-nothing",
+      "wechat-drafts/2026-08-10-agent-memory-observations/article",
+      "agent-memory-evidence-groups"
+    ]
+  },
+  "post-to-wechat/2026-10-31/agent-memory-evidence-groups/agent-memory-evidence-groups.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-memory",
+      "topic/knowledge-base",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-memory",
+      "knowledge-base"
+    ],
+    "related": [
+      "your-agent-remembers-everything-and-understands-nothing",
+      "agent-memory-observations"
+    ]
+  },
+  "post-to-wechat/2026-11-01/dsh-superagent-architecture/dsh-superagent-architecture.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-runtime",
+      "topic/agent-design",
+      "topic/agent-safety",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-runtime",
+      "agent-design",
+      "agent-safety"
+    ],
+    "related": [
+      "dsh-superagent-source",
+      "post-to-wechat/2026-08-13/deepseek-harness/deepseek-harness"
+    ]
+  },
+  "raw/dsh-superagent-6337fc8/dsh-superagent-source.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-runtime",
+      "topic/agent-design",
+      "topic/agent-safety"
     ]
   }
 }

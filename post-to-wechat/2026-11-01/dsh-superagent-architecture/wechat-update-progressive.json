@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "status": "draft",
+  "updatedExisting": true,
+  "verifiedAt": "2026-11-01T02:16:21.877Z",
+  "title": "让 Agent 接住团队任务：拆解 dsh-superagent 的运行架构",
+  "bodyImages": 6,
+  "checks": {
+    "sameDraft": true,
+    "title": true,
+    "author": true,
+    "digest": true,
+    "imageCount": true,
+    "cover": true,
+    "noPlaceholders": true,
+    "progressiveMechanisms": true,
+    "sixSections": true,
+    "noDensePoster": true,
+    "classicBlue": true
+  },
+  "assets": [
+    {
+      "asset": "figure-1",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "figure-2",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "figure-3",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "figure-4",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "figure-5",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "figure-6",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "cover",
+      "httpStatus": "200",
+      "ok": true
+    }
+  ]
+}

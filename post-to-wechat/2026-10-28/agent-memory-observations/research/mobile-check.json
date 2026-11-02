@@ -1,0 +1,52 @@
+{
+  "title": "Agent 记得住却连不起来，给记忆补一层关联摘要",
+  "viewport": 430,
+  "scrollWidth": 430,
+  "overflow": false,
+  "images": [
+    {
+      "src": "illustrations/evidence-lifecycle.png",
+      "complete": true,
+      "naturalWidth": 1536,
+      "width": 366
+    }
+  ],
+  "placeholders": false,
+  "h2": [
+    {
+      "text": "先分清：没查到，还是没连起来",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "text": "摘要要能回到证据，也要能失效",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "text": "连在一起，不等于存在因果",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "text": "接入之前，先用一组反例验收",
+      "color": "rgb(255, 255, 255)"
+    }
+  ],
+  "listItems": [
+    {
+      "display": "block",
+      "style": "none"
+    },
+    {
+      "display": "block",
+      "style": "none"
+    },
+    {
+      "display": "block",
+      "style": "none"
+    },
+    {
+      "display": "block",
+      "style": "none"
+    }
+  ],
+  "paragraphs": 29
+}

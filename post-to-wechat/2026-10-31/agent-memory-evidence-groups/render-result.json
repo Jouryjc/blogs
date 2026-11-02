@@ -1,0 +1,14 @@
+{
+  "title": "Agent 查到一堆事实，接下来怎么形成判断",
+  "author": "蒸馏小余",
+  "summary": "事实都查到了，回答仍然散。用一组订单记录拆开事实签名、跨记录分组和模型归纳，看懂 Agent 怎样积累有证据的判断。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-Su2D0l/temp-article.html",
+  "contentImages": [
+    {
+      "alt": "两张图的分工：业务图连接对象，记录图按共享签名连接候选证据",
+      "originalPath": "illustrations/record-groups.png",
+      "placeholder": "WECHATIMGPH_1",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-31/agent-memory-evidence-groups/illustrations/record-groups.png"
+    }
+  ]
+}

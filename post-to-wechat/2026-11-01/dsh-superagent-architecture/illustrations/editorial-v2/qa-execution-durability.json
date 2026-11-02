@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-01",
+  "figures": {
+    "execution": {
+      "nativeRasterAccepted": true,
+      "path": "final-execution.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "nativeEditPasses": 2,
+      "sourceStructure": "base-execution.svg",
+      "styleReferences": [
+        "../../imgs/architecture.png",
+        "../../imgs/followup.png"
+      ],
+      "actualReferencesPassed": true,
+      "semanticChecks": [
+        "same Ticket boundary",
+        "Session/directory -> ready report -> human PR review",
+        "PR merged/closed AND follow-up handled before task end",
+        "remaining follow-up continues original task"
+      ],
+      "visualChecks": [
+        "cream paper",
+        "pencil textures",
+        "editorial workspace scenes instead of large empty text boxes",
+        "dark navy sketch contours",
+        "code robot/report/PR reviewer illustrations"
+      ],
+      "targetedCorrection": "Removed first-generation irrelevant PR≠task note from upper-right decoration; logic retained.",
+      "sha256": "3ec38ccd36e6754e9e28de008b8ba6eb57f8efcc40e304e8323f64d728b2dd1b",
+      "mobileQA": {
+        "viewport": 390,
+        "imageWidth": 326,
+        "screenshot": "phone-execution-qa.png",
+        "mainWorkflowLegible": true,
+        "note": "Secondary code/file-detail is illustrative; body text carries exact qualifications."
+      }
+    },
+    "durability": {
+      "nativeRasterAccepted": true,
+      "status": "passed",
+      "path": "final-durability.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sourceStructure": "base-durability.svg",
+      "styleReferences": [
+        "../../imgs/architecture.png",
+        "../../imgs/followup.png",
+        "final-overview.png"
+      ],
+      "actualReferencesPassed": true,
+      "semanticChecks": [
+        "state and pending actions in one transaction",
+        "Effects runs only after commit",
+        "worker execution and Outbox reply branches remain separate",
+        "restart reads persisted actions",
+        "GitHub and Feishu channel names only, no WeChat/DingTalk additions",
+        "no global exactly-once promise"
+      ],
+      "visualChecks": [
+        "cream paper and navy pencil contours",
+        "illustrated task ledger and queued cards",
+        "SQLite storage object",
+        "gear-holding robot and two output scenes",
+        "matches accepted overview palette and density"
+      ],
+      "targetedCorrection": "Replaced accidental unrelated chat brand icons with neutral GitHub / 飞书 labels; preserved envelope and Outbox scene.",
+      "sha256": "e5c7e6c0aec9ce43f9387adf77e5013efdd99c69be765f614f06221b871dcc3d",
+      "mobileQA": {
+        "viewport": 390,
+        "imageWidth": 326,
+        "screenshot": "phone-execution-durability-qa.png",
+        "mainWorkflowLegible": true,
+        "note": "Semantic objects carry the main story; exact constraints remain in body text."
+      }
+    }
+  },
+  "bothImagesComparedWithOriginalStyleReferences": true,
+  "noArticleSkillOrPublishingChanges": true
+}

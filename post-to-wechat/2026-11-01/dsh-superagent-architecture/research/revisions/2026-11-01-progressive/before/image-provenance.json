@@ -1,0 +1,61 @@
+{
+  "source_repository": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+  "commit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "generated_on": "2026-11-01",
+  "backend": "per-figure",
+  "status": "generated_and_visually_verified",
+  "figures": [
+    {
+      "path": "imgs/system-architecture.png",
+      "kind": "whole-system component and dependency architecture",
+      "backend": "fireworks-tech-graph SVG + code-native vector styling inspired by codex-image-gen candidate",
+      "source_svg": "illustrations/system-architecture/dsh-superagent-system-architecture-final.svg",
+      "source_evidence": "illustrations/system-architecture/architecture-evidence.json",
+      "qa": "illustrations/system-architecture/architecture-final-qa.json",
+      "aiRasterAdopted": false,
+      "dimensions": [
+        2880,
+        4400
+      ]
+    },
+    {
+      "path": "imgs/architecture.png",
+      "kind": "editorial initial-request flow",
+      "source_evidence": [
+        "docs/001-domain.md:7",
+        "docs/007-architecture.md:27",
+        "docs/007-architecture.md:147",
+        "docs/007-architecture.md:200"
+      ],
+      "boundaries": [
+        "初始请求主路径，非全部追问路径",
+        "DSH 宿主与 bundle 分层",
+        "不表述沙箱或 exactly-once 保证"
+      ],
+      "backend": "codex-image-gen"
+    },
+    {
+      "path": "imgs/followup.png",
+      "kind": "editorial routing explanation",
+      "source_evidence": [
+        "docs/001-domain.md:34",
+        "docs/001-domain.md:37",
+        "src/core/tickets.ts:112",
+        "src/core/tickets.ts:254"
+      ],
+      "boundaries": [
+        "第二条路径为已送到已有任务的人的追问",
+        "上下文不自动扩大 Mandate",
+        "context-only 订阅不唤醒已结束任务，该特殊分支未画入"
+      ],
+      "backend": "codex-image-gen"
+    },
+    {
+      "path": "imgs/article-cover.png",
+      "kind": "editorial cover",
+      "ratio": "2.35:1",
+      "safe_crop": "centered 1:1",
+      "backend": "codex-image-gen"
+    }
+  ]
+}

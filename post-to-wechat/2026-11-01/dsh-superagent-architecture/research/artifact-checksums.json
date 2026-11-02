@@ -1,0 +1,42 @@
+{
+  "article-anti-ai.md": {
+    "bytes": 16347,
+    "sha256": "a04804b818b4471057708ab383ded8f431fbbe1bda4f63c086d60155446c2578"
+  },
+  "dsh-superagent-architecture.md": {
+    "bytes": 16646,
+    "sha256": "97ee30e9d5ee98de53834d081276dd74f4b82f70d85f55e9c6e3319147e919b5"
+  },
+  "doocs-wechat-rendered.html": {
+    "bytes": 40447,
+    "sha256": "c2a557c52f461871380421e87584c98b29148cdcc8432727023fbc0d68cecae8"
+  },
+  "imgs/article-cover.png": {
+    "bytes": 3274504,
+    "sha256": "0fce5c1446b0884f5e1486814159352fad27ee25036eb8cc55dfead86ff774b9"
+  },
+  "imgs/progressive-overview.png": {
+    "bytes": 2553348,
+    "sha256": "f0b17c5b6c5a741be50e409d4b5b1dc8d118b9e32073f3b314c941425a8b08f7"
+  },
+  "imgs/progressive-domain.png": {
+    "bytes": 2532160,
+    "sha256": "505c18e98f53b6878df0fa5121ae7ffadff17ba04812e73c9dfac5e838db77f3"
+  },
+  "imgs/progressive-admission.png": {
+    "bytes": 2525121,
+    "sha256": "eb6d920135d18a9f3985c1fd5ab1e2769c971e9ea7408414a675cd74e2158597"
+  },
+  "imgs/progressive-followup.png": {
+    "bytes": 2558316,
+    "sha256": "af19cb613f78d2ece4bb19e2c5b794d35d158389597804b9d2b1465430447f54"
+  },
+  "imgs/progressive-execution.png": {
+    "bytes": 2432039,
+    "sha256": "3ec38ccd36e6754e9e28de008b8ba6eb57f8efcc40e304e8323f64d728b2dd1b"
+  },
+  "imgs/progressive-durability.png": {
+    "bytes": 2454716,
+    "sha256": "e5c7e6c0aec9ce43f9387adf77e5013efdd99c69be765f614f06221b871dcc3d"
+  }
+}

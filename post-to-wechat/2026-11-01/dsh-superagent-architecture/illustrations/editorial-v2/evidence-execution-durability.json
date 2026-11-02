@@ -1,0 +1,61 @@
+{
+  "sourceCommit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "designMethod": "fireworks-tech-graph: Python list SVG; original hand-drawn architecture/followup references for native image styling",
+  "canvas": [
+    960,
+    640
+  ],
+  "basePng": [
+    1920,
+    1280
+  ],
+  "styleReferences": [
+    "../../imgs/architecture.png",
+    "../../imgs/followup.png"
+  ],
+  "figures": {
+    "execution": {
+      "source": [
+        "src/executor/dsh.ts:440-469",
+        "src/core/assignments.ts:95-133",
+        "src/core/tickets.ts:194-241",
+        "src/core/stage.ts:8-23"
+      ],
+      "semantics": [
+        "Ticket is persistent business work; Session/directory belongs to the Ticket",
+        "ready is a report, not an unconditional end",
+        "example is limited to PR-following work",
+        "end condition includes PR merged/closed and remaining follow-up handled"
+      ],
+      "objects": [
+        "terminal and work directory",
+        "ready report",
+        "human PR review",
+        "conditional archive"
+      ]
+    },
+    "durability": {
+      "source": [
+        "src/app/store.ts:140-152",
+        "src/app/effects.ts:60-65",
+        "src/app/effects.ts:103-144",
+        "src/app/outbox.ts:24-50",
+        "src/executor/dsh.ts:524-535"
+      ],
+      "semantics": [
+        "state and pending action registered in one transaction",
+        "actual handlers run after commit",
+        "worker actions and Outbox reply actions are separate effects",
+        "restart reads saved pending actions; no general exactly-once claim"
+      ],
+      "objects": [
+        "task ledger",
+        "pending cards",
+        "SQLite cylinder",
+        "Effects gear",
+        "worker terminal",
+        "Outbox envelope"
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-01",
+  "method": "fireworks-tech-graph Python-list SVG semantic design, followed by codex-image-gen native visual redesign with content and style references",
+  "sourceCommit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "style": "Original Xiaoyu editorial sketchnote: navy irregular ink, cream paper texture, pencil fill, semantic illustrated scenes, sticky notes and varied shapes",
+  "layoutFreedom": "Semantic relationships and directions fixed; layout, proportions, shape, illustration and composition intentionally redesigned",
+  "figures": {
+    "overview": {
+      "path": "final-overview.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "nativeGenerationResult": "generation-overview.json",
+      "nativeEditedRasterAdopted": true,
+      "baseSvg": "base-overview.svg",
+      "sha256": "f0b17c5b6c5a741be50e409d4b5b1dc8d118b9e32073f3b314c941425a8b08f7",
+      "semantics": "passed",
+      "aesthetics": "passed: substantive illustrated scenes rather than oversized text boxes",
+      "generationSuccess": true,
+      "nativeNotes": "{\"images\":[\"/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/native-overview/final-overview.png\"],\"notes\":\"已使用原生图像编辑工具生成并保存，实际分辨率1536×1024。三张参考图均已先查看，并同时传入 referenced_image_paths。最终图片已查看并独立复核：中文文本、主流程及返回箭头、人工控制线和底部支撑结构通过；纸纹、彩铅笔触、多样形状及语义手绘场景通过。无需修正。\"}",
+      "checks": [
+        "Source to orchestration to execution flow correct",
+        "Results return to original source conversation",
+        "Human side panel control to orchestration retained",
+        "SQLite and DSH are support layer, not sequential work steps",
+        "No extra memory store or sandbox claim"
+      ]
+    },
+    "domain": {
+      "path": "final-domain.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "nativeGenerationResult": "generation-domain.json",
+      "nativeEditedRasterAdopted": true,
+      "baseSvg": "base-domain.svg",
+      "sha256": "505c18e98f53b6878df0fa5121ae7ffadff17ba04812e73c9dfac5e838db77f3",
+      "semantics": "passed",
+      "aesthetics": "passed: substantive illustrated scenes rather than oversized text boxes",
+      "generationSuccess": true,
+      "nativeNotes": "{\"images\":[\"/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-01/dsh-superagent-architecture/illustrations/editorial-v2/native-domain/final-domain.png\"],\"notes\":\"已使用原生图像生成工具并传入全部三张参考图，保存为1536×1024 PNG。已用view_image检查并通过独立复核：同一讨论内两个消息、两张独立授权任务单、分页修复任务下两次派工，第二次标注重试；另一个任务无误连。标题、结论与6337fc8注记正确，人物、工单、终端及纸张手绘质感与系列一致，无需修正。\"}",
+      "checks": [
+        "Two messages grouped in one Thread",
+        "Thread-level fork to two Tickets; not per-message mandatory ticket creation",
+        "Both Assignment attempts descend from same pagination Ticket",
+        "Second attempt marked retry; other ticket stays independent",
+        "Local example caveat and authorization scope labels retained"
+      ]
+    }
+  },
+  "mobile": {
+    "viewport": 390,
+    "imageWidth": 326,
+    "nativeImagesLoaded": true,
+    "screenshot": "mobile-overview-domain-check.png",
+    "majorLabelsAndRelationsReadable": true,
+    "secondaryDetail": "Small explanatory labels remain secondary; article prose explains exact semantics.",
+    "checkedViewport": 390,
+    "checkedScrollWidth": 390,
+    "checkedImageWidths": [
+      326,
+      326
+    ]
+  }
+}

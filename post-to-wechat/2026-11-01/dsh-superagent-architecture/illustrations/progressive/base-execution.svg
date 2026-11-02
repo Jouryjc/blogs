@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L9,4 L0,8 Z" fill="#2463a6"/></marker></defs>
+<style>text{font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;fill:#183653} .bold{font-weight:650}</style>
+<rect width="720" height="620" fill="#fffaf0"/>
+<text x="360" y="51" font-size="34" text-anchor="middle" class="bold">一轮执行结束，任务未必结束</text>
+<text x="360" y="95" font-size="26" text-anchor="middle">以跟进 PR 的任务为例</text>
+<rect x="40" y="126" width="640" height="372" rx="20" fill="#edf5fc" stroke="#96b7d7" stroke-width="2"/>
+<text x="360" y="170" font-size="30" text-anchor="middle" class="bold">同一个任务 Ticket</text>
+<rect x="65" y="201" width="270" height="88" rx="16" fill="#e5f5ec" stroke="#96b7d7" stroke-width="2"/>
+<text x="200.0" y="237" font-size="29" text-anchor="middle" class="bold">独立工作会话</text>
+<text x="200.0" y="270" font-size="24" text-anchor="middle">Session + 工作目录</text>
+<rect x="385" y="201" width="270" height="88" rx="16" fill="#fff0d9" stroke="#96b7d7" stroke-width="2"/>
+<text x="520.0" y="237" font-size="28" text-anchor="middle" class="bold">提交 ready 报告</text>
+<text x="520.0" y="270" font-size="24" text-anchor="middle">代码可交付审查</text>
+<path d="M335,245 L382,245" fill="none" stroke="#2463a6" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M520,289 L520,328 L200,328 L200,371" fill="none" stroke="#2463a6" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="302.0" y="312" width="116" height="34" rx="5" fill="#fffaf0"/>
+<text x="360" y="337" font-size="24" text-anchor="middle">进入审查</text>
+<rect x="65" y="374" width="270" height="88" rx="16" fill="#f1ebfb" stroke="#96b7d7" stroke-width="2"/>
+<text x="200.0" y="410" font-size="27" text-anchor="middle" class="bold">等待审核 / 跟进</text>
+<text x="200.0" y="443" font-size="24" text-anchor="middle">任务仍然存在</text>
+<rect x="385" y="374" width="270" height="88" rx="16" fill="#e5f5ec" stroke="#96b7d7" stroke-width="2"/>
+<text x="520.0" y="410" font-size="28" text-anchor="middle" class="bold">满足结束条件</text>
+<text x="520.0" y="443" font-size="24" text-anchor="middle">PR 已合并 / 关闭</text>
+<path d="M335,418 L382,418" fill="none" stroke="#2463a6" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="360" y="544" font-size="27" text-anchor="middle">仍有后续工作时，任务继续</text>
+<text x="360" y="587" font-size="30" text-anchor="middle" class="bold">ready 报告 ≠ 任务结束</text>
+</svg>

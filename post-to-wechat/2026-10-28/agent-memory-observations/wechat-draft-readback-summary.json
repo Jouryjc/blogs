@@ -1,0 +1,36 @@
+{
+  "verifiedAt": "2026-10-31T02:31:50.759Z",
+  "media_id": "[REDACTED_MEDIA_ID]",
+  "articleCount": 1,
+  "title": "Agent 记得住却连不起来，给记忆补一层关联摘要",
+  "author": "蒸馏小余",
+  "digest": "零散事实都能查到，Agent 仍可能漏掉它们之间的联系。借 Zep Observations 看懂关联摘要的价值，再用证据、时效和反例检查它是否值得进入你的系统。",
+  "imageCount": 1,
+  "thumb_media_id": "[REDACTED_MEDIA_ID]",
+  "checks": {
+    "title": true,
+    "author": true,
+    "imageCount": true,
+    "cover": true,
+    "noPlaceholders": true,
+    "allHeadings": true,
+    "contentChecks": true,
+    "classicBlue": true,
+    "noLegacyPurple": true
+  },
+  "assetChecks": [
+    {
+      "kind": "figure-1",
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9q18dMUe4Aj8YIuic2zTepyCZFOOzju27dWd195FpqwahCmSyibBWqj5csToyqOwvvP4rpNjI6Ut6HFALR6SKDacSG5elmciaEzUA/640?from=appmsg",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "kind": "cover",
+      "url": "http://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9oYkcBvyurrg8N0UUKyst1OXYYUtHcoPYlh3ib0TtAOGKHo882NwNo7VoMicWbJcKibVXiamouKsUHib56Mgkw8R5AH7tFwGpmMvrAw/0?wx_fmt=jpeg",
+      "httpStatus": "200",
+      "ok": true
+    }
+  ],
+  "success": true
+}

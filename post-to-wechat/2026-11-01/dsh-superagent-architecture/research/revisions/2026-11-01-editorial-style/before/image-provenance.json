@@ -1,0 +1,94 @@
+{
+  "source_repository": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+  "commit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "activeRevision": "progressive",
+  "bodyFigures": [
+    {
+      "path": "imgs/progressive-overview.png",
+      "purpose": "职责总览",
+      "backend": "fireworks-tech-graph semantic SVG + codex-image-gen native beautification",
+      "svg": "illustrations/progressive/base-overview.svg",
+      "dimensions": [
+        1330,
+        1182
+      ],
+      "sha256": "77f2f6ddaa40664879a3778feba57b2f454cbec8105ea3549584034035a17df3",
+      "structureQA": "passed",
+      "mobileWidth": 326,
+      "mainLabelsReadableWithoutZoom": true
+    },
+    {
+      "path": "imgs/progressive-domain.png",
+      "purpose": "消息讨论任务与派工",
+      "backend": "fireworks-tech-graph semantic SVG + codex-image-gen native beautification",
+      "svg": "illustrations/progressive/base-domain.svg",
+      "dimensions": [
+        1330,
+        1182
+      ],
+      "sha256": "d1ef6a5188dbd5fc8fcd5ed0a5852b4d47f8e8007fb4e9a82301119f9efcd00b",
+      "structureQA": "passed",
+      "mobileWidth": 326,
+      "mainLabelsReadableWithoutZoom": true
+    },
+    {
+      "path": "imgs/progressive-admission.png",
+      "purpose": "准入与接单",
+      "backend": "fireworks-tech-graph semantic SVG + codex-image-gen native beautification",
+      "svg": "illustrations/progressive/base-admission.svg",
+      "dimensions": [
+        1330,
+        1182
+      ],
+      "sha256": "bd0277a4462260a2c02b812c777e27a6996fb3ff3e31627be8ecb65348526fad",
+      "structureQA": "passed",
+      "mobileWidth": 326,
+      "mainLabelsReadableWithoutZoom": true
+    },
+    {
+      "path": "imgs/progressive-followup.png",
+      "purpose": "追问与授权范围",
+      "backend": "fireworks-tech-graph semantic SVG + codex-image-gen native beautification",
+      "svg": "illustrations/progressive/base-followup.svg",
+      "dimensions": [
+        1351,
+        1164
+      ],
+      "sha256": "9e0bfa99a8dce09dc9c433555963c141aa6c03dbc2fdbfbab8308e56dda84679",
+      "structureQA": "passed",
+      "mobileWidth": 326,
+      "mainLabelsReadableWithoutZoom": true
+    },
+    {
+      "path": "imgs/progressive-execution.png",
+      "purpose": "执行与业务完成",
+      "backend": "fireworks-tech-graph semantic SVG + codex-image-gen native beautification",
+      "svg": "illustrations/progressive/base-execution.svg",
+      "dimensions": [
+        1351,
+        1164
+      ],
+      "sha256": "6fba71de7c26d28e2fdb4e6fd3391758a4169900f4dc4fce9ac4416fa66aaba0",
+      "structureQA": "passed",
+      "mobileWidth": 326,
+      "mainLabelsReadableWithoutZoom": true
+    },
+    {
+      "path": "imgs/progressive-durability.png",
+      "purpose": "事务与恢复",
+      "backend": "fireworks-tech-graph semantic SVG + codex-image-gen native beautification",
+      "svg": "illustrations/progressive/base-durability.svg",
+      "dimensions": [
+        1330,
+        1182
+      ],
+      "sha256": "d71225fe71160fe46f841044cd21eeb928d0b92b1c5ea48cf3f083ead052a818",
+      "structureQA": "passed",
+      "mobileWidth": 326,
+      "mainLabelsReadableWithoutZoom": true
+    }
+  ],
+  "cover": "imgs/article-cover.png",
+  "previousFigureSet": "research/revisions/2026-11-01-progressive/before/image-provenance.json",
+  "denseMapInBody": false
+}

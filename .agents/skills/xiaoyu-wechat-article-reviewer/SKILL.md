@@ -39,6 +39,12 @@ Use metrics as evidence, not as the whole judgment.
 4. Rewrite in this order: title, first screen, section headings, practical asset, author judgment, CTA.
 5. For direct edits, create an optimized sibling file by default. In this vault, prefer `article-anti-ai.md` for article variants so it stays a production artifact instead of a first-class note. Edit in place only when the user explicitly asks.
 
+## Source-code Architecture Articles
+
+For 源码拆解 / 仓库架构分析 only, require a compact whole-system overview early in the body, followed by focused flow/principle diagrams as the explanation progresses. “Whole system” means the major responsibilities and boundaries, not every class and dependency in one long poster. Verify source-grounded semantics at each abstraction level; preserve host/external boundaries, async paths and state ownership across the overview and detail diagrams. Check the article introduces concepts progressively. Reject a dense full dependency map used as the main body illustration, tiny labels, or reliance on tap-to-enlarge for basic understanding. Compare beautified figures to their SVG/PNG bases; main labels and relationships must be readable at phone body width. Check visual fidelity to the established illustrated style as well: a smaller information scope must not become giant text in empty rectangles or a merely recolored wireframe. Structural references constrain semantics, while style references guide native image beautification; visual layout may change without changing meaning.
+
+Record a missing/inconsistent overview, excessive diagram density, or loss of progressive explanation as an unresolved publication issue. In an authorized creation/editing workflow, repair it before the final render or draft update; in review-only work, report the concrete issue without treating the review as permission to generate assets or publish. The `create-wechat-article` skill's `references/source-code-architecture.md` defines the production workflow.
+
 ## Non-Negotiable Checks
 
 - Title names a reader pain, benefit, conflict, or practitioner scenario.

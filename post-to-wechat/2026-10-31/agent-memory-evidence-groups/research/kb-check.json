@@ -1,0 +1,72 @@
+{
+  "checked_date": "2026-10-31",
+  "scope": "register new rewritten article; preserve existing source and old article bodies",
+  "canonical": "post-to-wechat/2026-10-31/agent-memory-evidence-groups/agent-memory-evidence-groups.md",
+  "canonical_inventory": {
+    "path": "post-to-wechat/2026-10-31/agent-memory-evidence-groups/agent-memory-evidence-groups.md",
+    "basename": "agent-memory-evidence-groups",
+    "type": "article",
+    "has_fm": true,
+    "has_tags": true,
+    "title": "Agent 查到一堆事实，接下来怎么形成判断",
+    "fm_keys": [
+      "author",
+      "coverImage",
+      "created_at",
+      "moc",
+      "related",
+      "source",
+      "source_author",
+      "summary",
+      "tags",
+      "title",
+      "written_style"
+    ]
+  },
+  "canonical_body_matches_optimized_at_registration": true,
+  "pending": null,
+  "apply_tags": {
+    "changed": 1,
+    "errors": 0,
+    "only_new_canonical_changed": true
+  },
+  "inventory": {
+    "first_class_before": 264,
+    "first_class_after": 265,
+    "unclassified_before": 123,
+    "unclassified_after": 123,
+    "new_unclassified": [],
+    "baseline_unclassified_scope": "site/README.md and site/node_modules documentation"
+  },
+  "wikilinks": {
+    "unresolved_before": 1,
+    "unresolved_after": 1,
+    "ambiguous_after": 0,
+    "new_issues": [],
+    "baseline_issues": [
+      "✗ [[wechat-drafts/2026-06-18-skill-self-improvement-loop]]  in  reports/x-hot-ai-agent-engineering/2026-07-12.md"
+    ]
+  },
+  "body_preservation": [
+    {
+      "path": "x-to-markdown/akshay_pachaar/2086451430580470095/your-agent-remembers-everything-and-understands-nothing.md",
+      "body_sha256": "b1724b99514878c6ece92277cdf8d3d1d1195a8a432bf8a519b8aa15b897e294",
+      "body_unchanged": true
+    },
+    {
+      "path": "post-to-wechat/2026-10-28/agent-memory-observations/agent-memory-observations.md",
+      "body_sha256": "33f3c8701f8a5d440bda6a674041c149b25981df43252bb7d10b0407c0ea330e",
+      "body_unchanged": true
+    }
+  ],
+  "wiki_pages": [
+    "wiki/INDEX.md",
+    "wiki/agent-memory.md",
+    "wiki/knowledge-base.md"
+  ],
+  "source_basename_unique": true,
+  "scoped_diff_check": true,
+  "success_for_new_article": true,
+  "repository_global_checks_clean": false,
+  "canonical_body_matches_final": true
+}

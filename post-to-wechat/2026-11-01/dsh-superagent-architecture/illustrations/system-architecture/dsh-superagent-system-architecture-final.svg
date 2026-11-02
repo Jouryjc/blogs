@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="2200" viewBox="0 0 1440 2200">
+<style>text{font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif} .title{font-weight:700;fill:#142b4d} .body{font-weight:400;fill:#30445f} .small{fill:#6a788c}</style>
+<defs>
+<marker id="arrow-call" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0,10 3.5,0 7" fill="#2563eb" />
+</marker>
+<marker id="arrow-callback" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0,10 3.5,0 7" fill="#7c3aed" />
+</marker>
+<marker id="arrow-async" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0,10 3.5,0 7" fill="#6b7280" />
+</marker>
+<marker id="arrow-store" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0,10 3.5,0 7" fill="#059669" />
+</marker>
+<marker id="arrow-control" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+<polygon points="0 0,10 3.5,0 7" fill="#ea580c" />
+</marker>
+<filter id="node-shadow" x="-6%" y="-10%" width="112%" height="124%" color-interpolation-filters="sRGB">
+<feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#142b4d" flood-opacity="0.055" />
+</filter>
+</defs>
+<rect x="0" y="0" width="1440" height="2200" rx="0" fill="#fffdf7" stroke="#fffdf7" stroke-width="2" />
+<text x="720" y="58" font-size="36" class="title" text-anchor="middle">dsh-superagent 整体源码架构</text>
+<text x="720" y="94" font-size="21" class="small" text-anchor="middle">组件、依赖与运行边界 · 固定提交 6337fc8 · 非请求时序图</text>
+<rect x="60" y="140" width="400" height="100" rx="16" fill="#edf4fc" stroke="#87aaca" stroke-width="2" filter="url(#node-shadow)" />
+<text x="82" y="178" font-size="24" class="title" text-anchor="start">GitHub / 飞书（可选）</text>
+<text x="82" y="213" font-size="19" class="body" text-anchor="start">事件输入 · 原讨论中的结果与问题</text>
+<rect x="1020" y="140" width="360" height="100" rx="16" fill="#fff1df" stroke="#dba368" stroke-width="2" filter="url(#node-shadow)" />
+<text x="1042" y="178" font-size="24" class="title" text-anchor="start">管理面板 Web Panel</text>
+<text x="1042" y="213" font-size="19" class="body" text-anchor="start">前端页面：人工决定、审阅与配置</text>
+<rect x="45" y="280" width="1350" height="1580" rx="20" fill="#fffaf0" stroke="#8da0b6" stroke-width="2" stroke-dasharray="10 6" />
+<text x="720" y="312" font-size="25" class="title" text-anchor="middle">dsh-superagent 服务端 / Runtime 装配与生命周期</text>
+<text x="720" y="341" font-size="19" class="small" text-anchor="middle">Setup 检查环境 · 锁定状态目录 · 构建依赖 · 启动恢复 / 优雅关闭</text>
+<path d="M 230 240 V 380" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-call)" />
+<rect x="185.0" y="346" width="90.0" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="230" y="366" text-anchor="middle" font-size="18" fill="#2563eb">平台事件</text>
+<path d="M 1200 240 V 380" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-call)" />
+<rect x="1171.2" y="346" width="57.6" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="1200" y="366" text-anchor="middle" font-size="18" fill="#2563eb">HTTP</text>
+<path d="M 420 450 H 500" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrow-control)" />
+<rect x="435.0" y="416" width="50.0" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="460" y="436" text-anchor="middle" font-size="16" fill="#ea580c">注册</text>
+<path d="M 240 520 V 575 H 520 V 670" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-call)" />
+<rect x="244.65000000000003" y="556" width="240.69999999999993" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="365" y="576" text-anchor="middle" font-size="17" fill="#2563eb">SourceContext → receive</text>
+<path d="M 680 670 V 520" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-call)" />
+<rect x="619.575" y="588" width="120.85" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="680" y="608" text-anchor="middle" font-size="17" fill="#2563eb">SourceScope</text>
+<path d="M 1120 520 V 600 H 930 V 670" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-call)" />
+<rect x="994.0" y="581" width="72.0" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="1030" y="601" text-anchor="middle" font-size="18" fill="#2563eb">写命令</text>
+<path d="M 1280 520 V 670" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#arrow-store)" />
+<rect x="1223.3" y="589" width="113.4" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="1280" y="609" text-anchor="middle" font-size="18" fill="#059669">Views 只读</text>
+<path d="M 380 715 H 460" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrow-control)" />
+<rect x="394.0" y="681" width="52.0" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="420" y="701" text-anchor="middle" font-size="17" fill="#ea580c">推进</text>
+<path d="M 460 860 H 380" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-call)" />
+<rect x="385.5" y="826" width="69.0" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="420" y="846" text-anchor="middle" font-size="17" fill="#2563eb">读规则</text>
+<path d="M 220 990 V 945" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrow-control)" />
+<rect x="177.0" y="951" width="86.0" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="220" y="971" text-anchor="middle" font-size="17" fill="#ea580c">生成策略</text>
+<path d="M 980 875 H 1100" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#arrow-store)" />
+<rect x="1002.95" y="836" width="74.10000000000001" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="1040" y="856" text-anchor="middle" font-size="17" fill="#059669">atomic</text>
+<path d="M 520 1070 V 1120 H 240 V 1200" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-call)" />
+<rect x="291.79999999999995" y="1101" width="176.40000000000003" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="380" y="1121" text-anchor="middle" font-size="18" fill="#2563eb">Assessor.request</text>
+<path d="M 310 1200 V 1158 H 570 V 1070" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow-callback)" />
+<rect x="388.35" y="1139" width="123.3" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="450" y="1159" text-anchor="middle" font-size="18" fill="#7c3aed">decide 回调</text>
+<path d="M 690 1070 V 1200" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-call)" />
+<rect x="622.975" y="1111" width="114.05000000000001" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="680" y="1131" text-anchor="middle" font-size="17" fill="#2563eb">派工 / 输入</text>
+<path d="M 815 1200 V 1070" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow-callback)" />
+<rect x="772.975" y="1141" width="114.05000000000001" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="830" y="1161" text-anchor="middle" font-size="17" fill="#7c3aed">启动 / 汇报</text>
+<path d="M 910 1070 V 1120 H 1200 V 1200" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-call)" />
+<rect x="1026.55" y="1101" width="126.90000000000002" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="1090" y="1121" text-anchor="middle" font-size="18" fill="#2563eb">Outbox.send</text>
+<path d="M 240 1390 V 1500" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#arrow-async)" />
+<rect x="181.5" y="1436" width="117.00000000000001" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="240" y="1456" text-anchor="middle" font-size="18" fill="#6b7280">assessment</text>
+<path d="M 680 1390 V 1500" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#arrow-async)" />
+<rect x="586.85" y="1436" width="186.30000000000004" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="680" y="1456" text-anchor="middle" font-size="18" fill="#6b7280">launch / delivery</text>
+<path d="M 1200 1390 V 1500" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#arrow-async)" />
+<rect x="1166.25" y="1436" width="67.5" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="1200" y="1456" text-anchor="middle" font-size="18" fill="#6b7280">reply</text>
+<path d="M 1380 1555 H 1405 V 875 H 1380" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#arrow-store)" />
+<rect x="1380.0" y="1601" width="50.0" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="1405" y="1621" text-anchor="middle" font-size="16" fill="#059669">同库</text>
+<path d="M 1380 1305 H 1397 Q 1405 1317 1413 1305 H 1420 V 260 H 1208 Q 1200 249 1192 260 H 350 V 240" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#arrow-async)" />
+<rect x="647.5" y="241" width="404.99999999999994" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="850" y="261" text-anchor="middle" font-size="18" fill="#6b7280">SourceRegistry.send → Channel → 原会话</text>
+<path d="M 720 1620 V 1690" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#arrow-async)" />
+<rect x="611.55" y="1637" width="216.90000000000003" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="720" y="1657" text-anchor="middle" font-size="18" fill="#6b7280">会话类 handler / 投递</text>
+<path d="M 720 1830 V 1930" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-call)" />
+<rect x="632.25" y="1871" width="175.5" height="28" rx="5" fill="#fffdf7" stroke="#fffdf7" stroke-width="0" />
+<text x="720" y="1891" text-anchor="middle" font-size="18" fill="#2563eb">调用 DSH 宿主服务</text>
+<rect x="60" y="380" width="360" height="140" rx="16" fill="#edf4fc" stroke="#87aaca" stroke-width="2" filter="url(#node-shadow)" />
+<text x="82" y="418" font-size="24" class="title" text-anchor="start">Source 插件</text>
+<text x="82" y="453" font-size="19" class="body" text-anchor="start">GitHub / 飞书 监听与轮询</text>
+<text x="82" y="481" font-size="19" class="body" text-anchor="start">SourceKind · SourceHost</text>
+<text x="82" y="509" font-size="19" class="body" text-anchor="start">事件归一化 → Trigger</text>
+<rect x="500" y="380" width="360" height="140" rx="16" fill="#edf4fc" stroke="#87aaca" stroke-width="2" filter="url(#node-shadow)" />
+<text x="522" y="418" font-size="24" class="title" text-anchor="start">SourceRegistry</text>
+<text x="522" y="453" font-size="19" class="body" text-anchor="start">注册 kind / 配置 instance</text>
+<text x="522" y="481" font-size="19" class="body" text-anchor="start">scope · context · channel</text>
+<text x="522" y="509" font-size="19" class="body" text-anchor="start">提供读取与回传适配</text>
+<rect x="1020" y="380" width="360" height="140" rx="16" fill="#fff1df" stroke="#dba368" stroke-width="2" filter="url(#node-shadow)" />
+<text x="1042" y="418" font-size="23" class="title" text-anchor="start">HTTP API + Views</text>
+<text x="1042" y="453" font-size="19" class="body" text-anchor="start">GET：查询 Store 生成视图</text>
+<text x="1042" y="481" font-size="19" class="body" text-anchor="start">写：Engine / Settings / Prompts</text>
+<text x="1042" y="509" font-size="19" class="body" text-anchor="start">配置交给各自服务更新</text>
+<rect x="60" y="640" width="320" height="110" rx="16" fill="#fff1df" stroke="#dba368" stroke-width="2" filter="url(#node-shadow)" />
+<text x="82" y="678" font-size="24" class="title" text-anchor="start">Passes</text>
+<text x="82" y="713" font-size="19" class="body" text-anchor="start">2 秒 / 按需，合并调度</text>
+<text x="82" y="741" font-size="19" class="body" text-anchor="start">Effects.kick + evaluateDue</text>
+<rect x="60" y="800" width="320" height="145" rx="16" fill="#fff1df" stroke="#dba368" stroke-width="2" filter="url(#node-shadow)" />
+<text x="82" y="838" font-size="24" class="title" text-anchor="start">Policy</text>
+<text x="82" y="873" font-size="19" class="body" text-anchor="start">Gate 确定性准入</text>
+<text x="82" y="901" font-size="19" class="body" text-anchor="start">版本校验 · Mandate 复验</text>
+<text x="82" y="929" font-size="19" class="body" text-anchor="start">observe / auto / off</text>
+<rect x="60" y="990" width="320" height="90" rx="14" fill="#f0f4f7" stroke="#aebdce" stroke-width="2" filter="url(#node-shadow)" />
+<text x="82" y="1028" font-size="22" class="title" text-anchor="start">Settings + Prompts</text>
+<text x="82" y="1063" font-size="19" class="body" text-anchor="start">版本化配置 / 角色提示词</text>
+<rect x="460" y="670" width="520" height="400" rx="16" fill="#edf4fc" stroke="#2563eb" stroke-width="3" filter="url(#node-shadow)" />
+<text x="720" y="712" font-size="25" class="title" text-anchor="middle">Engine：领域状态变更统一入口</text>
+<text x="720" y="745" font-size="19" class="body" text-anchor="middle">同步命令 + 事务；外部工作经端口排队</text>
+<rect x="482" y="775" width="230" height="70" rx="14" fill="#fffdf7" stroke="#b0c9e1" stroke-width="2" filter="url(#node-shadow)" />
+<text x="597.0" y="803" font-size="22" class="title" text-anchor="middle">Intake</text>
+<text x="597.0" y="830" font-size="17" class="body" text-anchor="middle">去重 / 订阅扇出</text>
+<rect x="734" y="775" width="224" height="70" rx="14" fill="#fffdf7" stroke="#b0c9e1" stroke-width="2" filter="url(#node-shadow)" />
+<text x="846.0" y="803" font-size="22" class="title" text-anchor="middle">Evals</text>
+<text x="846.0" y="830" font-size="17" class="body" text-anchor="middle">批次 / 准入 / 决策</text>
+<rect x="482" y="862" width="230" height="70" rx="14" fill="#fffdf7" stroke="#b0c9e1" stroke-width="2" filter="url(#node-shadow)" />
+<text x="597.0" y="890" font-size="22" class="title" text-anchor="middle">Tickets</text>
+<text x="597.0" y="917" font-size="17" class="body" text-anchor="middle">授权工作生命周期</text>
+<rect x="734" y="862" width="224" height="70" rx="14" fill="#fffdf7" stroke="#b0c9e1" stroke-width="2" filter="url(#node-shadow)" />
+<text x="846.0" y="890" font-size="22" class="title" text-anchor="middle">Assignments</text>
+<text x="846.0" y="917" font-size="17" class="body" text-anchor="middle">派工 / 输入 / 报告</text>
+<rect x="482" y="949" width="476" height="54" rx="14" fill="#fffdf7" stroke="#b0c9e1" stroke-width="2" filter="url(#node-shadow)" />
+<text x="720" y="983" font-size="20" class="title" text-anchor="middle">Replies：按用途校验并排队回传</text>
+<text x="720" y="1036" font-size="18" class="body" text-anchor="middle">领域对象：Trigger · Thread · Decision</text>
+<text x="720" y="1060" font-size="17" class="body" text-anchor="middle">Mandate · Ticket · Assignment · Subscription</text>
+<rect x="1100" y="670" width="280" height="400" rx="16" fill="#eaf6ee" stroke="#8ac9a7" stroke-width="2" filter="url(#node-shadow)" />
+<ellipse cx="1240" cy="690" rx="140" ry="20" fill="#dceee2" stroke="#8ac9a7" stroke-width="2" />
+<text x="1240" y="735" font-size="25" class="title" text-anchor="middle">Store / SQLite</text>
+<text x="1240" y="770" font-size="18" class="small" text-anchor="middle">orchestrator.sqlite</text>
+<text x="1122" y="816" font-size="19" class="body" text-anchor="start">领域记录 + Inputs</text>
+<text x="1122" y="851" font-size="19" class="body" text-anchor="start">Assignments 随 Ticket</text>
+<text x="1122" y="886" font-size="19" class="body" text-anchor="start">effect 队列</text>
+<text x="1122" y="921" font-size="19" class="body" text-anchor="start">outbox receipts</text>
+<text x="1122" y="956" font-size="19" class="body" text-anchor="start">settings / prompt 版本</text>
+<text x="1122" y="991" font-size="19" class="body" text-anchor="start">来源游标 · typed KV</text>
+<text x="1240" y="1044" font-size="18" class="small" text-anchor="middle">状态目录锁 · WAL</text>
+<rect x="60" y="1200" width="360" height="190" rx="16" fill="#f4edfb" stroke="#bba4d5" stroke-width="2" filter="url(#node-shadow)" />
+<text x="82" y="1238" font-size="24" class="title" text-anchor="start">MasterAssessor</text>
+<text x="82" y="1273" font-size="19" class="body" text-anchor="start">候选上下文与研判接口</text>
+<text x="82" y="1301" font-size="19" class="body" text-anchor="start">向主 Session 投递候选</text>
+<text x="82" y="1329" font-size="19" class="body" text-anchor="start">明确请求可直接 route</text>
+<text x="82" y="1357" font-size="19" class="body" text-anchor="start">推断接单需完整 Assessment</text>
+<rect x="500" y="1200" width="360" height="190" rx="16" fill="#f4edfb" stroke="#bba4d5" stroke-width="2" filter="url(#node-shadow)" />
+<text x="522" y="1238" font-size="24" class="title" text-anchor="start">DshExecutor</text>
+<text x="522" y="1273" font-size="19" class="body" text-anchor="start">Assignment → 工作 Session</text>
+<text x="522" y="1301" font-size="19" class="body" text-anchor="start">每 Ticket 独立工作目录</text>
+<text x="522" y="1329" font-size="19" class="body" text-anchor="start">WorkerSlots / prepare</text>
+<text x="522" y="1357" font-size="19" class="body" text-anchor="start">恢复执行 · 输入交付 · 回调</text>
+<rect x="1020" y="1200" width="360" height="190" rx="16" fill="#f4edfb" stroke="#bba4d5" stroke-width="2" filter="url(#node-shadow)" />
+<text x="1042" y="1238" font-size="24" class="title" text-anchor="start">Outbox</text>
+<text x="1042" y="1273" font-size="19" class="body" text-anchor="start">回传意图 + receipt 原子保存</text>
+<text x="1042" y="1301" font-size="19" class="body" text-anchor="start">reply handler 负责实际发送</text>
+<text x="1042" y="1329" font-size="19" class="body" text-anchor="start">调用 Registry 的 Channel</text>
+<text x="1042" y="1357" font-size="19" class="body" text-anchor="start">等待 / 重试 / 丢弃有记录</text>
+<rect x="60" y="1500" width="1320" height="120" rx="16" fill="#f0f4f7" stroke="#8da0b6" stroke-width="2" filter="url(#node-shadow)" />
+<text x="82" y="1538" font-size="25" class="title" text-anchor="start">Effects：持久副作用队列（同一个 SQLite）</text>
+<text x="82" y="1573" font-size="19" class="body" text-anchor="start">assessment · launch · delivery · relay · notice · reply　｜　事务提交后执行 handler；退避重试与按类并发</text>
+<text x="82" y="1598" font-size="19" class="body" text-anchor="start">Passes 唤起到期项；各适配器注册自己的 handler；Sessions / Notices 也产生 relay 与 notice。</text>
+<rect x="60" y="1690" width="1320" height="140" rx="16" fill="#e9f7f2" stroke="#85c8b7" stroke-width="2" filter="url(#node-shadow)" />
+<text x="82" y="1728" font-size="25" class="title" text-anchor="start">Sessions + AgentDelivery：会话适配与消息交付</text>
+<text x="82" y="1763" font-size="19" class="body" text-anchor="start">创建 / 装饰主 Session 与 Executor Sessions　｜　读 Settings / Prompts，注入工具与 Skills</text>
+<text x="82" y="1791" font-size="19" class="body" text-anchor="start">主 Session：路由与研判　　Executor Session：具体实现与验证　　Notices：事件 / 报告转通知</text>
+<text x="82" y="1819" font-size="19" class="body" text-anchor="start">inbox + 持久会话历史去重；Session 历史由 DSH 宿主提供</text>
+<rect x="60" y="1930" width="1320" height="100" rx="16" fill="#e9f7f2" stroke="#5ba997" stroke-width="2" filter="url(#node-shadow)" />
+<text x="82" y="1968" font-size="26" class="title" text-anchor="start">DeepSeek Harness 宿主（本仓库依赖的运行底座）</text>
+<text x="82" y="2003" font-size="19" class="body" text-anchor="start">Cordis 插件/依赖注入 · Agent 与模型循环 · SessionController / Persistence · Tools / Skills · Workspace / Subprocess · WebServer</text>
+<path d="M 75 2110 H 117" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow-call)" />
+<text x="129" y="2117" font-size="18" class="small" text-anchor="start">调用 / 依赖</text>
+<path d="M 340 2110 H 382" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrow-callback)" />
+<text x="394" y="2117" font-size="18" class="small" text-anchor="start">回调 / 反馈</text>
+<path d="M 605 2110 H 647" fill="none" stroke="#6b7280" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#arrow-async)" />
+<text x="659" y="2117" font-size="18" class="small" text-anchor="start">异步动作</text>
+<path d="M 860 2110 H 902" fill="none" stroke="#059669" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#arrow-store)" />
+<text x="914" y="2117" font-size="18" class="small" text-anchor="start">状态读写</text>
+<path d="M 1120 2110 H 1162" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrow-control)" />
+<text x="1174" y="2117" font-size="18" class="small" text-anchor="start">控制 / 调度</text>
+<text x="720" y="2165" font-size="17" class="small" text-anchor="middle">只画关键依赖；细节以源码为准。独立目录 ≠ 安全沙箱；持久化重试 ≠ 任意外部操作恰好一次。</text>
+</svg>

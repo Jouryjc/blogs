@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-01",
+  "scope": "源码拆解／仓库架构分析系列",
+  "required": "先深入实际源码架构，再提供并解释整个系统架构图；请求流程图不能替代",
+  "workflow": "fireworks-tech-graph SVG+PNG → codex-image-gen美化 → 结构和视觉复核",
+  "updatedEntrypoints": 5,
+  "newReferences": 2,
+  "validatedSkillDirectories": 5,
+  "memoryNote": "/Users/yjcjour/.codex/memories_v2/extensions/ad_hoc/notes/2026-11-01-source-code-series-system-architecture.md",
+  "preservedExistingFrontmatter": true
+}

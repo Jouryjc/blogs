@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-01",
+  "reason": "手机端长图与信息密度过高，文章须先整体再细节",
+  "articlePlan": [
+    "整体分工",
+    "消息/讨论/任务/派工",
+    "接单准入与授权",
+    "后续消息归属",
+    "执行与交付状态",
+    "持久化与恢复"
+  ],
+  "bodyImagePlan": 6,
+  "denseDiagramInBody": false,
+  "denseDiagramArchived": "illustrations/system-architecture/dsh-superagent-system-architecture-final.svg",
+  "metadataPreserved": true,
+  "target": "update existing WeChat draft",
+  "skillRuleUpdated": "compact overview + progressive focused diagrams; phone-width readability without zoom"
+}

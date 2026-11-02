@@ -1,0 +1,11 @@
+
+ RUN  v4.1.8 /private/tmp/dsh-superagent-source-20261101
+
+(node:16591) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  5 passed (5)
+      Tests  495 passed (495)
+   Start at  09:15:34
+   Duration  1.76s (transform 1.63s, setup 0ms, import 2.66s, tests 1.08s, environment 0ms)
+

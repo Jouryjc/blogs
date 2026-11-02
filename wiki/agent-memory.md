@@ -11,6 +11,10 @@ tags:
 
 ## 文章
 
+- [[agent-memory-evidence-groups|Agent 查到一堆事实，接下来怎么形成判断]] · 2026-10-31 · 重写版：事实签名、记录分组与模型归纳
+
+- [[agent-memory-observations|Agent 记得住却连不起来，给记忆补一层关联摘要]] · 2026-10-29 · Observations 精华解读与验收清单〔旧版〕
+
 - [[tider-temporal-memory|Agent 记得内容却认错时间：TIDER 给检索加一道时间窗]] · 2026-10-20
 
 - [[harness2-recursive-agent|让 Agent 改进自己的工作流：谷歌 Harness² 上手与原理]] · 2026-10-19 · [[harness2-source|官方仓库原文]]

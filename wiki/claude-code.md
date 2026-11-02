@@ -11,6 +11,8 @@ tags:
 
 ## 文章
 
+- [[claude-code-review-evidence|AI 写得越快，代码审查越要拿出证据]] · 2026-10-28
+
 - [[post-to-wechat/2026-07-25/claude-opus-5/article|Opus 5 不是全面替换：先把最难的任务交给它]] · 见 [[agent-runtime]] / [[agent-design]]
 - [[post-to-wechat/2026-07-01/claude-code-from-scratch/article|别硬啃 50 万行源码：先读这本 Claude Code 小书]] · 见 [[agent-runtime]] / [[context-engineering]] / [[agent-skills]]
 - [[enterprise-plugin-governance|Codex、Claude 插件越装越乱？企业落地先管边界]] · 见 [[agent-skills]] / [[agent-safety]]
@@ -35,6 +37,8 @@ tags:
 - [[claude-opus-4-7|Claude Opus 4.7:更强的 Agent 能力与编程表现]] · 见 [[ai-industry]]
 
 ## 原始素材
+
+- [[claude-code-review-source|Claude Code 团队的代码审查实践（Addy Osmani）]] · 解读 [[claude-code-review-evidence]]
 
 - [[post-to-wechat/2026-07-25/claude-opus-5/research-notes|Claude Opus 5 官方发布资料]] · 见 [[agent-runtime]] / [[agent-design]]
 - [[post-to-wechat/2026-07-01/claude-code-from-scratch/research-notes|Claude Code From Scratch 研究笔记]] · 见 [[agent-runtime]] / [[context-engineering]] / [[agent-skills]]

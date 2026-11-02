@@ -1,0 +1,9 @@
+{
+  "articleType": "news",
+  "title": "文档只改一点，RAG 却重算一大片",
+  "author": "蒸馏小余",
+  "digest": "文档改了多少，和向量需要重算多少，是两件事。用真实修订看清分块边界、缓存命中与更新成本，再决定递归分块和 CDC 怎么选。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-l9atrM/temp-article.html",
+  "contentLength": 11566,
+  "placeholderImageCount": 3
+}

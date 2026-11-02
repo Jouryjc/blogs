@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-10-31",
+  "method": "Codex native image generation via codex-image-gen child CLI; original raster copied without editing",
+  "images": [
+    {
+      "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-28/claude-code-review-evidence/imgs/article-cover.png",
+      "width": 1920,
+      "height": 819,
+      "ratio": 2.3443223443223444,
+      "bytes": 1873514,
+      "sha256": "1b348e2cbcf59e7f0ceafddce643d40f5856d642b8cfbcd571c9a2c5d621b4cf"
+    },
+    {
+      "path": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-28/claude-code-review-evidence/imgs/review-evidence.png",
+      "width": 1448,
+      "height": 1086,
+      "ratio": 1.3333333333333333,
+      "bytes": 2240942,
+      "sha256": "afa8b3707c2aae7ce6119b1a7d57825fd4792a40d89bcaec43e07e4383714972"
+    }
+  ],
+  "visual_checks": {
+    "cover_text": "AI 写得快 / 审查要证据 / 验证 / 判断 / 恢复 / 蒸馏小余",
+    "cover_text_correct": true,
+    "cover_center_square_range_px": [
+      550.5,
+      0,
+      1369.5,
+      819
+    ],
+    "cover_main_content_x_range_approx_px": [
+      610,
+      1305
+    ],
+    "cover_safe_crop_visual_pass": true,
+    "body_text_correct": true,
+    "body_rows": 5,
+    "body_editorial_attribution": "本文建议的 PR 检查清单",
+    "body_takeaway": "看清证据，再决定放行",
+    "body_no_official_brand_logo": true
+  },
+  "notes": [
+    "Both outputs visually inspected by parent-task image agent.",
+    "Cover metadata images array includes review-evidence.png because it was copied into shared imgs during cover generation; article-cover.png is the selected cover.",
+    "Earlier 2026-10-28 generation attempts failed with usage limit and had no recoverable images."
+  ]
+}

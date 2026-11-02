@@ -1,0 +1,13 @@
+{
+  "checked_date": "2026-10-28",
+  "mode": "independent_chinese_core_commentary",
+  "sources": [
+    {"url":"https://x.com/akshay_pachaar/status/2086451430580470095","author":"Akshay Pachaar","sponsored_by":"Zep","use":"Brief mechanism summary only; do not reproduce full example or article structure. Internal clustering details attributed to author, not independently verified implementation."},
+    {"url":"https://help.getzep.com/observations","version":"v4","verified":["derived cross-entity observations","regeneration and retirement","read-only","Flex Plus and Enterprise","graph.search_observations"],"limits":"No account request performed; docs do not establish exact signature algorithm."},
+    {"url":"https://help.getzep.com/zep-vs-graphiti","verified":["Graphiti open source temporal graph framework","Zep adds Observations"]},
+    {"url":"https://help.getzep.com/steering-observations","verified":["Experimental steering guides wording and types without introducing facts"],"use":"Background only; omitted from concise article"}
+  ],
+  "editorial_inferences":["query-time reasoning remains a possible alternative","relation connectivity alone does not establish causality","derived summaries need invalidation","upstream dependency removal does not guarantee all downstream tasks immediately resume"],
+  "new_assets":"Original lifecycle diagram and cover; no source figures reused",
+  "not_verified":["Zep operational accuracy","latency or cost improvement","live SDK request","precise production clustering algorithm"]
+}

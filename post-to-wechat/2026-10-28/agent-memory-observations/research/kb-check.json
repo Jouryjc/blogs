@@ -1,0 +1,35 @@
+{
+  "unclassified_total": 123,
+  "unclassified_roots": {
+    "site": 123
+  },
+  "unclassified_new": [],
+  "new_notes": [
+    {
+      "path": "post-to-wechat/2026-10-28/agent-memory-observations/agent-memory-observations.md",
+      "basename": "agent-memory-observations",
+      "type": "article",
+      "has_fm": true,
+      "has_tags": true,
+      "title": "Agent 记得住却连不起来，给记忆补一层关联摘要",
+      "fm_keys": [
+        "author",
+        "coverImage",
+        "created_at",
+        "moc",
+        "related",
+        "source",
+        "source_author",
+        "summary",
+        "tags",
+        "title",
+        "written_style"
+      ]
+    }
+  ],
+  "known_unresolved_link": {
+    "source": "reports/x-hot-ai-agent-engineering/2026-07-12.md",
+    "target": "wechat-drafts/2026-06-18-skill-self-improvement-loop",
+    "status": "pre-existing"
+  }
+}

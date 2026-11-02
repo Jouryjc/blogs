@@ -1,0 +1,28 @@
+{
+  "viewport": 430,
+  "documentWidth": 430,
+  "horizontalOverflow": false,
+  "images": [
+    {
+      "src": "imgs/figure-1.png",
+      "loaded": true,
+      "naturalWidth": 1008,
+      "displayWidth": 366
+    },
+    {
+      "src": "imgs/figure-2.png",
+      "loaded": true,
+      "naturalWidth": 1008,
+      "displayWidth": 366
+    },
+    {
+      "src": "imgs/figure-3.png",
+      "loaded": true,
+      "naturalWidth": 998,
+      "displayWidth": 366
+    }
+  ],
+  "headingCount": 5,
+  "placeholderRemains": false,
+  "imageCount": 3
+}

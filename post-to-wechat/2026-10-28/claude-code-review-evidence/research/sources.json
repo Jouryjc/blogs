@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-10-28",
+  "sources": [
+    {
+      "url": "https://x.com/addyosmani/status/2114604912520921136",
+      "role": "user input; archived X article"
+    },
+    {
+      "url": "https://claude.dev/blog/solving-code-review-at-anthropic/",
+      "authors": [
+        "Addy Osmani",
+        "Morgan Westlee Lunt",
+        "Qing Wang"
+      ],
+      "published": "2026-10-15",
+      "role": "brief attributed digest and team-reported statistics"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/code-review",
+      "role": "product does not approve/block or run code"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/best-practices",
+      "role": "instructions versus enforced checks"
+    }
+  ],
+  "scope": "User approved concise Chinese interpretation, not full translation",
+  "image_provenance": "Original generated illustration and cover; archived source figures not republished",
+  "rechecked_at": "2026-10-31",
+  "recheck_result": "Official blog authors, date, team-reported figures; Code Review access/merge limits; deterministic-check distinction reverified against live official pages."
+}

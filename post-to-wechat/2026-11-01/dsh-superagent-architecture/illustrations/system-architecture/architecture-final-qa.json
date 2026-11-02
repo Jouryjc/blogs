@@ -1,0 +1,46 @@
+{
+  "method": "deterministic code-native SVG visual styling",
+  "reference": "beautified/system-architecture-polished.png; palette inspiration only",
+  "aiRasterAdopted": false,
+  "reason": "AI beautification changed Effects→Store arrow semantics; use vector-preserved topology.",
+  "changes": [
+    "warm off-white canvas",
+    "navy typography",
+    "muted pastel node groups",
+    "subtle node shadow",
+    "rounder corners"
+  ],
+  "unchanged": [
+    "all labels",
+    "every node position and size",
+    "all paths",
+    "all edge directions",
+    "all marker geometry/colors/semantics",
+    "group boundaries",
+    "legend content"
+  ],
+  "structuralChecks": {
+    "all_text_strings_and_attributes_identical": true,
+    "path_geometry_and_marker_semantics_identical": true,
+    "line_geometry_and_marker_semantics_identical": true,
+    "all_rect_positions_sizes_group_dashes_identical": true,
+    "ellipse_geometry_identical": true,
+    "all_markers_identical": true,
+    "canvas_and_viewbox_identical": true
+  },
+  "textCount": 104,
+  "pathCount": 28,
+  "markerCount": 5,
+  "pngDimensions": [
+    2880,
+    4400
+  ],
+  "syntaxCheck": "xmllint passed",
+  "render": "rsvg-convert passed",
+  "sha256": {
+    "dsh-superagent-system-architecture.svg": "d34ae25fa38f6f06eff05010bb8e3941d1b758a0e1924fbe1f8fb6ec6ce2e3c8",
+    "dsh-superagent-system-architecture-final.svg": "3bfd238524ba6016329b2de2561a9a55910793eb8408cabd6cc206bc4b22bfbc",
+    "dsh-superagent-system-architecture-final.png": "1f124bedb7cad895dace0ce506627df448e40a37ff8775874189ebbd2026d232"
+  },
+  "visualInspection": "Passed: warm palette, navy hierarchy, subtle shadows; labels remain inside nodes; no additional arrows; Effects→Store retains exactly the original single arrowhead at Store."
+}

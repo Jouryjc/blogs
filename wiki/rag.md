@@ -11,6 +11,8 @@ tags:
 
 ## 文章
 
+- [[rag-chunk-update-cost|文档只改一点，RAG 却重算一大片]] · 2026-10-25 · 分块边界、精确输入缓存与真实修订评测
+
 - [[tider-temporal-memory|Agent 记得内容却认错时间：TIDER 给检索加一道时间窗]] · 2026-10-20
 
 - [[executionrag-search-drift|RAG 漏证据，先查 Agent 有没有搜偏]] · 2026-10-17
@@ -35,6 +37,8 @@ tags:
 - [[claude-context-deep-dive|Claude Code 上下文管理深度拆解]] · 见 [[context-engineering]]
 
 ## 原始素材
+
+- [[chunk-recomputation-2610-31019|真实文档修订下的分块重计算（论文原文）]] · arXiv:2610.31019
 
 - [[tider-2610-23598|TIDER：长期 Agent 记忆的时间定位与双通道检索（论文原文）]] · arXiv:2610.23598
 

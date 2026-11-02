@@ -1,0 +1,8 @@
+{
+  "articleType": "news",
+  "title": "AI 写得越快，代码审查越要拿出证据",
+  "author": "蒸馏小余",
+  "digest": "Claude Code 团队的审查实践，提醒我们重新检查交付证据、人工责任和失败后的恢复路径。附一份可直接用于 PR 的检查清单。",
+  "htmlPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-28/claude-code-review-evidence/doocs-wechat-rendered.html",
+  "contentLength": 8358
+}

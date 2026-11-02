@@ -15,7 +15,9 @@ moc:
   - "[[agent-memory]]"
   - "[[knowledge-base]]"
 related:
+  - "[[agent-memory-observations]]"
   - "[[wechat-drafts/2026-08-10-agent-memory-observations/article]]"
+  - "[[agent-memory-evidence-groups]]"
 ---
 
 # Your Agent Remembers Everything and Understands Nothing

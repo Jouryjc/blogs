@@ -1,0 +1,19 @@
+{
+  "viewport": 390,
+  "scrollWidth": 390,
+  "referrerPolicy": "no-referrer for WeChat CDN local preview",
+  "images": [
+    {
+      "loaded": true,
+      "width": 1080,
+      "height": 720
+    },
+    {
+      "loaded": true,
+      "width": 1080,
+      "height": 720
+    }
+  ],
+  "h2": 8,
+  "placeholders": false
+}

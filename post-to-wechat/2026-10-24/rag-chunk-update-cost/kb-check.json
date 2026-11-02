@@ -1,0 +1,50 @@
+{
+  "first_class_new": [
+    {
+      "path": "post-to-wechat/2026-10-24/rag-chunk-update-cost/rag-chunk-update-cost.md",
+      "basename": "rag-chunk-update-cost",
+      "type": "article",
+      "has_fm": true,
+      "has_tags": true,
+      "title": "文档只改一点，RAG 却重算一大片",
+      "fm_keys": [
+        "author",
+        "coverImage",
+        "created_at",
+        "moc",
+        "related",
+        "source",
+        "source_author",
+        "summary",
+        "tags",
+        "title",
+        "written_style"
+      ]
+    },
+    {
+      "path": "raw/arxiv-2610-31019/chunk-recomputation-2610-31019.md",
+      "basename": "chunk-recomputation-2610-31019",
+      "type": "source",
+      "has_fm": true,
+      "has_tags": true,
+      "title": "Chunk Recomputation under Real Document Revisions",
+      "fm_keys": [
+        "arxiv_id",
+        "captured_at",
+        "source",
+        "source_author",
+        "submitted_at",
+        "tags",
+        "title"
+      ]
+    }
+  ],
+  "new_unclassified": [],
+  "existing_unclassified_count": 123,
+  "existing_unclassified_scope": "all under site/",
+  "existing_unresolved_wikilink": {
+    "file": "reports/x-hot-ai-agent-engineering/2026-07-12.md",
+    "target": "wechat-drafts/2026-06-18-skill-self-improvement-loop"
+  },
+  "new_unresolved_links": 0
+}

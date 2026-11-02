@@ -1,0 +1,20 @@
+{
+  "path": "post-to-wechat/2026-11-01/dsh-superagent-architecture/research/revisions/2026-11-01-progressive/before/article-anti-ai.md",
+  "title": "让 Agent 接住团队任务：拆解 dsh-superagent 的运行架构",
+  "chinese_chars_excluding_code": 5626,
+  "paragraph_count": 103,
+  "heading_count_h2_to_h4": 9,
+  "link_count": 22,
+  "image_count": 3,
+  "code_block_count": 2,
+  "cta_keyword_hits": [
+    "回复"
+  ],
+  "ai_smell_hits": [
+    "核心",
+    "这件事"
+  ],
+  "warnings": [
+    "CTA/follow-conversion signals are weak."
+  ]
+}

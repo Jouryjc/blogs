@@ -1,0 +1,37 @@
+{
+  "viewport": 390,
+  "scrollWidth": 390,
+  "images": [
+    {
+      "path": "imgs/system-architecture.png",
+      "loaded": true,
+      "width": 2880,
+      "height": 4400
+    },
+    {
+      "path": "imgs/architecture.png",
+      "loaded": true,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "imgs/followup.png",
+      "loaded": true,
+      "width": 1536,
+      "height": 1024
+    }
+  ],
+  "headings": [
+    "先看整体：DSH 提供运行能力，Superagent 管理团队工作",
+    "从 Runtime 的装配代码看总架构",
+    "一条消息进来，先分清“讨论”和“工作”",
+    "能不能接单，先过准入规则，再理解请求",
+    "后续讨论直接找到执行器，主会话不用重复接单",
+    "执行器怎样工作，任务又在什么时候结束",
+    "服务重启后，从已保存的任务事实接着做",
+    "提示词和面板，也围绕“什么时候需要人”设计",
+    "带着这六个问题读，你会更快抓住架构"
+  ],
+  "placeholders": false,
+  "diagramReading": "总图需点击放大查看细标签；正文按层解释，保留局部图供手机阅读"
+}

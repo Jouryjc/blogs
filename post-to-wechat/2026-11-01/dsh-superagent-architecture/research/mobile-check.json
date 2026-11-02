@@ -1,0 +1,39 @@
+{
+  "viewport": 390,
+  "scrollWidth": 390,
+  "overflow": false,
+  "images": [
+    {
+      "src": "imgs/architecture.png",
+      "complete": true,
+      "naturalWidth": 1536,
+      "width": 326
+    },
+    {
+      "src": "imgs/followup.png",
+      "complete": true,
+      "naturalWidth": 1536,
+      "width": 326
+    }
+  ],
+  "placeholders": false,
+  "h2": 8,
+  "code": [
+    {
+      "width": 326,
+      "scrollWidth": 326
+    },
+    {
+      "width": 326,
+      "scrollWidth": 326
+    }
+  ],
+  "listNumbering": [
+    "1.",
+    "2.",
+    "3.",
+    "4.",
+    "5.",
+    "6."
+  ]
+}

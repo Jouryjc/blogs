@@ -1,0 +1,26 @@
+{
+  "title": "文档只改一点，RAG 却重算一大片",
+  "author": "蒸馏小余",
+  "summary": "文档改了多少，和向量需要重算多少，是两件事。用真实修订看清分块边界、缓存命中与更新成本，再决定递归分块和 CDC 怎么选。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-fczDyu/temp-article.html",
+  "contentImages": [
+    {
+      "alt": "原论文图1：中文文档按编辑规模分组的平均重算比例",
+      "originalPath": "imgs/figure-1.png",
+      "placeholder": "WECHATIMGPH_1",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-24/rag-chunk-update-cost/imgs/figure-1.png"
+    },
+    {
+      "alt": "原论文图2：英文文档按编辑规模分组的平均重算比例",
+      "originalPath": "imgs/figure-2.png",
+      "placeholder": "WECHATIMGPH_2",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-24/rag-chunk-update-cost/imgs/figure-2.png"
+    },
+    {
+      "alt": "原论文图3：插入位置对重算比例的影响",
+      "originalPath": "imgs/figure-3.png",
+      "placeholder": "WECHATIMGPH_3",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-10-24/rag-chunk-update-cost/imgs/figure-3.png"
+    }
+  ]
+}

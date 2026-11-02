@@ -1,0 +1,21 @@
+{
+  "path": "post-to-wechat/2026-11-01/dsh-superagent-architecture/article-original.md",
+  "title": "让 Agent 接住团队任务：拆解 dsh-superagent 的运行架构",
+  "chinese_chars_excluding_code": 4373,
+  "paragraph_count": 89,
+  "heading_count_h2_to_h4": 8,
+  "link_count": 10,
+  "image_count": 2,
+  "code_block_count": 1,
+  "cta_keyword_hits": [
+    "回复"
+  ],
+  "ai_smell_hits": [
+    "核心",
+    "真正",
+    "这件事"
+  ],
+  "warnings": [
+    "CTA/follow-conversion signals are weak."
+  ]
+}

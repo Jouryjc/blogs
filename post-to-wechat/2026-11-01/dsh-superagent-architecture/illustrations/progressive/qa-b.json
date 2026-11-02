@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-01",
+  "sourceCommit": "6337fc823ce20251c8de8085948165c81aaa701e",
+  "method": "fireworks-tech-graph Python-list SVG + rsvg base; one codex-image-gen native edit per image",
+  "allNativeCandidatesAccepted": true,
+  "figures": {
+    "followup": {
+      "path": "final-followup.png",
+      "dimensions": [
+        1351,
+        1164
+      ],
+      "editableSource": "base-followup.svg",
+      "nativeResult": "generation-followup.json",
+      "nativeEditAttempts": 1,
+      "visualSemantics": "passed: labels, node grouping, arrow count and direction preserved",
+      "sha256": "9e0bfa99a8dce09dc9c433555963c141aa6c03dbc2fdbfbab8308e56dda84679",
+      "mobileWidth": 326,
+      "majorLabelsReadableWithoutZoom": true,
+      "check": "Four nodes and in-scope/out-of-scope fork preserved; all-owner handback condition retained."
+    },
+    "execution": {
+      "path": "final-execution.png",
+      "dimensions": [
+        1351,
+        1164
+      ],
+      "editableSource": "base-execution.svg",
+      "nativeResult": "generation-execution.json",
+      "nativeEditAttempts": 1,
+      "visualSemantics": "passed: labels, node grouping, arrow count and direction preserved",
+      "sha256": "6fba71de7c26d28e2fdb4e6fd3391758a4169900f4dc4fce9ac4416fa66aaba0",
+      "mobileWidth": 326,
+      "majorLabelsReadableWithoutZoom": true,
+      "check": "PR-following example only; ready is a report; task persists for review/follow-up; end still conditional."
+    },
+    "durability": {
+      "path": "final-durability.png",
+      "dimensions": [
+        1330,
+        1182
+      ],
+      "editableSource": "base-durability.svg",
+      "nativeResult": "generation-durability.json",
+      "nativeEditAttempts": 1,
+      "visualSemantics": "passed: labels, node grouping, arrow count and direction preserved",
+      "sha256": "d71225fe71160fe46f841044cd21eeb928d0b92b1c5ea48cf3f083ead052a818",
+      "mobileWidth": 326,
+      "majorLabelsReadableWithoutZoom": true,
+      "check": "State and pending action inside one transaction; external execution after commit; worker and Outbox outputs separated; restart read arrow preserved."
+    }
+  },
+  "limits": [
+    "Native outputs are below requested 1440px preference, actual dimensions reported; no upscaling disguised as native resolution.",
+    "Editable SVG is the semantic base; raster hand-drawn styling is not falsely described as a vector trace.",
+    "No actual DSH deployment or source tests rerun for this image-only task."
+  ]
+}

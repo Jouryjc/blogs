@@ -1,0 +1,37 @@
+{
+  "verifiedAt": "2026-10-31T07:11:23.102Z",
+  "media_id": "[REDACTED_MEDIA_ID]",
+  "articleCount": 1,
+  "title": "Agent 查到一堆事实，接下来怎么形成判断",
+  "author": "蒸馏小余",
+  "digest": "事实都查到了，回答仍然散。用一组订单记录拆开事实签名、跨记录分组和模型归纳，看懂 Agent 怎样积累有证据的判断。",
+  "imageCount": 1,
+  "thumb_media_id": "[REDACTED_MEDIA_ID]",
+  "checks": {
+    "title": true,
+    "author": true,
+    "digest": true,
+    "imageCount": true,
+    "cover": true,
+    "noPlaceholders": true,
+    "allHeadings": true,
+    "contentChecks": true,
+    "classicBlue": true,
+    "noLegacyPurple": true
+  },
+  "assetChecks": [
+    {
+      "kind": "figure-1",
+      "url": "https://mmbiz.qpic.cn/mmbiz_jpg/ZeKURSu9o9qQaWWKfibhEwTPu7ib6CODIh1icOlxgUsGdU5iaweVocp2kydSvfaoQw90icGiayyFOhLd8l5uGzxS6Mw43VjbzeVPTZBYGibNEicvdac/640?from=appmsg",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "kind": "cover",
+      "url": "http://mmbiz.qpic.cn/sz_mmbiz_jpg/ZeKURSu9o9rfYSruJhH6b3icqeqj3ojxic0AwpLzBQkL3dI6Bd7LesODYBrGTicbUq57tibJqPzHV55ib8VfyTBG87Mic4wNd51GP8mzxHgFUIBs0/0?wx_fmt=jpeg",
+      "httpStatus": "200",
+      "ok": true
+    }
+  ],
+  "success": true
+}
