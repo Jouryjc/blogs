@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1040" viewBox="0 0 960 1040">
+<style>text{font-family:"PingFang SC","Arial",sans-serif;fill:#14283e} .t{font-size:44px;font-weight:700}.h{font-size:34px;font-weight:650}.b{font-size:29px}.s{font-size:26px}</style>
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z" fill="#274761"/></marker></defs>
+<rect width="960" height="1040" fill="#faf4e8"/>
+<text x="480" y="65" class="t" text-anchor="middle">一次问题怎样变成 SQL</text>
+<text x="480" y="111" class="s" text-anchor="middle">主路径示意 · 修复次数有限</text>
+<rect x="165" y="150" width="650" height="115" rx="24" fill="#dceaf4" stroke="#274761" stroke-width="3"/>
+<text x="490" y="195" class="h" text-anchor="middle">① 实体检索</text>
+<text x="490" y="240" class="s" text-anchor="middle">把问题里的概念定位到属性</text>
+<path d="M490 265L490 287" fill="none" stroke="#274761" stroke-width="4" marker-end="url(#a)"/>
+<rect x="165" y="295" width="650" height="115" rx="24" fill="#def0e3" stroke="#274761" stroke-width="3"/>
+<text x="490" y="340" class="h" text-anchor="middle">② 准备候选与路径</text>
+<text x="490" y="385" class="s" text-anchor="middle">补齐相关表、连接列与 SQL 定义</text>
+<path d="M490 410L490 432" fill="none" stroke="#274761" stroke-width="4" marker-end="url(#a)"/>
+<rect x="165" y="440" width="650" height="115" rx="24" fill="#f7edbe" stroke="#274761" stroke-width="3"/>
+<text x="490" y="485" class="h" text-anchor="middle">③ LLM 生成 SQL</text>
+<text x="490" y="530" class="s" text-anchor="middle">结合业务含义与物理 Schema</text>
+<path d="M490 555L490 577" fill="none" stroke="#274761" stroke-width="4" marker-end="url(#a)"/>
+<rect x="165" y="585" width="650" height="115" rx="24" fill="#f8e1d7" stroke="#274761" stroke-width="3"/>
+<text x="490" y="630" class="h" text-anchor="middle">④ 静态检查与执行</text>
+<text x="490" y="675" class="s" text-anchor="middle">发现问题后，按限额修复</text>
+<path d="M490 700L490 722" fill="none" stroke="#274761" stroke-width="4" marker-end="url(#a)"/>
+<rect x="165" y="730" width="650" height="115" rx="24" fill="#e9e1f2" stroke="#274761" stroke-width="3"/>
+<text x="490" y="775" class="h" text-anchor="middle">⑤ 返回答案与 SQL</text>
+<text x="490" y="820" class="s" text-anchor="middle">保留可检查的查询依据</text>
+<path d="M165 635L100 635L100 497L165 497" fill="none" stroke="#274761" stroke-width="4" marker-end="url(#a)" stroke-dasharray="10 7"/>
+<text x="102" y="571" class="s" text-anchor="middle">修</text>
+<text x="102" y="605" class="s" text-anchor="middle">复</text>
+<rect x="60" y="900" width="840" height="90" rx="24" fill="#eee6d8" stroke="#274761" stroke-width="3"/>
+<text x="480" y="938" class="b" text-anchor="middle">查询前数据库预探测：可选，默认关闭</text>
+<text x="480" y="975" class="s" text-anchor="middle">虚线为有限修复；检查不等于结果保证</text>
+</svg>

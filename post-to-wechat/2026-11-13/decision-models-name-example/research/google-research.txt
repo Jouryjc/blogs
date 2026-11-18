@@ -1,0 +1,65 @@
+# Google Gemini Decisions API 研究备忘
+
+核验日期：2026-11-13（Asia/Singapore）。只使用官方一手资料；没有调用收费模型 API，没有测量性能。
+
+## 已核实身份与来源
+
+1. 2026-11-11 发布公告：<https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/> 。官方名称是 **Gemini Decisions API**（Decisions 复数），底层模型 **Gemini Decision 1**，model ID `gemini-decision-1`。
+2. API 指南：<https://aistudio.google.com/docs/decisions-api>。
+3. 模型页：<https://aistudio.google.com/docs/models/gemini-decision-1>。
+4. 定价：<https://aistudio.google.com/docs/pricing#gemini-decision>。
+5. 与 Jev confidence 比较：<https://docs.typesafe.ai/confidence>。
+
+Google 文档通过浏览工具偶尔打不开模型页，系统 curl 成功获取完整原文。保存快照如下：
+
+- `raw/decision-models-2026-11-13/snapshots/google-decisions-announcement.html`
+- `raw/decision-models-2026-11-13/snapshots/google-decisions-api.txt`
+- `raw/decision-models-2026-11-13/snapshots/google-decision-1-model.txt`
+- `raw/decision-models-2026-11-13/snapshots/google-pricing.txt`
+
+## 背景与机制（可用于正文的准确边界）
+
+- 面向固定候选集上的判断：模型路由、工具选择、政策检查、上下文质量评估等。API 直接返回类型明确的数值和选项，避免应用先等待长文本再解析。
+- Gemini Decision 1 官方称单次 prefill/forward pass 给候选打分，不做逐 token 文本解码；这不是把普通聊天 API 的最大输出长度设置成 1。
+- 输入可以组合文本、图像、音频、视频、PDF。共享输入与每道问题一并处理；各题互相不可见，因此同一请求的 B 题不能读取 A 题答案。依赖可拆成第二请求，或明确假设先并行问，再由代码决定采用哪一支。
+- 上限：共享输入和全部问题合计 262,144 tokens；1–1,000 题；Choice 为 2–255 项；Score 为 2–255 级（通常建议 2–10 级）。不要把最大窗口和最高吞吐/最小延迟拼接成同一个保证。
+- 现有官方资料可解释推理路径；未发现可据以断言参数规模、完整训练配方或与 Jev 共用训练方法的证据。不能把 Jev 的 RLCD 说成 Google 也使用。
+
+## 三种题型
+
+- `noul`：yes 概率，范围 0.01–0.99，Google 另返回 confidence = max(p, 1-p)。0.5 是两种答案难分，不是程度中等。
+- `choice`：固定选项概率归一化到 1，返回最可能选项。候选都不合适也仍要分配概率，所以需要 catch-all/其他/信息不足，以及可选 scope 检查。
+- `score`：有序刻度，返回级别索引（0 开始）的概率加权平均；不是“随机写一个 0–100 分”。例如级别分值若要表示 1、10、100，不能直接误当为线性的索引平均。
+- Google confidence 是最大结果概率（Score 对应概率最高级别，并非期望分数本身正确的概率）。Jev Choice/Score confidence 是分布集中度，Jev Noul 不带独立 confidence。两家同名字段不能直接迁移阈值。
+
+## 定价与性能表述
+
+- 2026-11-13 官方定价为所有输入模态每百万 tokens 0.10 美元；零生成输出 tokens。共享 input 在每次请求中计费一次，每道题的 instructions、criteria 和格式本身仍占输入 tokens。
+- 当前不支持 Context caching / Batch API；多题同请求 ≠ 独立请求输入免费复用。
+- 公告的 150–250 ms 是 Google 报告的端到端延迟；50–100 ms 是模型计算中位时长。相关描述限定多模态输入、上下文最高 16K、从 1 到 100 题近乎不增加时延。不可把它写成任何地区、256K 输入、1,000 题都只需要 150 ms。
+- 公告称基准中校准更好、比 Gemini 3.5 Flash-Lite 便宜近 5 倍，这属于厂商评测，未复现。文章不必使用排行榜式比较。
+
+## 接入片段（按已核实当前契约；仅代码核对，未实调）
+
+```python
+from google import genai
+
+client = genai.Client(http_options={"api_version": "v1beta"})
+result = client.decisions.create(
+    model="gemini-decision-1",
+    input=state_text,
+    questions=questions,
+)
+answer = result.answers["your_question_id"]
+# Choice: answer.choice, answer.probabilities, answer.confidence
+```
+
+指南要求 SDK 3.2+，环境变量密钥按 Gemini SDK 标准管理。REST 为 `POST https://generativelanguage.googleapis.com/v1beta/decisions`，认证头 `x-goog-api-key`。JSON 对象作为应用 state 时，可先自行 `json.dumps(..., ensure_ascii=False)` 变成输入文本；输入字段实际契约 string | Content | Content[]，不要直接照搬 Jev 的任意 state 对象接口。
+
+## 适用文章的工程判断（编辑建议，不是厂商实测）
+
+“名字判断性别”单次只有一道二分类题，主要展示选择/不确定性；无法充分证明批量共享输入、多维并行与程序组合能力。若做教学，用虚构名字判断命名风格联想，并把“人物真实性别”字段保持未知。真实产品应优先使用本人提供信息或中性称呼。
+
+真正体现决策模型能力的结构：确定产品动作 → 清晰定义候选含义 → 供给相关证据 → 输出候选概率 → 代码按经验证的阈值选择自动/保留未知/请求补充。模型接口类型正确不等于标签正确；置信度高不能修复问题定义错误。
+
+测试建议：对比规则/词典、普通生成模型和决策模型；给相同任务定义和候选；测自动覆盖率、自动接受部分错误率、校准、p95 延迟和每个正确处理样本总成本；延迟包括网络及回退，成本包括审核。展示数字时注明模拟或厂商报告，不制造实测。

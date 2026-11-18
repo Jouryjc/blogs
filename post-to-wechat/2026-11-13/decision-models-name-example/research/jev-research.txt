@@ -1,0 +1,87 @@
+# Jev 官方研究笔记（2026-11-13）
+
+原始文档共 13 个快照已存入 `raw/decision-models-2026-11-13/snapshots/jev-*.txt`。URL 与 SHA-256 清单：`/tmp/jev-snapshot-manifest.json`。示例代码 `/tmp/jev-name-style-demo.py` 已通过 `python3 -m py_compile`，未调用远程模型，未验证中文姓名任务准确率。
+
+## 可以直接用于文章的事实
+
+1. **Jev 是 TypeSafe 的模型；System One 是它为这类模型使用的名称。** 输入是自然语言或结构化 `state`，输出是有类型的判断及概率。它不写长回答、不产出代码、不生成推理解释。如今也支持图像，不要将它绝对描述成“只能处理文本”。名字借用了 Kahneman 普及的 System 1 / System 2 类比，应把它写成产品类比，不是神经科学证明。
+   - https://docs.typesafe.ai/concepts/system-one.md
+2. **官方公开的训练路线叫 RLCD（reinforcement learning for calibrated decisions，面向校准决策的强化学习）。** 官方将其与用于偏好回答的 RLHF、用于可验证任务的 RLVR 对比。可以写“TypeSafe 称其训练目标是输出决策与经过校准的概率”，避免将其官方宣传写成独立实测结论。
+   - https://docs.typesafe.ai/introduction/machine-learning-primer.md
+3. **校准是群体统计性质。** 若在目标分布上校准良好，大量被赋予约 0.8 的事件应约有 80% 成立。单个 0.8 不是“这个人有 80% 的性别”，也不是“本业务实测准确率 80%”。名字用字联想与人的性别必须区分；改变标签定义、输入人群、年代/地区、模型版本都应重新验收。
+   - https://docs.typesafe.ai/confidence.md
+   - https://docs.typesafe.ai/introduction/machine-learning-primer.md
+4. **当前模型为 `jev-1.14.0`，文档写上线于 2026-10-14。** `jev-latest` 目前指向该版本；别名会移动。已按某版本调阈值，应固定模型 ID，并记录响应 `model`。无需在文章堆价格和极短延迟宣传；本文没有性能实测。
+   - https://docs.typesafe.ai/models.md
+5. **端点 `POST https://api.typesafe.ai/v1/systemone`。** 请求是 `model + state + questions`；questions 是由自定义 ID 到题目对象的映射。`instructions` 写判断，`criteria` 定义选项。题目 ID 不送给模型，只用于程序取回答，所以不能把业务含义仅写在 ID 中。
+   - https://docs.typesafe.ai/api/system-one.md
+   - https://docs.typesafe.ai/primitives/choice.md
+6. **Python SDK 当前 `pip install typesafe-sdk`，导入 `from typesafe_sdk import Choice, Noul, Score, TypeSafeClient`。** 密钥环境变量为 `TYPESAFE_API_KEY`。同步方法 `client.system_one(...)`；结果可通过 `response.choices["id"]`、`response.nouls["id"]` 或 `response.answers["id"]` 读取。
+   - https://docs.typesafe.ai/sdk/python.md
+
+## 原理讲到哪一层有证据
+
+可以解释：预训练模型的语义理解能力 → 以决策与概率为目标的 RLCD 后训练 → 开发者明确输入状态和封闭答案空间 → 返回选项分布 → 程序按错误代价和评测结果处理。这是公开文档支持的接口与目标层说明。
+
+**所读官方文档没有披露足以复现的底层网络结构、参数量、训练数据配方、损失函数细节与完整 RLCD 训练算法。** 不要凭“只做选择”编出“彻底去掉解码器”“一个线性分类头”“一次前向传播严格 O(1)”“直接拿第一个 token logits”等。没有证据说 Google Decisions 与 Jev 共用训练算法或底层架构。
+
+“更快”的可解释方向是无需面向用户生成长答案，并能把同状态下多个问题在一个请求内并行评估。具体端到端收益仍受输入、问题数、网络、重试和限流影响；本任务未测。
+
+## 三种判断接口（文字文章聚焦这三种即可）
+
+- **Choice：选一个。** `choice` 是最大概率选项；`probabilities` 是所有选项分布，和为 1；另有 `confidence`。适合互斥类别、路由。不能把“一次 Choice”当成多标签判断。
+  https://docs.typesafe.ai/primitives/choice.md
+- **Noul：判断一个命题成立的概率。** `noul` 在 0—1；近 0.5 是 yes/no 不确定，并不是“程度中等”。没有额外 confidence。多标签场景可为每个标签各问一个 Noul。
+  https://docs.typesafe.ai/primitives/noul.md
+- **Score：在有序、具体定义的等级间评分。** 返回有序等级的概率分布与概率加权位置。适合程度，而非身份的概率；不要用它强行定义“性别强度”。
+  https://docs.typesafe.ai/primitives/score.md
+
+当前还有定位图像区域的 Box（1.14 新增）。一行说明即可，无须把基础文章扩为 API 手册。
+
+## Jev 的 confidence 与 Google 的字段不能混用
+
+Choice 的精确公式（n 个选项）为：
+
+`confidence = (max_probability - 1/n) / (1 - 1/n)`
+
+三选一 `p_max=0.8` 时，confidence 为 0.7；二选一 `p_max=0.8` 时，confidence 为 0.6。固定 n 时 confidence 是 p_max 的确定转换，同时要求两个都高不是两份独立证据。公式只用最高概率，(0.6, 0.3, 0.1) 与 (0.6, 0.2, 0.2) 的 confidence 同为 0.4；若关心第二名，检查完整分布或 top-two margin/ratio。
+
+可向读者说：“Jev 的 confidence 是做过归一化的‘领先程度’；真正要按错判风险设阈值，先看你要采用的那个选项的 probability。”这也仍然要求目标域校准。
+
+Score 的 confidence 还考虑概率距离最可能等级的远近，不能套用 Choice 公式。Noul 只有 yes 概率，没有该字段。
+
+来源：https://docs.typesafe.ai/confidence.md
+
+## 最值得文章强调的设计细节
+
+**封闭选项会逼选，哪怕高置信也可能答非所问。** 官方 companion-noul 案例：商家有桌子、椅子、显示器支架，用户问别家台灯，Choice 仍能以 0.96 选择桌子；另问“是否关于本店任何产品”的 Noul 仅 0.02。因此不能只靠 max(p) 阈值过滤所有越界输入。
+
+官方提供的方案是：在同一请求另问适用性/候选集覆盖的 Noul，代码先检查适用性，再用 Choice。有 `other` 选项也有帮助，但官方说其在不少任务中不如清晰的 companion Noul；不要把这一经验上升为普适定理。
+
+来源：https://docs.typesafe.ai/patterns/companion-noul.md
+
+**并行不是相互验证。** 所有问题看相同 state，彼此看不到对方答案。将“名字是否可识别”和“名字用字联想分类”一起发，代码再组合。若第二个问题必须先用第一个答案检索数据/构造新候选，则确实需要下一次调用。多个答案来自同一模型/证据，可高度相关；不得无理由相乘成联合概率。
+
+来源：https://docs.typesafe.ai/primitives.md
+来源：https://docs.typesafe.ai/concepts/how-to-build-with-system-one.md
+
+## 对中文名字案例的建议
+
+文章先诚实回答原问题：姓名通常只能提供命名习惯的统计线索，不能验证现实人物的真实性别。故教程用明确虚构的姓名，任务定义为“用字的传统命名联想”，而生产系统若需称呼/性别，应优先使用本人提供的信息，缺少时保留未知。模型不应写回一个真实用户的性别字段。
+
+这并不妨碍讲决策模型能力。把教学任务分成：
+
+1. 程序检查空值、异常格式，保留完整原始字符；别把拼音首字母无损还原成汉字。
+2. 一次 Jev 请求内问：是否适合中文命名风格分析（Noul）；属于男性化用字联想、女性化用字联想、中性/混合、信息不足中的哪项（Choice）。
+3. 从分布读不确定性，程序允许 `abstain`。如需要实际用户的称呼，直接选择中性问候而非继续猜。
+4. 评估“用字风格”的标注数据，不能把实际人的自报性别偷换成命名风格真值。灰区可以允许标注分歧。想评估自报性别与命名统计关联，应另定义独立研究、数据授权和适用范围，不能宣称本玩具例子证明有效。
+5. 用独立测试集同时看覆盖率、接受样本错误率、弃答率、校准、不同输入类型；同名跨集合会造成泄漏，训练/调参/测试应按姓名或实体分组隔离。
+6. 0.9 仅演示代码分支，不叫“90% 准确”；最佳阈值取决于犯错损失。无实际模型调用，不可给几个名字编出“Jev 真实返回”。
+
+示例已保存为 `/tmp/jev-name-style-demo.py`。只静态编译，没有读取 API key 或发远程推理。
+
+## 可用的官方实证（如果正文需要一条）
+
+官方 2026-11-03 cookbook 使用 jev-1.14.0，在 60 份 SEC 年报中分类为 75 个行业大组：confidence≥0.9 的 28 份，官方报告正确率 93%；其余 32 份，细分类正确率 50%，上退一层大类后 78%。这是“低置信返回更粗粒度结果”的小样本官方演示，不是本任务复现，不是中文名字能力。本文可省略数据以免偏离主线；如使用必须带样本量、官方归属和边界。
+
+https://docs.typesafe.ai/cookbooks/classification_using_confidence.md

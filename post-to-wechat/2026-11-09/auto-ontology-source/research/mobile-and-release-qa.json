@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-09",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "documentScrollWidth": 390,
+  "imagesLoaded": 3,
+  "imageCount": 3,
+  "coverSize": [
+    2350,
+    1000
+  ],
+  "coverCenterSquare": "visually verified",
+  "bodyFigures": "source-grounded SVG/PNG then native beautification; inspected originals and 390px page",
+  "previewScreenshots": [
+    "mobile-first-screen.png",
+    "mobile-overview.png",
+    "mobile-mapping.png",
+    "mobile-query.png"
+  ],
+  "renderFix": "inline code wraps long source paths; no horizontal overflow",
+  "sourceCommit": "c447003f72a822301e927196a4ecb5b597c308d5",
+  "executedUpstreamService": false,
+  "newPackageUnclassified": 0,
+  "existingUnresolvedWikilinks": 1,
+  "existingBrokenLink": "reports/x-hot-ai-agent-engineering/2026-07-12.md -> wechat-drafts/2026-06-18-skill-self-improvement-loop"
+}

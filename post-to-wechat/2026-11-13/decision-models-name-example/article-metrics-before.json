@@ -1,0 +1,15 @@
+{
+  "path": "post-to-wechat/2026-11-13/decision-models-name-example/article-draft.md",
+  "title": "让 AI 做小判断：从中文姓名看懂 Jev 和谷歌决策 API",
+  "chinese_chars_excluding_code": 3901,
+  "paragraph_count": 71,
+  "heading_count_h2_to_h4": 8,
+  "link_count": 16,
+  "image_count": 3,
+  "code_block_count": 4,
+  "cta_keyword_hits": [],
+  "ai_smell_hits": [],
+  "warnings": [
+    "CTA/follow-conversion signals are weak."
+  ]
+}

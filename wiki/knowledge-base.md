@@ -11,6 +11,8 @@ tags:
 
 ## 文章
 
+- [[auto-ontology-source|Agent 查数总对不上？给数据库补一层业务地图]] · 2026-11-09 · [[auto-ontology-c447003-source|固定提交源码证据]]
+
 - [[agent-memory-evidence-groups|Agent 查到一堆事实，接下来怎么形成判断]] · 2026-10-31 · 重写版：事实签名、记录分组与模型归纳
 
 - [[agent-memory-observations|Agent 记得住却连不起来，给记忆补一层关联摘要]] · 2026-10-29 · Observations 精华解读与验收清单〔旧版〕

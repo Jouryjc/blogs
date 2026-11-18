@@ -11,6 +11,12 @@ Agent 与 AI 产品的设计方法与取舍:Claude Code 这类工具背后的设
 
 ## 文章
 
+- [[decision-models-name-example|让 AI 做小判断：从中文姓名看懂 Jev 和谷歌决策 API]] · 2026-11-13 · [[decision-models-official-source|官方资料核查]]
+
+- [[evals-judge-evidence|AI 测试分数涨了，先确认评分器有没有判对]] · 2026-11-09 · [[sermakarevich-2106453816757354947|Sergii：Evals 原文]]
+
+- [[auto-ontology-source|Agent 查数总对不上？给数据库补一层业务地图]] · 2026-11-09 · [[auto-ontology-c447003-source|固定提交源码证据]]
+
 - [[dsh-superagent-architecture|让 Agent 接住团队任务：拆解 dsh-superagent 的运行架构]] · 2026-11-01 · [[dsh-superagent-source|官方源码快照]]
 
 - [[oo-harness|Agent 总在同类任务上翻车？把执行策略分开改]] · 2026-10-22 · [[oo-harness-source|论文原文]]
@@ -52,6 +58,8 @@ Agent 与 AI 产品的设计方法与取舍:Claude Code 这类工具背后的设
 - [[multi-agent-team|多 Agent 为什么越跑越乱?从分工、交接到评审讲清楚]] · 见 [[agent-runtime]]
 
 ## 原始素材
+
+- [[decision-models-official-source|Jev 与 Gemini Decisions API：官方资料核查（2026-11-13）]]
 
 - [[harness2-source|Harness²：递归改进 Agent 运行配置（官方仓库）]]
 

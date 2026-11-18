@@ -1,0 +1,97 @@
+# Auto-Ontology：编译与关系推断源码证据
+
+分析日期：2026-11-09。源码快照：`NVIDIA/auto-ontology@c447003f72a822301e927196a4ecb5b597c308d5`。工作副本 `/tmp/auto-ontology-20261109`。以下均为静态阅读，未启动数据库、未调用模型、未运行基准；教学例另行标注。
+
+## 先纠正题目方向
+
+该仓库当前的主要输入是**关系数据库的元数据与有限数据样本**，输出是供 NL-to-SQL / Agent 使用的业务语义层。不是把任意文档抽成实体并聚类成类型的通用知识图谱工具。README 的 Generate → Certify → Answer 是导航；实际 Generate 主链路如下。
+
+## 全局调用链与职责
+
+1. `auto_ontology/ingestion_service/__main__.py:51-93`：FastAPI lifespan 检查 catalog schema 版本，启动 `DataScheduler`；`SemanticScheduler(depends_on=data_scheduler)` 只在设置开启时启动，首次运行等待 ingestion 第一轮结束。两条后台工作独立，并非每个聊天请求都重做本体。
+2. `auto_ontology/catalog/extract.py:80-118`：connector 读取 tables、columns、views、queries、PK、FK；应用表过滤，检查列覆盖完整性，再标准化为 metadata dictionary。
+3. `auto_ontology/catalog/ingest.py:28-56`：`extract_tabular_db_data` → `populate_tabular_data` → 返回 tables/columns DataFrame。
+4. `auto_ontology/ingestion_service/ingest.py:82-164`：`run_ingest` 先写 catalog；按配置检测 PII；构造 catalog embedding rows，分块请求 embedding，并到达一块写一块至 pgvector。第一次确有 embedding 结果才 reset 对应 data VDB，避免坏模型配置直接清空上一轮结果。但这不是整体事务/全量恢复保证。
+5. `auto_ontology/semantic/compile.py:33-105`：编译入口 `run_semantic_compilation` → `compile_semantic_layer` → `resolve_semantic_fks` → `suggest_sql_attributes` → `build_bridge_tables_sql_attributes`。LLM 调用并发上限默认 6（环境可调），并非不可变产品保证。
+6. `auto_ontology/semantic/pipeline.py:126-239`：找尚无 Term 的表，按数据库/schema/table 的规范顺序排序，3 个 worker 并行提取；提交顺序单独串行化。昂贵模型工作并行，同名 Term 归属由固定提交顺序决定。只处理无 Term 的表，不能写成每轮全量重新发现所有定义。
+
+## 语义层的最小对象：含义、映射、关系、可复用计算
+
+- `Term`：业务对象名和描述，例如 Customer / Invoice Line；默认强烈偏好一表一 Term，真正 junction 才考虑第二个；不从此路径生成 IS_A / PART_OF / ROLE 分类树。`semantic/term_extractor.py:33-51`。
+- `ColumnAttribute`：一个真实非 FK 列对应一个属性候选，保留 source_column 和 datatype。模型可给易读名字，不能凭空扩大可用列集合。`semantic/deterministic.py:218-278`。
+- `SqlAttribute`：有名称和描述的 SQL 片段/SELECT，用于可复用计算、过滤或 join pattern，不等同于一条物理列。`server/sql_attributes/service.py:214-295` 创建时做 SQL/schema 解析验证，持久化关联，再 embedding；这一步不自动把它认证成正确业务口径。
+- `SEMANTIC_FK`：从某真实列指向目标 ColumnAttribute；该属性又对应目标真实列，因此能把语义对象连回真实 JOIN 键。`dal/attributes.py:529-553`。
+- 这些“图”关系存在 PostgreSQL 的实体表和关联表中，不要求另设 Neo4j。`dal/attributes.py` 和 `dal/terms.py` 的 SQLAlchemy 读写可直接证实；semantic VDB 由 `PostgresVDB` 实现，见 `semantic/embed.py:13-18,37-84`。
+
+## 每张表怎样生成语义定义
+
+`semantic/visit_enter.py:753-911` 是单表主线：
+
+1. 从 live connector 做 column profiling（没有 connector 或失败时可继续，但证据减少）。
+2. `suggest_potential_foreign_keys` 结合已声明 FK 和模型候选识别关系列。
+3. 把 FK 列排除后为其他列建立 `ColumnAttributeSpec`。
+4. `extract_term` 让模型命名 Term、给属性显示名并分派列。
+5. 确定性清洗后，写 Term 与列属性映射，最后 embedding。
+
+模型输出的约束是关键：`term_extractor.py:134-200` 丢弃不存在的 source_column、重复分派与不合法名称；未分派列补入第一个 Term；没有有效 Term 时用表名回退（`:109-131`）。同义词只要求从描述里明确写出的别名提取，不允许自由猜测（`:66-78,203-217`）。这些限制缩小了幻觉空间，但不能验证描述或命名的业务正确性。
+
+### 采样可解释到什么程度
+
+`visit_enter.py:52-74,406-528`：实际运行 `SELECT * ... LIMIT 1000`，对非空样本计算是否全部不同和常见值。不是随机抽样，更不是全表唯一性证明。常见值默认取 5 个；部分低基数文本列额外做 DISTINCT 探测，设置可关闭 DISTINCT，基础 1000 行采样仍执行。日期/uuid 和长值的持久化还有过滤，不应宣传“完整记录所有数据值”。
+
+教学例（未运行）：列名 `status` 只告诉模型这是状态；采样看到 `paid / refunded / cancelled` 才能补充具体语义。若前 1000 行全是 `paid`，仍可能漏掉后面的罕见状态；代码额外 DISTINCT 探测正是在补这一类缺口。
+
+## JOIN 候选怎样找，怎样检验
+
+### 第一段：先判断哪些列可能引用别的实体
+
+`semantic/fk_suggester.py:117-230`：已声明 PK/FK 和被其他 FK 指向的列不作为普通候选；LLM 看列名、类型、描述、样本、样本唯一性。返回值只保留输入候选里的真列名。另有 non-unique UUID 的补充启发式。这是候选判断，不是引用完整性约束。
+
+### 第二段：为关系列找目标
+
+`semantic/semantic_fk.py:158-283`：先找没有 ColumnAttribute、也没有 SEMANTIC_FK 的真实列（DAL 查询 `dal/attributes.py:447-517`）。有已声明 FK 且目标存在 ColumnAttribute 时直接连接；同表自引用在这条 semantic-FK 路径中被跳过。
+
+无可用显式映射时，`semantic_fk.py:466-528` 的**实际代码**为：
+
+- 以列名 + 描述 + 样本检索 top 3；再仅以列名检索 top 3；合并去重，最多 6 个候选。
+- 过滤同一个 database、`ColumnAttribute`、`is_unique=True`；排除源表自身。这里的 uniqueness 来自样本，不是全表证明。
+- 让 LLM 在已给 ID 里选择或弃权。未知 ID 会被拒绝（`:655-710`）。
+- **只有 LLM 弃权时**才执行样本 SQL 兜底；仅探测与源列同名的候选，要求源列的已存样本都出现在目标列中；若多个匹配，取向量距离更小者（`:531-596`）。不能写成“每一个 LLM 选择都会通过完整样本校验”。
+
+注意源码顶端注释 `:17-23` 仍写 top-5，已与实现不符。文章必须采用实际两路 top-3。
+
+### 第三段：落库和排除明显不成立的边
+
+- `dal/attributes.py:520-553` 写入前再次核对两端属于同一个数据库；这比仅依赖 vector filter 更稳妥，但不是跨数据库语义融合。
+- `semantic_fk.py:91-155` resolve 后跑 `prune_disjoint_semantic_fks`。它查源列有无非空值、与目标是否至少有一个相同值，**仅删掉无任何交集或空源列的关系**。查询异常时跳过检查。它不计算完整覆盖率，不证明一对一/一对多，也不证明业务关系正确。
+- `semantic_fk.py:286-405` 对同一表对多种角色（例如 created_by / approved_by）选择一个默认 join role；有 LLM 选择与确定性回退。默认不意味着用户问题一定要这个角色。
+
+教学例（未运行）：`orders.customer_id` 看起来应连 `customers.id`，显式 FK 是最直接证据。没有 FK 时，名字/描述帮助召回候选，已出现的 ID 帮助排除部分错误目标。`employees.id` 恰好也含 1、2、3，数值相交仍不能把“买家”证明成“员工”；必须保留关系语义审校。
+
+## 两个容易被宣传写法抹掉的细节
+
+### 同名 Term 没有自动跨库归一
+
+`dal/terms.py:417-505` 的 `upsert_table_term` 以表为所有者。另一个表已有 Customer 时，会尝试 `Customer (database.schema.table)`，再退到 ID 限定名。`pipeline.py:116-147` 的顺序正为决定谁先占用未限定名。因此不能把 README “reconcile definitions”扩写成“自动证明两个系统的客户就是同一个概念”。当前可证实的是避免同名合并污染，保留可追溯映射。
+
+### SQL 使用频率排序目前不生效
+
+`semantic/sql_attribute_suggester.py:69-118` 明确将 `_usage_score` 固定返回 `0.0`，保留已知旧行为。注释解释历史 writer 使用 `count_8_2026`，旧 scorer 期望 `count_monthly_YYYY_MM`，所有表达式曾一直同分。不能复述该模块顶部“按近 3 个月频率排名”而忽略执行代码。`semantic/tests/test_usage_score.py:44-85` 明确测试恒零和全部同分；这里只阅读，未执行测试。
+
+历史 SQL 仍会被解析：`sql_attribute_suggester.py:130-227` 用 sqlglot 提取过滤、聚合、函数、CASE 等表达式，排除纯列引用和纯 FK 等值；再由模型建议命名 SQL 属性。结论应是“从历史查询提出可复用计算候选”，不是“自动挑出团队最可靠的指标口径”。
+
+## bridge table 是为了补上图里不显眼的路
+
+`dal/datasources.py:1223-1236` 仅纯 FK bridge 满足至少两列、每列都解析到目标、没有列属性且尚未建 bridge SQL 属性。`semantic/bridge_tables.py:151-213,216-272` 让 LLM 用已给 FK pairs 构造结构性 SELECT JOIN，不添加字面业务过滤，挂在目标 Term 上；需要时 reranker 选所属 Term。不会给该纯 bridge 另建 Term。
+
+教学例（未运行）：`student` 和 `course` 之间的 `enrollment(student_id, course_id)` 本身未必值得成为业务概念，却是“某学生选了哪些课”的必经路线；保存 join pattern 的意义是让检索不会跳过中间表。
+
+较宽且有 payload 的 junction 另有入口：`visit_enter.py:825-838` 要求模型判断 + 至少两种 FK role，才标记 junction。不能把所有含两个外键的业务表都叫中间表。
+
+## 推荐正文主张和讲解顺序
+
+主张：Agent 问数要把“业务含义如何映射到真实数据、如何连接、如何计算”做成可检查的外部定义；Auto-Ontology 的机制是先编译这些定义，再供问答检索使用，并保留人工修订与认证空间。
+
+建议：先一个“营收该 SUM 哪列、退款算不算、客户怎么连”的教学问题 → 总览 → Term/ColumnAttribute/SqlAttribute/relationship 的具体映射 → 编译的模型/代码分工 → JOIN 证据链 → 问答主线（交由另一组证据）→ 限制和起步验证。
+
+可复用工程检查：先选一个业务域，核对 3 个常见指标定义、2 条关键 join path、1 个无法回答的问题；检查 source mapping、粒度/重复计数、过滤口径和结果核对。该建议是编辑推导，不是项目自带评测或已复现实验。

@@ -1,0 +1,93 @@
+# 在线问答源码证据
+
+分析日期：2026-11-09。仓库：NVIDIA/auto-ontology。固定提交：`c447003f72a822301e927196a4ecb5b597c308d5`。本记录基于静态源码交叉阅读，没有启动完整服务、连接数据库或复现准确率基准。以下路径均相对该仓库根目录，链接可使用 `https://github.com/NVIDIA/auto-ontology/blob/c447003f72a822301e927196a4ecb5b597c308d5/<path>#L<line>`。
+
+## 可以进入正文的主结论
+
+Auto Ontology 的在线主线是：**先从语义层找到业务词对应的列和公式，再补齐表之间的连接路径，把这些上下文交给 LLM 写 SQL，随后用代码检查、模型检查和真实数据库反馈做有限次修复。** 它把“业务词是什么意思、数据在哪、表怎么连”的知识提前存起来并在提问时调取，但最终 SQL 仍由 LLM 合成，不是消除了模型不确定性的确定性编译器。
+
+前端 Chat 和 MCP 的 `ask_question` 最终复用同一条 Text-to-SQL 主流程。源文件里还有面向交互澄清与评测的 `retrieval/interactive/` 协调器，不能仅因该目录存在，就画成所有 Web Chat 请求的必经节点。
+
+## 1. 入口与编排
+
+- `mcp/auto_ontology_mcp/chat.py:149-204`：注册 `ask_question`，把 question、可选 conversation_id、独立 evidence 字段发送到公开网关的 `POST /api/chat/completions`，读取 SSE 事件。它没有在内部先调用 `check_answerable`。
+- `auto_ontology/server/chat/worker.py:174-200`：先解析追问，加载 custom prompts；把数据层 retriever、语义层 retriever、connectors、问题和 evidence 注入 `agent_payload`，调用 `stream_agent_response`。
+- `auto_ontology/retrieval/text_to_sql/text_to_sql_graph.py:329-463`：用 LangGraph `StateGraph(AgentState)` 装配一组固定职责的节点。不是让一个模型随意发明全部工作步骤。
+- 同文件 `465-533`：主线为 intent → extraction → retrieval → preparation →（有 evidence 时 refinement）→ SQL generation。元数据问题分流到 InformationAgent；预测分支只有配置 Kumo 服务后才加入图，见 `183-199`、`478-513`。
+- `auto_ontology/retrieval/text_to_sql/main.py:421-535`：流式返回节点开始/结束、将执行的 SQL、最终结果等事件。代码里的 thoughts 是显式记录的步骤解释，不能称作模型完整内部思维。
+
+## 2. 检索拿到的是可映射到表列的语义对象
+
+- `auto_ontology/retrieval/text_to_sql/agents/candidates_retrieval.py:456-581`：完整问题检索 SQL attributes（top 3），有 custom analysis 时也检索这类对象（top 3）；每个抽取实体检索 ColumnAttribute（top 2）；问题主体再检索 Term（top 1）；有 evidence 还会用 evidence 补列属性召回。
+- 同文件 `684-698`：当前 execute 对 SQL attributes / custom analyses 做 LLM 意图过滤后去重；纯桥表 SQL attributes 有跳过意图过滤的分支。文件头和 `200-243` 仍保留列候选 LLM 过滤 helper，但当前 execute 没调用它，不能写成每实体列候选都被模型精筛。
+- `auto_ontology/utils/retriever.py:43-75`：查询文本做 embedding，然后 pgvector kNN。这里本身没有 reranker；正文不能根据 README 的“有 reranking 模型”就画成每次语义检索后必经 rerank。
+- `auto_ontology/retrieval/data_access/semantic_search.py:304-347`：按 label/database 等元数据筛选并整理召回结果。
+
+解释方式：用户问“收入”，系统需要找到的不只是一个含“收入”二字的段落，而是能指到具体列、所属表、SQL 表达式的对象。向量检索负责找近似含义，实体关系负责把含义落回数据库。
+
+## 3. 连接路径为什么有用：被选中的列未必就是 JOIN 列
+
+- `auto_ontology/retrieval/text_to_sql/agents/candidates_preparation.py:326-415`：从列属性取回物理表列上下文，LLM 识别 anchor attribute，然后为 anchor 到其余候选构建 join paths。
+- `auto_ontology/dal/attributes.py:280-397`：属性可以被多列引用，获取上下文时优先其 `HAS_ATTRIBUTE` 所属列，而不是任意引用该属性的 FK 列。这避免把“产品名称”误定位到一张只保存 product_id 的订单表。
+- `auto_ontology/dal/attributes.py:792-855`：实际算法是在表级邻接图做 BFS，边保留真实的 FK/owner 列对。FK→owner 可走；反向 owner→FK 只在 owner 列是表声明主键时加入。不要照抄某些旧注释把它称为绝对 forward-only。
+- `auto_ontology/dal/attributes.py:1037-1103`：两个输入列用来确定起止表，不要求就是 join columns。返回每一跳的真实表和列。跨数据库直接拒绝路径（1057-1063）；这不是任意跨数据源联邦 JOIN。
+- `auto_ontology/retrieval/text_to_sql/agents/candidates_preparation.py:612-712`：还会处理表补全、桥表等，不能把系统画成只有一次向量召回、完全不扩展上下文。
+
+适合正文的合成例子（须明确“假设”）：用户要按地区看收入，召回的是 `invoice_lines.extended_price` 和 `regions.region_name`。这两列不能直接相等连接；要找出的可能是 `invoice_lines.invoice_id → invoices.id → customers.id → regions.id` 所在的多段表关系。图里若写精确字段，须自拟一套自洽 schema，不把它冒充仓库自带数据库的实际 schema。
+
+## 4. SQL 的生成和验证是两种不同机制
+
+- `auto_ontology/retrieval/text_to_sql/agents/sql_from_semantic.py:144-171`：取得 anchor、join paths、表 schema、SQL attributes、同义词等。
+- 同文件 `207-312`：将这些内容组织成模型提示上下文。`243-261` 明确把 SQL attributes 的 expression/full query 作为 guidance。
+- 同文件 `354-380`：调用 `safe_invoke_with_structured_output(llm, messages, SQLGenerationModel)` 生成 SQL。因此“模板和图谱让 SQL 完全确定”超出了实现证据。
+- `auto_ontology/retrieval/text_to_sql/agents/sql_parse_validation.py:787-958`：先确定性校验，包含混合大小写标识符处理、SQL 解析与 schema 对应、占位假 SQL、无意义或不安全聚合检查；再调 LLM 检查 intent。
+- 同文件 `960-983`：解析 SQL，提取实际表/列 ID；不认识任何目录表就拒绝。
+- 同文件 `985-1128`：意图检查关注 JOIN、聚合、投影和 evidence；但 LLM 调用异常会放行静态有效 SQL（1072-1078），返回 None 也会放行（1090-1099）。这里是降低错误风险，不是形式化证明业务答案正确。
+
+## 5. 修复来自真实失败信号，但检查不全是强制项
+
+- `auto_ontology/retrieval/text_to_sql/text_to_sql_graph.py:546-610`：校验失败或执行失败 → reconstruct → 重新校验；执行成功后检查空结果再生成回答。
+- `auto_ontology/retrieval/text_to_sql/agents/sql_execution.py:227-318`：真实运行 SQL，保留结果；可修错误进入重写，基础设施错误（例如数据库无法连接）直接止损，不靠改 SQL 盲重试。
+- `auto_ontology/retrieval/text_to_sql/agents/sql_reconstruction.py:565-667`：保留错误与过去 SQL；必要时判断是否缺表并重新发现表；累积失败 SQL 和错误反馈给下一轮。
+- `auto_ontology/retrieval/text_to_sql/agents/empty_result_value_repair.py:86-146`：非空结果不触发该 probe；空结果时对实际值做检查，例如拼写/大小写/数值尺度不符。无诊断的空结果最多做一次再推导，仍空可以返回。
+- `auto_ontology/retrieval/text_to_sql/db_probe/config.py:33-69`：提前检查分类值、JSONB 路径和 JOIN 路径都是环境开关控制，函数默认关闭。不要写成“每个请求在执行前都验证过滤值和 JOIN”。
+- `auto_ontology/retrieval/text_to_sql/text_to_sql_graph.py:87-161`：单轮 reconstruction 有上限 7；部分 soft checks 在失败次数超过阈值 5 后不再阻塞。
+- `auto_ontology/retrieval/text_to_sql/main.py:72,266-340`：还允许最多两轮完整流水线尝试；最后可能返回最近一次“静态有效但被意图检查拒绝”的 SQL。这是恢复策略，不代表返回 SQL 已经通过全部检查，更不保证已经执行成功。
+
+建议正文用“有限次校验与修复”概括。若放具体次数，必须同时注明七次是单轮重写上限，不能声称整次请求最多七次模型调用。
+
+## 6. check_answerable 是覆盖度预检，不是答案正确率
+
+- `mcp/auto_ontology_mcp/tools.py:123-132`：该工具绑定 `/api/question-entity-coverage`，说明为 cheap pre-flight。
+- `auto_ontology/retrieval/entity_coverage/graph.py:26-46`：独立图：实体抽取 → 候选检索 → coverage grade，没有 SQL 生成与执行。
+- `auto_ontology/retrieval/entity_coverage/agents/coverage.py:24-66,172-205`：对召回按距离阈值过滤，然后计算 `被列属性候选覆盖的实体数 / 抽取实体总数`。SQL attributes/custom analyses 也列入返回候选，但分数本身在 `190` 行只使用 `col_hits`。
+- `mcp/auto_ontology_mcp/chat.py:159-163`：工具描述建议“不确定是否在范围内时”先调用；实际 ask_question 函数不强制调用。
+
+合成教学例：抽到“收入”“地区”“广告支出”三个实体，假设列属性候选仅覆盖前两个，则 coverage≈2/3。这不等于“有 67% 概率答对”，也不能据此计算广告投入产出比。
+
+## 7. 人工认证有实现，但不等于 certified-only 查询闸门
+
+- `auto_ontology/dal/terms.py:156-234`：term badge 按名称、描述、列属性、SQL 属性认证情况聚合为 certified/partial/pending。
+- `auto_ontology/server/terms/service.py:91-142`：可更新列属性认证；仅认证 flag 改动不重算 embedding。名称、描述、样本等内容改变才触发重建向量内容。
+- `auto_ontology/dal/sql_attributes.py:566-595`：在线取 SQL attributes 的查询只按候选 ID 和存在 SQL 过滤，没有 `certified=true` 条件，也没有将 certified 字段投射到该生成上下文。
+- `candidates_retrieval.py`、`candidates_preparation.py`、`sql_from_semantic.py` 整个实际问答实现没有 certified 过滤分支。
+
+可写：人审核并修订术语与计算口径，能改善后续检索和生成的依据；认证状态帮助管理。不可写：只有认证内容可用于回答、认证自动让结果正确、修改一次必然完成全组织语义一致性。
+
+## 8. 适合画的在线机制图
+
+图题建议：“问一句收入，先补齐计算依据”。主链最多五组：
+
+1. 问题：业务词与限制条件；
+2. 召回语义：业务词 → 列属性 / SQL 公式；
+3. 补齐关系：找锚列、连接路径、相关表；
+4. 生成与校验：LLM 生成，代码 + 意图检查；
+5. 数据库执行：结果 → 答案 / SQL / 步骤。
+
+执行错误或空结果修复用一条回到生成的反馈箭头，标“有限次修复”。预检 `check_answerable` 可放旁支，标“可选预检：看覆盖度”，避免主图表示必经。人工管理放总体架构图的语义层旁，标“编辑 / 认证”，不能画成每次 SQL 的人工审批。
+
+## 9. 对 README 宣称的写作边界
+
+README 中的业务能力、示例结果和 benchmark 指针可作导航，不应据此声称本次复现实测。GitHub About 的 deterministic query generation 与实际 LLM 合成路径需区分：本次文章应按源码讲确定性的查图、SQL 解析等环节，不把整条 SQL 生成说成确定性。
+
+可以说“把业务知识从一次问答的临时猜测，变成可维护、可检索的语义依据”。不应说“消灭幻觉”“让任意数据库都能正确问答”“全量数据都变成知识图谱”“跨库直接自动联邦执行”。

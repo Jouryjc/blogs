@@ -11,6 +11,8 @@ tags:
 
 ## 文章
 
+- [[auto-ontology-source|Agent 查数总对不上？给数据库补一层业务地图]] · 2026-11-09 · [[auto-ontology-c447003-source|固定提交源码证据]]
+
 - [[gavel-native-skill-routing|Agent 选不准 Skill？Gavel 把路由搬出主上下文]] · 2026-09-16
 
 - [[kvmem-agent-workspace|Agent 压缩丢了细节，KVMem 把旧上下文存成 KV]] · 见 [[agent-memory]] / [[prompt-caching]] / [[agent-runtime]]

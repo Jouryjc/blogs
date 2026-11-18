@@ -1,0 +1,50 @@
+{
+  "verifiedAt": "2026-11-08T23:47:04.787Z",
+  "title": "Agent 查数总对不上？给数据库补一层业务地图",
+  "author": "蒸馏小余",
+  "digest": "拆解 NVIDIA Auto Ontology：业务词语怎样连到字段、计算口径和关联路径，模型写 SQL 前后又有哪些约束。",
+  "articleCount": 1,
+  "imageCount": 3,
+  "checks": {
+    "singleArticle": true,
+    "title": true,
+    "author": true,
+    "summary": true,
+    "imageCount": true,
+    "cover": true,
+    "noPlaceholders": true,
+    "headingCount": true,
+    "classicBlue": true,
+    "noPurple": true,
+    "fullTextMatches": true,
+    "criticalBoundaries": true
+  },
+  "textCheck": {
+    "same": true,
+    "localChars": 5923,
+    "remoteChars": 5923
+  },
+  "assetChecks": [
+    {
+      "asset": "figure-1",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "figure-2",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "figure-3",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "cover",
+      "httpStatus": "200",
+      "ok": true
+    }
+  ],
+  "success": true
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "file": "jev-concepts__system-one.txt",
+    "url": "https://docs.typesafe.ai/concepts/system-one.md",
+    "sha256": "cae38c81a084ac697c07e07f420585de312b3c8b6408cdcac9648ffa56f50681"
+  },
+  {
+    "file": "jev-sdk__python.txt",
+    "url": "https://docs.typesafe.ai/sdk/python.md",
+    "sha256": "062643b66b1145bce944f30ba8737013950562db174b944c6ac1f51e0a762d49"
+  },
+  {
+    "file": "jev-patterns__companion-noul.txt",
+    "url": "https://docs.typesafe.ai/patterns/companion-noul.md",
+    "sha256": "b8300f33fc499558950fbb3719095e6f88777b6fdd5318dac105c66efa58214b"
+  },
+  {
+    "file": "jev-api__system-one.txt",
+    "url": "https://docs.typesafe.ai/api/system-one.md",
+    "sha256": "a5c68bb00afd2c75504b5a9a07a497253f2b03380953b56934ddd80767f63c3d"
+  },
+  {
+    "file": "jev-concepts__how-to-build-with-system-one.txt",
+    "url": "https://docs.typesafe.ai/concepts/how-to-build-with-system-one.md",
+    "sha256": "959269398d5306e69fd98271a5370a090b255b38127f597e9405a341997a6342"
+  },
+  {
+    "file": "jev-primitives__choice.txt",
+    "url": "https://docs.typesafe.ai/primitives/choice.md",
+    "sha256": "a3f3ded62c00901a6cbbc3d012a339dde4a7f3fdb68ede338b385f9099b04186"
+  },
+  {
+    "file": "jev-primitives__noul.txt",
+    "url": "https://docs.typesafe.ai/primitives/noul.md",
+    "sha256": "c53213dda01777eb2ff183fd00862bb4f4825be9bc328149a2df865737704fd0"
+  },
+  {
+    "file": "jev-confidence.txt",
+    "url": "https://docs.typesafe.ai/confidence.md",
+    "sha256": "3f15502effc8da348b7e5cf395632a9e7971c7cad91660f56995a9c6beb90ee3"
+  },
+  {
+    "file": "jev-models.txt",
+    "url": "https://docs.typesafe.ai/models.md",
+    "sha256": "09ff62cff4c56b2d4d1827541e2af06f1d15c21f0ef8879dd488e72a373b34ca"
+  },
+  {
+    "file": "jev-cookbooks__classification_using_confidence.txt",
+    "url": "https://docs.typesafe.ai/cookbooks/classification_using_confidence.md",
+    "sha256": "4e8f5bbb9b96443cca02763361cce2890db23a9995a71bc19d436f70c467d565"
+  },
+  {
+    "file": "jev-introduction__machine-learning-primer.txt",
+    "url": "https://docs.typesafe.ai/introduction/machine-learning-primer.md",
+    "sha256": "be68e3dc6edc940aeae1f154c55eaa12d9f495814e6f7f33a5df790b41f29f4e"
+  },
+  {
+    "file": "jev-primitives__score.txt",
+    "url": "https://docs.typesafe.ai/primitives/score.md",
+    "sha256": "93c593881a2cd134acba3514cf325cc156bad7dc1a4e0b0ed2580301127c2c3e"
+  },
+  {
+    "file": "jev-primitives.txt",
+    "url": "https://docs.typesafe.ai/primitives.md",
+    "sha256": "cc7a8b0a455b8146bb8db3e12c309bf185fa2abc31f82d88b61ec1e63bc86be0"
+  }
+]

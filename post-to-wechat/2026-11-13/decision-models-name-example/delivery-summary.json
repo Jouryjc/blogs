@@ -1,0 +1,21 @@
+{
+  "title": "让 AI 做小判断：从中文姓名看懂 Jev 和谷歌决策 API",
+  "status": "saved_to_wechat_draft_and_read_back",
+  "verifiedAt": "2026-11-13T01:11:37.458Z",
+  "publicationSource": "article-anti-ai.md",
+  "canonicalArticle": "decision-models-name-example.md",
+  "html": "doocs-wechat-rendered.html",
+  "bodyImages": 3,
+  "cover": "imgs/article-cover.png",
+  "localRemoteTextMatch": true,
+  "assetHttpChecksPassed": true,
+  "offlineExampleCases": 24,
+  "remoteModelInferencePerformed": false,
+  "knowledgeBase": "new article/source scope passed; existing global debt documented separately",
+  "files": {
+    "article-anti-ai.md": "e1ae2041ce54d08d10b014f28baa9420e747c338831e319e57af861a6f0b030b",
+    "decision-models-name-example.md": "62d0eba8e77d889296816ee6d297d6d373bd58d27486a28f87f95d1da87ea5dd",
+    "doocs-wechat-rendered.html": "806f5a8e7fb78e8af03314d64342118a5f30fb90bd88aa4fab9b95302c8493c0",
+    "examples/decision_demo.py": "7f9cee2bc36baa3aed2e3c409981142e745f76e0297aba1977fe51e448657972"
+  }
+}

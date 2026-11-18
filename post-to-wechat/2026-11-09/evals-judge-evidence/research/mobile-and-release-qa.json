@@ -1,0 +1,27 @@
+{
+  "viewport": [
+    390,
+    844
+  ],
+  "scrollWidth": 390,
+  "horizontal_overflow": false,
+  "body_images_loaded": 2,
+  "h2_count": 8,
+  "list_markers": "single literal bullets; ordered references single numbers",
+  "theme": "grace",
+  "accent": "#0F4C81",
+  "cover_size": [
+    2350,
+    1000
+  ],
+  "center_square_safe": true,
+  "visual_checks": [
+    "first screen",
+    "evaluation flow",
+    "calibration counts",
+    "references"
+  ],
+  "full_text_and_image_semantics_reviewed": true,
+  "fix": "Long reference URLs now wrap within list items",
+  "success": true
+}

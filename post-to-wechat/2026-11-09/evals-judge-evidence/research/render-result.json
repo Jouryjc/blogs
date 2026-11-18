@@ -1,0 +1,20 @@
+{
+  "title": "AI 测试分数涨了，先确认评分器有没有判对",
+  "author": "",
+  "summary": "AI 的回答看着没问题，评估分数也可能在骗人。从客服案例出发，讲清测试集、评分器校准、版本对比与 Agent 验收，附一份可复用的评估记录。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-JUadOb/temp-article.html",
+  "contentImages": [
+    {
+      "alt": "评估产品表现，同时用人工标注校准评分器",
+      "originalPath": "illustrations/evals/01-eval-loop/01-eval-loop.png",
+      "placeholder": "WECHATIMGPH_1",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-09/evals-judge-evidence/illustrations/evals/01-eval-loop/01-eval-loop.png"
+    },
+    {
+      "alt": "作者教程中人工与评分器的逐条对照：26 条坏回复漏掉 16 条，未独立复跑",
+      "originalPath": "illustrations/evals/02-judge-calibration/02-judge-calibration.png",
+      "placeholder": "WECHATIMGPH_2",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-09/evals-judge-evidence/illustrations/evals/02-judge-calibration/02-judge-calibration.png"
+    }
+  ]
+}

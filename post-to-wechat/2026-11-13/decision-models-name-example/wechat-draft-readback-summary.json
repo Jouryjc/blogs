@@ -1,0 +1,50 @@
+{
+  "verifiedAt": "2026-11-13T01:11:37.458Z",
+  "title": "让 AI 做小判断：从中文姓名看懂 Jev 和谷歌决策 API",
+  "author": "蒸馏小余",
+  "digest": "从中文姓名这个小例子，讲清 Jev 与 Gemini Decisions API 的背景、原理和用法：怎样定义判断、读取概率、保留未知，再把结果接进程序。",
+  "articleCount": 1,
+  "imageCount": 3,
+  "checks": {
+    "singleArticle": true,
+    "title": true,
+    "author": true,
+    "summary": true,
+    "imageCount": true,
+    "cover": true,
+    "noPlaceholders": true,
+    "headingCount": true,
+    "classicBlue": true,
+    "noPurple": true,
+    "fullTextMatches": true,
+    "criticalBoundaries": true
+  },
+  "textCheck": {
+    "same": true,
+    "localChars": 6841,
+    "remoteChars": 6841
+  },
+  "assetChecks": [
+    {
+      "asset": "figure-1",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "figure-2",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "figure-3",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "cover",
+      "httpStatus": "200",
+      "ok": true
+    }
+  ],
+  "success": true
+}

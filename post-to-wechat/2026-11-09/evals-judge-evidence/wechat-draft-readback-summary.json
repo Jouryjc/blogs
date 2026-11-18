@@ -1,0 +1,45 @@
+{
+  "verifiedAt": "2026-11-09T00:57:59.568Z",
+  "title": "AI 测试分数涨了，先确认评分器有没有判对",
+  "author": "蒸馏小余",
+  "digest": "AI 的回答看着没问题，评估分数也可能在骗人。从客服案例出发，讲清测试集、评分器校准、版本对比与 Agent 验收，附一份可复用的评估记录。",
+  "articleCount": 1,
+  "imageCount": 2,
+  "checks": {
+    "singleArticle": true,
+    "title": true,
+    "author": true,
+    "summary": true,
+    "imageCount": true,
+    "cover": true,
+    "noPlaceholders": true,
+    "headingCount": true,
+    "classicBlue": true,
+    "noPurple": true,
+    "fullTextMatches": true,
+    "criticalBoundaries": true
+  },
+  "textCheck": {
+    "same": true,
+    "localChars": 4769,
+    "remoteChars": 4769
+  },
+  "assetChecks": [
+    {
+      "asset": "figure-1",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "figure-2",
+      "httpStatus": "200",
+      "ok": true
+    },
+    {
+      "asset": "cover",
+      "httpStatus": "200",
+      "ok": true
+    }
+  ],
+  "success": true
+}

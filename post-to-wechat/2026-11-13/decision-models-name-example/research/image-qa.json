@@ -1,0 +1,56 @@
+{
+  "reviewed_date": "2026-11-13",
+  "all_passed": true,
+  "images": [
+    {
+      "file": "imgs/01-decision-loop.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "0d9df966cd9e3153a1eb6eb6db9281ca6387ed96d85c5251b4027d73689a56ef",
+      "review": "上下文与问题各自流入模型；概率流入代码，代码分流采用或未知；无未公开内部架构。",
+      "mobile_preview_checked": true,
+      "generation": "codex-image-gen native image generation",
+      "passed": true
+    },
+    {
+      "file": "imgs/02-name-workflow.png",
+      "size": [
+        1448,
+        1086
+      ],
+      "sha256": "69017f4a411e858b816a2187ab78f5a7198da60be3b2718cf1fbc29fdca4a4e1",
+      "review": "姓名为虚构；代码规则未通过直接未知；共享输入并行两题、无题间箭头；代码组合后采用联想或未知；不写回真实性别。",
+      "mobile_preview_checked": true,
+      "generation": "codex-image-gen native image generation",
+      "passed": true
+    },
+    {
+      "file": "imgs/03-probability-actions.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "fa0f6ce9b588fc9143c3a08c9c6bfaac04e90f7e8bf4e08d4fbb4a662869e4bd",
+      "review": "四行概率及演示阈值与最终正文一致；手工构造示意·非实测醒目；动作依次为采用、弃答拿不准、保留无法区分、弃答题目不适用。",
+      "mobile_preview_checked": true,
+      "generation": "codex-image-gen native image generation",
+      "passed": true
+    },
+    {
+      "file": "imgs/article-cover.png",
+      "size": [
+        1880,
+        800
+      ],
+      "sha256": "852d3ae68cb03c5f8b651d056a6ee59c5a79736480144ee00ea74f10170c3671",
+      "review": "1880×800，精确2.35:1；中央800×800裁剪保留标题、副标题和问题→概率→动作及保留未知；无真人或性别符号。",
+      "mobile_preview_checked": true,
+      "generation": "codex-image-gen native image generation",
+      "passed": true
+    }
+  ],
+  "preview_directory": "research/image-qa",
+  "notes": "Only QA copies are resized/cropped; final raster assets retain native generation output."
+}

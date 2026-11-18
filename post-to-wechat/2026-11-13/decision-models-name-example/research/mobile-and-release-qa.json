@@ -1,0 +1,29 @@
+{
+  "viewport": 390,
+  "documentWidth": 390,
+  "images": [
+    {
+      "loaded": true,
+      "width": 326
+    },
+    {
+      "loaded": true,
+      "width": 326
+    },
+    {
+      "loaded": true,
+      "width": 326
+    }
+  ],
+  "tableWidths": [
+    342,
+    342
+  ],
+  "codeBlocks": 4,
+  "nonCodeOverflow": 0,
+  "visualReview": "first screen, typed-question table, code, three figures and cover reviewed",
+  "codeOverflow": "intentional horizontal scroll inside code blocks",
+  "classicBlue": true,
+  "darkCodeBlocks": true,
+  "success": true
+}

@@ -1,0 +1,91 @@
+{
+  "review_date": "2026-11-13",
+  "scope": "Independent fact/API-contract review of article-draft.md and reusable offline/live example",
+  "verdict": "No blocking API-contract or probability-semantics defect found in the article's four Python blocks",
+  "article_modified": false,
+  "credentials_read": false,
+  "remote_inference_performed": false,
+  "dependencies_installed": false,
+  "article_python_blocks_syntax_checked": 4,
+  "example": "examples/decision_demo.py",
+  "offline_validation": "research/example-validation.json",
+  "offline_cases_passed": 24,
+  "findings": [
+    {
+      "subject": "Google Client context manager",
+      "status": "verified",
+      "evidence": "Current official Client implements __enter__ returning self and __exit__ calling close(). The article's with genai.Client(...) is valid.",
+      "source": "https://github.com/googleapis/python-genai/blob/main/google/genai/client.py",
+      "source_blob_sha": "7e200df2ea2314af8f0bc0879a1411e6331a05fe"
+    },
+    {
+      "subject": "Shared question descriptions",
+      "status": "verified_for_this_example",
+      "evidence": "Google questions is Dict[str, Question]; Choice criteria is Dict[str, str]. The article uses string instructions and string criteria and separately constructs Jev Choice/Noul types. Broader structured criteria accepted by Jev must not be assumed portable.",
+      "sources": [
+        "https://github.com/googleapis/python-genai/blob/main/google/genai/_gaos/types/decisions/createdecisionrequest.py",
+        "https://github.com/googleapis/python-genai/blob/main/google/genai/_gaos/types/decisions/choicequestion.py",
+        "https://docs.typesafe.ai/primitives/choice"
+      ],
+      "source_blob_shas": [
+        "1a769d1bab2450db28932f93ffbf78aa337776fd",
+        "d2d0ec79ee816ca5ef8c5553b90dcfde5c29bbde"
+      ]
+    },
+    {
+      "subject": "Input adapters",
+      "status": "verified",
+      "evidence": "Jev uses a JSON state object. Google accepts string or content input; serializing state with json.dumps(..., ensure_ascii=False) is valid. Offline fake clients check the payload distinction.",
+      "sources": [
+        "https://docs.typesafe.ai/sdk/python",
+        "https://aistudio.google.com/docs/decisions-api"
+      ]
+    },
+    {
+      "subject": "result.answers access",
+      "status": "verified_with_missing-response_boundary",
+      "evidence": "Both official examples use result.answers[question_id]. Google defines answers as Optional[Dict[str, Answer]], so filtered or incomplete responses must remain service/contract outcomes. The article already calls out missing responses; the reusable script validates absence, type, labels, finite probabilities and distribution total.",
+      "sources": [
+        "https://docs.typesafe.ai/primitives/noul",
+        "https://docs.typesafe.ai/primitives/choice",
+        "https://github.com/googleapis/python-genai/blob/main/google/genai/_gaos/types/decisions/createdecisionresponse.py"
+      ],
+      "google_response_source_blob_sha": "d7813696806f2d6d2005a0f1dde810d979fc0a4b"
+    },
+    {
+      "subject": "Choice confidence",
+      "status": "verified",
+      "evidence": "For Jev Choice, confidence=(p_max-1/n)/(1-1/n), so n=3 and p_max=0.8 gives 0.7. Google Choice confidence is p_max. This does not apply to Score, and neither number establishes target-domain empirical accuracy.",
+      "sources": [
+        "https://docs.typesafe.ai/confidence",
+        "https://aistudio.google.com/docs/decisions-api#confidence"
+      ]
+    },
+    {
+      "subject": "Scope gate and unknown outcome",
+      "status": "verified",
+      "evidence": "The application checks scope before classification. Low scope blocks even a 0.98 class probability. A high-probability unresolved option remains keep_unknown, while a spread distribution becomes abstain_uncertain. Two probabilities are not multiplied. Gates are illustrative, not calibrated thresholds or a prompt-injection security guarantee.",
+      "sources": [
+        "https://docs.typesafe.ai/patterns/companion-noul",
+        "https://aistudio.google.com/docs/decisions-api"
+      ]
+    },
+    {
+      "subject": "SDK versions",
+      "status": "verified_without_inventing_a_typesafe_minimum",
+      "google": "Official Decisions API guide requires SDK 3.2 or later; script checks google-genai >=3.2 only when explicitly invoked live.",
+      "typesafe": "Official Python SDK quickstart says pip install typesafe-sdk and does not state a minimum version. Current source pyproject version is 0.7.5, requires Python >=3.10. The reviewed version is not presented as the earliest compatible version.",
+      "sources": [
+        "https://aistudio.google.com/docs/decisions-api",
+        "https://docs.typesafe.ai/sdk/python",
+        "https://github.com/typesafe-ai/typesafe-sdk-python/blob/main/pyproject.toml"
+      ],
+      "typesafe_pyproject_blob_sha": "36c07d76058e6e382488f519e049856df9bb8da8"
+    }
+  ],
+  "limitations": [
+    "SDK request shapes were checked against live official docs/source and fake clients; no installed-SDK transport or live provider response was exercised.",
+    "Offline fixtures validate program branches, malformed-response handling and adapter payloads. They do not validate model accuracy, calibration, latency, availability or billing.",
+    "Input is explicitly fictional. Outputs describe wording associations and must not be written into a real user's gender field."
+  ]
+}

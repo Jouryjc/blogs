@@ -1,0 +1,207 @@
+{
+  "validation_kind": "offline_program_behavior_only",
+  "remote_inference_performed": false,
+  "credentials_read": false,
+  "provider_packages_imported": false,
+  "model_accuracy_or_calibration_measured": false,
+  "thresholds": {
+    "scope": 0.9,
+    "choice": 0.85,
+    "status": "illustrative, not validated on model outputs"
+  },
+  "all_passed": true,
+  "case_count": 24,
+  "cases": [
+    {
+      "name": "article_accept",
+      "passed": true,
+      "decision": {
+        "action": "accept_naming_association",
+        "naming_association": "m_assoc",
+        "top_label": "m_assoc",
+        "top_probability": 0.88,
+        "scope_probability": 0.96,
+        "model": "offline-fixture"
+      }
+    },
+    {
+      "name": "article_ambiguous",
+      "passed": true,
+      "decision": {
+        "action": "abstain_uncertain",
+        "naming_association": null,
+        "top_label": "m_assoc",
+        "top_probability": 0.52,
+        "scope_probability": 0.96,
+        "model": "offline-fixture"
+      }
+    },
+    {
+      "name": "article_explicit_unknown",
+      "passed": true,
+      "decision": {
+        "action": "keep_unknown",
+        "naming_association": null,
+        "top_label": "unresolved",
+        "top_probability": 0.9,
+        "scope_probability": 0.96,
+        "model": "offline-fixture"
+      }
+    },
+    {
+      "name": "scope_blocks_confident_choice",
+      "passed": true,
+      "decision": {
+        "action": "abstain_out_of_scope",
+        "naming_association": null,
+        "top_label": "m_assoc",
+        "top_probability": 0.98,
+        "scope_probability": 0.1,
+        "model": "offline-fixture"
+      }
+    },
+    {
+      "name": "scope_just_below_threshold",
+      "passed": true,
+      "decision": {
+        "action": "abstain_out_of_scope",
+        "naming_association": null,
+        "top_label": "m_assoc",
+        "top_probability": 0.98,
+        "scope_probability": 0.899999,
+        "model": "offline-fixture"
+      }
+    },
+    {
+      "name": "both_thresholds_inclusive",
+      "passed": true,
+      "decision": {
+        "action": "accept_naming_association",
+        "naming_association": "m_assoc",
+        "top_label": "m_assoc",
+        "top_probability": 0.85,
+        "scope_probability": 0.9,
+        "model": "offline-fixture"
+      }
+    },
+    {
+      "name": "choice_just_below_threshold",
+      "passed": true,
+      "decision": {
+        "action": "abstain_uncertain",
+        "naming_association": null,
+        "top_label": "m_assoc",
+        "top_probability": 0.849999,
+        "scope_probability": 0.9,
+        "model": "offline-fixture"
+      }
+    },
+    {
+      "name": "unknown_at_threshold",
+      "passed": true,
+      "decision": {
+        "action": "keep_unknown",
+        "naming_association": null,
+        "top_label": "unresolved",
+        "top_probability": 0.85,
+        "scope_probability": 0.9,
+        "model": "offline-fixture"
+      }
+    },
+    {
+      "name": "tied_associations",
+      "passed": true,
+      "decision": {
+        "action": "abstain_uncertain",
+        "naming_association": null,
+        "top_label": "m_assoc",
+        "top_probability": 0.5,
+        "scope_probability": 0.99,
+        "model": "offline-fixture"
+      }
+    },
+    {
+      "name": "female_association_accepted",
+      "passed": true,
+      "decision": {
+        "action": "accept_naming_association",
+        "naming_association": "f_assoc",
+        "top_label": "f_assoc",
+        "top_probability": 0.94,
+        "scope_probability": 0.99,
+        "model": "offline-fixture"
+      }
+    },
+    {
+      "name": "missing_answers",
+      "passed": true,
+      "outcome": "response_contract_error"
+    },
+    {
+      "name": "content_filter_no_answers",
+      "passed": true,
+      "outcome": "response_contract_error"
+    },
+    {
+      "name": "missing_question",
+      "passed": true,
+      "outcome": "response_contract_error"
+    },
+    {
+      "name": "nan_scope",
+      "passed": true,
+      "outcome": "response_contract_error"
+    },
+    {
+      "name": "negative_probability",
+      "passed": true,
+      "outcome": "response_contract_error"
+    },
+    {
+      "name": "invalid_distribution_total",
+      "passed": true,
+      "outcome": "response_contract_error"
+    },
+    {
+      "name": "boolean_scope",
+      "passed": true,
+      "outcome": "response_contract_error"
+    },
+    {
+      "name": "missing_unknown_label",
+      "passed": true,
+      "outcome": "response_contract_error"
+    },
+    {
+      "name": "empty_input",
+      "passed": true,
+      "outcome": "input_rejected"
+    },
+    {
+      "name": "too_long_input",
+      "passed": true,
+      "outcome": "input_rejected"
+    },
+    {
+      "name": "control_character_input",
+      "passed": true,
+      "outcome": "input_rejected"
+    },
+    {
+      "name": "jev_adapter_contract",
+      "passed": true,
+      "outcome": "mocked SDK request and close verified"
+    },
+    {
+      "name": "google_adapter_contract",
+      "passed": true,
+      "outcome": "mocked SDK request and close verified"
+    },
+    {
+      "name": "jev_choice_confidence_three_options",
+      "passed": true,
+      "top_probability": 0.8,
+      "confidence": 0.7000000000000001
+    }
+  ]
+}

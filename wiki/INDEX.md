@@ -27,6 +27,12 @@ tags:
 
 ## 🆕 最近文章
 
+- [[decision-models-name-example|让 AI 做小判断：从中文姓名看懂 Jev 和谷歌决策 API]] · 2026-11-13 · [[decision-models-official-source|官方资料核查]]
+
+- [[evals-judge-evidence|AI 测试分数涨了，先确认评分器有没有判对]] · 2026-11-09 · [[sermakarevich-2106453816757354947|Sergii：Evals 原文]]
+
+- [[auto-ontology-source|Agent 查数总对不上？给数据库补一层业务地图]] · 2026-11-09 · [[auto-ontology-c447003-source|固定提交源码证据]]
+
 - [[dsh-superagent-architecture|让 Agent 接住团队任务：拆解 dsh-superagent 的运行架构]] · 2026-11-01 · [[dsh-superagent-source|官方源码快照]]
 
 - [[agent-memory-evidence-groups|Agent 查到一堆事实，接下来怎么形成判断]] · 2026-10-31 · 重写版：事实签名、记录分组与模型归纳

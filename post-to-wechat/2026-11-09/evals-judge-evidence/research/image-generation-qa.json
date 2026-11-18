@@ -1,0 +1,55 @@
+{
+  "images": [
+    {
+      "path": "illustrations/evals/01-eval-loop/01-eval-loop.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "1f74cf597d2bad251aabe76fd75f3666d80e9bceee6832b81b1be4807560a61e",
+      "nativeGeneration": true
+    },
+    {
+      "path": "illustrations/evals/02-judge-calibration/02-judge-calibration.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "sha256": "1d20e977e453f0b63abf918b2a6fefc92da9f50cb5dc7e7636a57c87263b04fe",
+      "nativeGeneration": true
+    },
+    {
+      "path": "imgs/article-cover.png",
+      "dimensions": [
+        2350,
+        1000
+      ],
+      "sha256": "793378aea12f2e916287ed1a45d2136b0929a027cdd82d7905665021b0046412",
+      "nativeGeneration": true
+    }
+  ],
+  "visualChecks": {
+    "figure1": "四主卡顺序清楚；校准支线仅指向逐项评分；输入和初始状态与验收依据/人工标注分离。",
+    "figure2": "数字34=26+8、26=10+16；人工通过率约57%、模型通过率70%；来源限定作者教程数据、未独立复跑；双泳道箭头与标签正确。",
+    "cover": "标题、产品输出/人工标注→评分器两路箭头和底部结论均完整；中心1:1区域包含核心文字与图形。"
+  },
+  "coverProcessing": {
+    "firstNativeSize": [
+      1900,
+      828
+    ],
+    "secondNativeSize": [
+      1900,
+      828
+    ],
+    "layoutRevision": "使用原生图像生成调整中心留白",
+    "finalSize": [
+      2350,
+      1000
+    ],
+    "finalResizeCommand": "sips --resampleHeightWidth 1000 2350",
+    "finalResizeType": "whole-image nonuniform resample, about 2.4 percent aspect correction; no crop or manual redrawing",
+    "manuallyRedrawnText": false
+  },
+  "verdict": "passed visual semantics, labels, numbers, dimensions and central crop composition"
+}

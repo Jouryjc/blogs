@@ -3148,5 +3148,77 @@
       "topic/agent-design",
       "topic/agent-safety"
     ]
+  },
+  "post-to-wechat/2026-11-09/auto-ontology-source/auto-ontology-source.md": {
+    "tags": [
+      "type/article",
+      "topic/knowledge-base",
+      "topic/agent-design",
+      "topic/context-engineering",
+      "platform/wechat"
+    ],
+    "moc": [
+      "knowledge-base",
+      "agent-design",
+      "context-engineering"
+    ],
+    "related": [
+      "auto-ontology-c447003-source"
+    ]
+  },
+  "raw/nvidia-ontology-c447003/auto-ontology-c447003-source.md": {
+    "tags": [
+      "type/source",
+      "topic/knowledge-base",
+      "topic/agent-design",
+      "topic/context-engineering"
+    ]
+  },
+  "post-to-wechat/2026-11-09/evals-judge-evidence/evals-judge-evidence.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-design",
+      "topic/agent-runtime",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-design",
+      "agent-runtime"
+    ],
+    "related": [
+      "sermakarevich-2106453816757354947",
+      "agentjudgebench-llm-judge"
+    ]
+  },
+  "raw/sermakarevich-agent-management/sermakarevich-2106453816757354947.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-design",
+      "topic/agent-runtime"
+    ]
+  },
+  "post-to-wechat/2026-11-13/decision-models-name-example/decision-models-name-example.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-design",
+      "topic/agent-runtime",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-design",
+      "agent-runtime"
+    ],
+    "related": [
+      "decision-models-official-source",
+      "jev-agent-shadow-test",
+      "autojev-source-analysis"
+    ]
+  },
+  "raw/decision-models-2026-11-13/decision-models-official-source.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-design",
+      "topic/agent-runtime"
+    ]
   }
 }

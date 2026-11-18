@@ -1,0 +1,30 @@
+[
+  {
+    "filename": "google-decisions-announcement.html",
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+    "retrieved_date": "2026-11-13",
+    "bytes": 368207,
+    "sha256": "b96ff75d3c50325653aa3b2c8015913f7bb34718a395fe36a9eb4722c05e6183"
+  },
+  {
+    "filename": "google-decisions-api.txt",
+    "url": "https://aistudio.google.com/docs/decisions-api",
+    "retrieved_date": "2026-11-13",
+    "bytes": 46477,
+    "sha256": "592f3c676f8af4c50c36dc1454b22879c00639d28a6d70bb6f24be7ee0443a24"
+  },
+  {
+    "filename": "google-decision-1-model.txt",
+    "url": "https://aistudio.google.com/docs/models/gemini-decision-1",
+    "retrieved_date": "2026-11-13",
+    "bytes": 8832,
+    "sha256": "ff5d06a56dd217268eafef0fbb56dae2b526313ccd8d07830196870c6a640588"
+  },
+  {
+    "filename": "google-pricing.txt",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "retrieved_date": "2026-11-13",
+    "bytes": 114596,
+    "sha256": "561c46eacbc8677bb831dc5158225cb3e5f28058e077fcf927147a0aef53df0b"
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "title": "Agent 查数总对不上？给数据库补一层业务地图",
+  "author": "蒸馏小余",
+  "summary": "拆解 NVIDIA Auto Ontology：业务词语怎样连到字段、计算口径和关联路径，模型写 SQL 前后又有哪些约束。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-usoQKG/temp-article.html",
+  "contentImages": [
+    {
+      "alt": "整体架构：编译构建语义层，问答读取语义层",
+      "originalPath": "illustrations/overview-final.png",
+      "placeholder": "WECHATIMGPH_1",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-09/auto-ontology-source/illustrations/overview-final.png"
+    },
+    {
+      "alt": "业务概念、列映射、计算口径和连接关系各自负责什么",
+      "originalPath": "illustrations/semantic-map-final.png",
+      "placeholder": "WECHATIMGPH_2",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-09/auto-ontology-source/illustrations/semantic-map-final.png"
+    },
+    {
+      "alt": "在线问答：检索语义候选、补路径、生成 SQL，并在有限范围内修复",
+      "originalPath": "illustrations/query-flow-final.png",
+      "placeholder": "WECHATIMGPH_3",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-09/auto-ontology-source/illustrations/query-flow-final.png"
+    }
+  ]
+}

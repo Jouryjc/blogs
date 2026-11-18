@@ -1,0 +1,95 @@
+{
+  "audit_date": "2026-11-13",
+  "scope_status": "passed",
+  "global_inventory_and_link_checks_status": "not_passed_due_to_unchanged_preexisting_findings",
+  "baseline": {
+    "path": "/tmp/decision-kb-before-2026-11-13.json",
+    "saved_text_hashes_verified": true
+  },
+  "manifest": {
+    "added": [
+      "post-to-wechat/2026-11-13/decision-models-name-example/decision-models-name-example.md",
+      "raw/decision-models-2026-11-13/decision-models-official-source.md"
+    ],
+    "removed": [],
+    "existing_entries_changed": [],
+    "existing_key_order_preserved": true
+  },
+  "wiki": [
+    {
+      "path": "wiki/INDEX.md",
+      "insertions": 1,
+      "deleted_or_rewritten_lines": 0,
+      "new_link_targets": [
+        "decision-models-name-example",
+        "decision-models-official-source"
+      ]
+    },
+    {
+      "path": "wiki/agent-design.md",
+      "insertions": 2,
+      "deleted_or_rewritten_lines": 0,
+      "new_link_targets": [
+        "decision-models-name-example",
+        "decision-models-official-source"
+      ]
+    },
+    {
+      "path": "wiki/agent-runtime.md",
+      "insertions": 2,
+      "deleted_or_rewritten_lines": 0,
+      "new_link_targets": [
+        "decision-models-name-example",
+        "decision-models-official-source"
+      ]
+    }
+  ],
+  "new_notes": [
+    {
+      "path": "post-to-wechat/2026-11-13/decision-models-name-example/decision-models-name-example.md",
+      "classification": "article",
+      "has_frontmatter": true,
+      "has_tags": true,
+      "wikilinks_checked": 5,
+      "unresolved": [],
+      "ambiguous": []
+    },
+    {
+      "path": "raw/decision-models-2026-11-13/decision-models-official-source.md",
+      "classification": "source",
+      "has_frontmatter": true,
+      "has_tags": true,
+      "wikilinks_checked": 0,
+      "unresolved": [],
+      "ambiguous": []
+    }
+  ],
+  "new_unclassified_in_task_scope": [],
+  "preexisting_findings": [
+    {
+      "kind": "unclassified_non_note_files",
+      "baseline_count": 123,
+      "current_count": 123,
+      "new_since_baseline": 0,
+      "areas": {
+        "site/README.md": 1,
+        "site/node_modules/**": 122
+      },
+      "evidence": "Current and baseline unclassified sets are exactly equal; all 123 entries are outside the two task scopes."
+    },
+    {
+      "kind": "unresolved_wikilink",
+      "count": 1,
+      "source": "reports/x-hot-ai-agent-engineering/2026-07-12.md",
+      "target": "wechat-drafts/2026-06-18-skill-self-improvement-loop",
+      "present_in_git_HEAD": true,
+      "source_has_worktree_diff": false,
+      "evidence_log": "research/kb-link-check.txt"
+    }
+  ],
+  "global_ambiguous_wikilinks": 0,
+  "maintenance_scripts_changed": false,
+  "unrelated_notes_repaired": false,
+  "interpretation": "本轮仅新增 2 条 manifest 记录，并向 3 个 wiki 页面插入本次文章/来源链接；两个新笔记分类、标签与内部 wikilink 均有效，无新增未分类。全仓库仍有基线中已有的 123 个非笔记未分类项和 1 个旧报告断链，因此不能将全局检查报告为通过。",
+  "limits": "此审计按现有 link_check.py 的目录范围解析知识库分类与本地 wikilink，并额外检查新 raw source；不把外部 URL、图片生成或公众号提交作为已验收项。"
+}

@@ -1,0 +1,68 @@
+# Auto-Ontology 核心算法审计
+
+分析版本：`c447003f72a822301e927196a4ecb5b597c308d5`。本记录基于静态源码和测试阅读；未运行模型、数据库或端到端评测。所有行号相对于该提交，仓库根：`https://github.com/NVIDIA/auto-ontology/blob/c447003f72a822301e927196a4ecb5b597c308d5/`。
+
+## 最适合文章的主判断
+
+Auto-Ontology 在关系数据库上先编译业务含义与物理位置的对应关系，再让问答链路检索这些关系、补齐连接路径、生成 SQL。它不是拿文档抽实体类型的通用本体发现器，也不是形式化推理证明系统。
+
+## 1. 名词怎样落到实际列
+
+- `semantic/term_extractor.py:33-51`：提示词强烈偏好每表一个 Term，候选列都归入某一 Term，明确不生成 IS_A/PART_OF/ROLE。例外是可提第二个 Term 的真实 junction；不是无限层级概念归并。
+- `semantic/deterministic.py:218-278`：排除已声明和推测 FK 列，其他列一对一形成 ColumnAttribute 候选。LLM 可补列描述，但物理 source_column 来自已有 schema。
+- `semantic/term_extractor.py:134-200`：输出净化以真实候选列为白名单，忽略不存在列、重复分配；未分配列归第一 Term。这是对模型输出结构的约束，不是对业务定义正确性的证明。
+- `semantic/term_extractor.py:220-260`：最多前 40 个列候选进入命名 prompt；剩余未分配候选仍由净化阶段归入第一 Term。不能夸大成每列都被 LLM 完整理解。
+- `semantic/term_extractor.py:66-78,203-217`：别名提示词要求从表描述中抽显式别名，不应表述为自动发现所有行业同义词。
+- `semantic/embed.py:206-288`：嵌入文本是 Term/ColumnAttribute 的名字、描述、归属、样本等；metadata 保留 catalog ID、数据库、表、source_column、is_unique 等。向量负责找相近语义，ID/映射负责回到可执行位置。
+
+## 2. 外键关系如何发现
+
+先识别哪些列像 FK，再决定 FK 指向哪里；这两个步骤不要混写。
+
+- `semantic/fk_suggester.py:117-233`：排除显式主键、显式 FK、被其他声明 FK 引用的目标列，LLM 提供潜在 FK 及 junction 粒度判断。结果还受真实列名白名单约束。重复 UUID 且非推定主键有确定性补充规则；重复普通字符串本身不等于 FK。
+- `semantic/visit_enter.py:413-451,461-503`：列 profiling 读 `SELECT * ... LIMIT 1000`，对非空样本计算唯一性与 top-5 常见值。样本唯一不等于全表唯一，也不等于已声明主键。部分低基数文本列可追加 DISTINCT 扫描；开关只关闭后者，不会取消前面 1000 行采样。
+- `semantic/semantic_fk.py:182-219`：已声明外键有快速路径，查目标列的 ColumnAttribute 直接连语义边；拒绝同表自引用。目标没有属性等情况进入推断。
+- `semantic/semantic_fk.py:466-528`：实际是“列名+描述+样本”与“仅列名”两路检索各 top-3，去重最多 6 个。过滤为相同数据库的 `ColumnAttribute`、`is_unique: True`，并排除本表。文件顶部写 top-5 属陈旧注释，正文以实现为准。
+- `semantic/semantic_fk.py:659-710`：LLM 只能从候选 ID 中选一个，unknown ID 被拒；无把握或失败返回 None。
+- `semantic/semantic_fk.py:531-596`：只有 LLM 没选出结果，才对同名物理列候选做样本 SQL 探测，要求 FK 已存样本全部包含于目标列；多候选都满足则按向量距离择优。不是对全部数据做引用完整性校验。
+- `semantic/semantic_fk.py:91-155`：建边之后做 overlap prune，只删除完全无交集或全空源列；有一项交集就可能保留，低覆盖率不会自动删除。读失败跳过该项。
+- `semantic/semantic_fk.py:286-413`：同源表多列指向同目标属性时选一条默认 join。LLM 无法选择就按源列名、ID 做稳定回退；可重复不等于业务角色一定正确。
+- `dal/attributes.py:520-554`：写语义边时再核对源列、目标属性属同一数据库；不能描述为透明跨库联邦 JOIN。
+
+## 3. 向量、图与 LLM 各自负责什么
+
+- `utils/retriever.py:43-75`：普通 Retriever 是 query embedding + pgvector kNN，没有通用必经 rerank 步骤。
+- `semantic/bridge_tables.py:100-148`：明确使用 reranker 的机制之一是为桥表生成的 SqlAttribute 在多个目标 Term 中选择归属。单候选直接选；失败回退第一 Term。不要把 README 的模型角色表画成所有查询依次“embedding→rerank→LLM”。
+- `retrieval/text_to_sql/agents/candidates_retrieval.py:456-731`：每个抽取实体取 2 个 ColumnAttribute 候选；整问句取 3 个 SQLAttribute、存在时取 3 个 CustomAnalysis；有 evidence 时另取 3 个列属性；subject 取 1 个 Term。随后去重。SQL/custom 候选做 LLM 意图过滤。文件头称每实体列候选都做 LLM 过滤，但 execute 当前没有调用 `_llm_filter`，不能照抄头注释。
+- 同文件 `135-179,594-713`：未指定库时，优先选择覆盖实体最多的一个数据库，再按 hit 数、距离、名字稳定破同分，并丢弃其他库候选，在选中库补查漏掉的实体。
+- `dal/attributes.py:756-855,1037-1103`：把语义 FK 转成表级邻接关系，边携带真实源/目标列，用 BFS 找最短路径。FK→所属表方向可走，反向要求目标列是目标表声明 PK。只取 use_in_join_paths 的边、同库路径。当前 max_hops=(30+2)//4=8。不要照旧注释说“只单向走”；实际满足 PK 条件可反向。
+- `retrieval/text_to_sql/agents/candidates_preparation.py:33-39,376-460,683-712`：准备阶段补路径、关联表；筛选之后还恢复已见候选中连接保留表所需的 bridge 及精确 join keys。桥表不是多余噪声，缺桥会让 SQL 在两张貌似相关表之间猜连接列。
+- `retrieval/text_to_sql/agents/sql_from_semantic.py:90-149`：LLM 用准备后的属性、表、关系等上下文生成 SQL；图本身不负责自然语言理解或全部查询规划。
+
+## 4. 验证机制与必须保留的边界
+
+- `retrieval/text_to_sql/db_probe/config.py:33-69` 及 `.env.example:125-136`：执行前 literal、JSONB、join path 预探测都是 opt-in，默认关闭。另有 `validate_sql_values` 请求开关，`main.py:230` 默认 False。不要声称每次 SQL 都经完整数据库预探测。
+- `retrieval/text_to_sql/agents/combined_precheck.py:102-135`：如启用，合并多类问题供一次重建；join 不过时本轮跳过依赖 join 的 JSONB 检查，literal 可独立检查。
+- `retrieval/text_to_sql/db_probe/join_path_check.py:101-144`：实现检查 JOIN ON 和 WHERE 中裸列等式（含相关子查询），不只文件头所称 JOIN ON。同表、无法消歧、列不参与 FK 图等情况跳过（246-274）。
+- 同文件 `157-204,278-466`：对图不一致或图没覆盖的 join，可探测 distinct 值重叠；阈值 0.2，达到就保留。这是宽松启发式，不是关系正确的证明。无路径/无 hub 末尾会返回 unverified（468-475）；函数文档称无探测不判错，和此实现存在差异，正文避免依赖该注释作保证。
+- `retrieval/text_to_sql/agents/join_path_check.py:102-177`：部分错误列可直接补换，部分 bridge 可直接补并跑静态检查，其余给 LLM 重建。代码也承认路径合法仍可能多对多扇出（125-133），不能说“找到路径即正确聚合”。
+- `retrieval/text_to_sql/text_to_sql_graph.py:82,105-118,131-158`：硬 SQL 重建上限 7；软检查超过 INTENT_VALIDATION_SKIPPED_AFTER（定义值 5）会跳过。是有限修复策略，不是永久硬闸。
+- 本次没有复现 README 的 WWI 数值或 BIRD 分数，不能写“小余实测提升”。
+
+## 5. 已读测试及其证据强度
+
+这些是测试代码阅读，未执行。多为 mock 单元测试，只说明意图与受检行为，不替代真实模型/真实数据库性能验证。
+
+- `semantic/tests/test_term_extractor.py:18-53`：display name 落回真实列、遗漏列仍保留。
+- `semantic/tests/test_fk_suggester.py:106-190`：重复 UUID 补 FK、唯一 UUID 不自动补、无 profiling 不补、重复 UUID 不接受成推定 PK。
+- `semantic/tests/test_semantic_fk.py:62-136`：排除自身表、LLM abstain 后走样本回退。
+- 同文件 `190-288`：全部样本匹配才接受、部分匹配拒绝、多个匹配择最小距离、探测失败继续、无样本/无 connector/不同列名跳过。
+- 同文件 `383-478`：默认 join 选择及非法 LLM 输出时确定性回退。
+- 同文件 `500-527`：完全不相交和全空源列剪枝。
+
+## 可用于正文的合成教学例
+
+1. **样本筛选（合成，非项目实测）**：未声明 FK 列 `tags.id` 样本为 `{72,35}`。同名候选 A 目标只有 `72`，候选 B 有 `72,35`，模型没有选出候选时回退探测会排除 A、保留 B。若未来行出现 `999`，此前样本验证并不保证它也存在于 B。真实单测恰使用 72/35，若引用测试必须写“单元测试中的模拟样本”。
+2. **聚合粒度（纯教学反例）**：某客户有 2 张发票（100、200 元）和 3 条联系记录，沿客户相连会产生 6 行，直接 SUM 发票金额得 900 而不是 300。图中每条外键都可能正确，仍须检查业务粒度和 SQL 聚合方式。这是关系模型的合成反例，不是声称仓库出现了该错误，也不应描述为其能自动完全解决。
+
+建议正文优先用第二例解释“SQL 能执行、路径能连通，仍不等于数字正确”，把第一个样本过程放进关系推断段，保持简短。

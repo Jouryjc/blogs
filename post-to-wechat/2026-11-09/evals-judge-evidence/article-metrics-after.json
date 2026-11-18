@@ -1,0 +1,20 @@
+{
+  "path": "post-to-wechat/2026-11-09/evals-judge-evidence/article-anti-ai.md",
+  "title": "AI 测试分数涨了，先确认评分器有没有判对",
+  "chinese_chars_excluding_code": 3538,
+  "paragraph_count": 65,
+  "heading_count_h2_to_h4": 8,
+  "link_count": 6,
+  "image_count": 0,
+  "code_block_count": 0,
+  "cta_keyword_hits": [
+    "关键词",
+    "回复",
+    "模板",
+    "清单"
+  ],
+  "ai_smell_hits": [],
+  "warnings": [
+    "No images found; WeChat technical articles often need at least one visual anchor."
+  ]
+}

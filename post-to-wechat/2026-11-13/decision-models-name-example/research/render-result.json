@@ -1,0 +1,26 @@
+{
+  "title": "让 AI 做小判断：从中文姓名看懂 Jev 和谷歌决策 API",
+  "author": "蒸馏小余",
+  "summary": "从中文姓名这个小例子，讲清 Jev 与 Gemini Decisions API 的背景、原理和用法：怎样定义判断、读取概率、保留未知，再把结果接进程序。",
+  "htmlPath": "/var/folders/8c/nt_jq2kj7gzgh9v1xh7ky5mw0000gn/T/wechat-article-images-Lqo9pD/temp-article.html",
+  "contentImages": [
+    {
+      "alt": "上下文和问题交给决策模型，概率交给代码策略，代码选择采用或保留未知",
+      "originalPath": "imgs/01-decision-loop.png",
+      "placeholder": "WECHATIMGPH_1",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-13/decision-models-name-example/imgs/01-decision-loop.png"
+    },
+    {
+      "alt": "虚构姓名经过规则检查和两个独立判断，由代码组合为采用用字倾向或保留未知",
+      "originalPath": "imgs/02-name-workflow.png",
+      "placeholder": "WECHATIMGPH_2",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-13/decision-models-name-example/imgs/02-name-workflow.png"
+    },
+    {
+      "alt": "四组手工构造概率展示采用、拿不准、明确未知和范围不适用四种结果",
+      "originalPath": "imgs/03-probability-actions.png",
+      "placeholder": "WECHATIMGPH_3",
+      "localPath": "/Users/yjcjour/Documents/code/2026/4/blogs/post-to-wechat/2026-11-13/decision-models-name-example/imgs/03-probability-actions.png"
+    }
+  ]
+}

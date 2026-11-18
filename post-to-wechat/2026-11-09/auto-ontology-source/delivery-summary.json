@@ -1,0 +1,12 @@
+{
+  "status": "wechat_draft_verified",
+  "title": "Agent 查数总对不上？给数据库补一层业务地图",
+  "publiclyPublished": false,
+  "sourceCommit": "c447003f72a822301e927196a4ecb5b597c308d5",
+  "publicationSource": "article-anti-ai.md",
+  "canonicalArticle": "auto-ontology-source.md",
+  "bodyImages": 3,
+  "cover": "imgs/article-cover.png",
+  "checks": "wechat-draft-readback-summary.json",
+  "kb": "new notes classified and linked; one pre-existing unrelated broken wikilink unchanged"
+}
