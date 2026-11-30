@@ -11,6 +11,8 @@ tags:
 
 ## 文章
 
+- [[post-to-wechat/2026-11-26/graph-engineering/graph-engineering|一条提示词如何调度 1000 个 Agent？Claude Code 图工程五步课]] · 2026-11-26
+
 - [[claude-code-review-evidence|AI 写得越快，代码审查越要拿出证据]] · 2026-10-28
 
 - [[post-to-wechat/2026-07-25/claude-opus-5/article|Opus 5 不是全面替换：先把最难的任务交给它]] · 见 [[agent-runtime]] / [[agent-design]]
@@ -37,6 +39,8 @@ tags:
 - [[claude-opus-4-7|Claude Opus 4.7:更强的 Agent 能力与编程表现]] · 见 [[ai-industry]]
 
 ## 原始素材
+
+- [[graph-engineering-source|codila 的 X 原文]] · Graph Engineering 五步课
 
 - [[claude-code-review-source|Claude Code 团队的代码审查实践（Addy Osmani）]] · 解读 [[claude-code-review-evidence]]
 

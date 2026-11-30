@@ -1,0 +1,82 @@
+{
+  "status": "draft",
+  "action": "restored-list-card-to-original-english-cover",
+  "verifiedAt": "2026-11-24T23:56:34.872Z",
+  "readbackAtSingapore": "2026/11/25 07:56:34",
+  "wechatUpdatedAtSingapore": "2026/11/25 07:56:30",
+  "observedBefore": {
+    "updatedAt": "2026/11/25 07:52:45",
+    "cover": "Chinese"
+  },
+  "title": "Claude 写代码，GPT 做评审：用 T3 Code 交接一个需求",
+  "author": "蒸馏小余",
+  "source": "https://x.com/0xCodez/status/2124586834072330269",
+  "comparisonBeforeWrite": {
+    "text": false,
+    "headings": false,
+    "templates": true,
+    "links": true,
+    "images": true
+  },
+  "submittedContent": "latest WeChat HTML with existing edits",
+  "listPosition": 1,
+  "bodyImageCount": 13,
+  "codeBlocks": 15,
+  "coverEvidence": {
+    "list": {
+      "size": [
+        1203,
+        512
+      ],
+      "english": true,
+      "chinese": false,
+      "englishRms": 3.228,
+      "chineseRms": 77.206
+    },
+    "detail": {
+      "size": [
+        1203,
+        512
+      ],
+      "english": true,
+      "chinese": false,
+      "englishRms": 3.228,
+      "chineseRms": 77.206
+    },
+    "material": {
+      "size": [
+        1280,
+        512
+      ],
+      "english": true,
+      "chinese": false,
+      "englishRms": 1.874,
+      "chineseRms": 75.451
+    },
+    "savedListCard": "cover-image/wechat-card-readback.jpg",
+    "cardSHA256": "de7e01363d663fbf2e0493ccc12b0905de78c73755936317be354799f6370913"
+  },
+  "checks": {
+    "listCardOriginal": true,
+    "detailOriginal": true,
+    "permanentMaterialOriginal": true,
+    "materialSelectedInListAndGet": true,
+    "stableTitle": true,
+    "stableAuthor": true,
+    "stableDigest": true,
+    "stableSource": true,
+    "bodyText": true,
+    "identicalHeadingLinks": true,
+    "identicalBodyUrls": true,
+    "correctCodeWhitespace": true,
+    "otherSettings": true
+  },
+  "success": true,
+  "delayedListReadback": {
+    "checkedAt": "2026-11-25T00:00:18.155Z",
+    "updatedAt": "2026-11-24T23:56:30.000Z",
+    "cardAndDetailAgree": true,
+    "matchesOriginalEnglishCover": true,
+    "rgbRms": 3.065
+  }
+}

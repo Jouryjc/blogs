@@ -27,6 +27,12 @@ tags:
 
 ## 🆕 最近文章
 
+- [[agent-critical-thinking|当 Agent 接手工作，怎样保持批判性思维？]] · 2026-11-30 · [[addy-critical-thinking-source|Addy Osmani 的 X 原文]]
+
+- [[post-to-wechat/2026-11-26/graph-engineering/graph-engineering|一条提示词如何调度 1000 个 Agent？Claude Code 图工程五步课]] · 2026-11-26 · [[graph-engineering-source|codila 的 X 原文]]
+
+- [[t3-code-agent-team|Claude 写代码，GPT 做评审：用 T3 Code 交接一个需求]] · 2026-11-25 · [[codez-t3-code-source|Codez 的 X 原文]]
+
 - [[decision-models-name-example|让 AI 做小判断：从中文姓名看懂 Jev 和谷歌决策 API]] · 2026-11-13 · [[decision-models-official-source|官方资料核查]]
 
 - [[evals-judge-evidence|AI 测试分数涨了，先确认评分器有没有判对]] · 2026-11-09 · [[sermakarevich-2106453816757354947|Sergii：Evals 原文]]

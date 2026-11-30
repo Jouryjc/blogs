@@ -1,0 +1,17 @@
+{
+  "path": "post-to-wechat/2026-11-25/t3-code-agent-team/article-anti-ai.md",
+  "title": "Claude 写代码，GPT 做评审：用 T3 Code 交接一个需求",
+  "chinese_chars_excluding_code": 3567,
+  "paragraph_count": 80,
+  "heading_count_h2_to_h4": 15,
+  "link_count": 27,
+  "image_count": 13,
+  "code_block_count": 15,
+  "cta_keyword_hits": [
+    "回复"
+  ],
+  "ai_smell_hits": [],
+  "warnings": [
+    "CTA/follow-conversion signals are weak."
+  ]
+}

@@ -3220,5 +3220,73 @@
       "topic/agent-design",
       "topic/agent-runtime"
     ]
+  },
+  "post-to-wechat/2026-11-25/t3-code-agent-team/t3-code-agent-team.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-runtime",
+      "topic/agent-design",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-runtime",
+      "agent-design"
+    ],
+    "related": [
+      "codez-t3-code-source"
+    ]
+  },
+  "raw/0xcodez-2124586834072330269/codez-t3-code-source.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-runtime",
+      "topic/agent-design"
+    ]
+  },
+  "post-to-wechat/2026-11-26/graph-engineering/graph-engineering.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-design",
+      "topic/claude-code",
+      "topic/agent-runtime",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-design",
+      "claude-code",
+      "agent-runtime"
+    ],
+    "related": [
+      "graph-engineering-source",
+      "post-to-wechat/2026-07-27/graph-engineering/graph-engineering"
+    ]
+  },
+  "raw/0xcodila-2079597821511020996/graph-engineering-source.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-design",
+      "topic/claude-code",
+      "topic/agent-runtime"
+    ]
+  },
+  "post-to-wechat/2026-11-30/agent-critical-thinking/agent-critical-thinking.md": {
+    "tags": [
+      "type/article",
+      "topic/agent-design",
+      "platform/wechat"
+    ],
+    "moc": [
+      "agent-design"
+    ],
+    "related": [
+      "addy-critical-thinking-source",
+      "claude-code-review-evidence"
+    ]
+  },
+  "raw/addyosmani-2117512471930167377/addy-critical-thinking-source.md": {
+    "tags": [
+      "type/source",
+      "topic/agent-design"
+    ]
   }
 }

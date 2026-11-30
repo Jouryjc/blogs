@@ -1,0 +1,84 @@
+{
+  "status": "draft",
+  "action": "verified-existing-draft",
+  "verifiedAt": "2026-11-26T00:46:23.694Z",
+  "title": "一条提示词如何调度 1000 个 Agent？Claude Code 图工程五步课",
+  "author": "蒸馏小余",
+  "source": "https://x.com/0xCodila/status/2079597821511020996",
+  "bodyImageCount": 6,
+  "sectionCount": 9,
+  "codeBlocks": 1,
+  "linkCount": 10,
+  "distinctSourceUrls": 9,
+  "linkBehavior": {
+    "directExternalAnchorsReturned": false,
+    "tenInTextCitationsMatch": true,
+    "nativeReadOriginal": true
+  },
+  "promptLines": 4,
+  "localChars": 4957,
+  "readbackChars": 4957,
+  "checks": {
+    "singleArticle": true,
+    "title": true,
+    "author": true,
+    "digest": true,
+    "sourceLink": true,
+    "bodyText": true,
+    "sectionOrder": true,
+    "citationUrlsAndMarkers": true,
+    "markdownToRenderedTextAndSections": true,
+    "codeWhitespace": true,
+    "bodyImagesInOrder": true,
+    "originalCover": true,
+    "allImagesRead": true,
+    "noPlaceholders": true,
+    "classicBlue": true,
+    "noWikiLinks": true
+  },
+  "assets": [
+    {
+      "asset": "figure-1",
+      "httpStatus": 200,
+      "thumbnailRgbRms": 0,
+      "matches": true
+    },
+    {
+      "asset": "figure-2",
+      "httpStatus": 200,
+      "thumbnailRgbRms": 0,
+      "matches": true
+    },
+    {
+      "asset": "figure-3",
+      "httpStatus": 200,
+      "thumbnailRgbRms": 0,
+      "matches": true
+    },
+    {
+      "asset": "figure-4",
+      "httpStatus": 200,
+      "thumbnailRgbRms": 0,
+      "matches": true
+    },
+    {
+      "asset": "figure-5",
+      "httpStatus": 200,
+      "thumbnailRgbRms": 0,
+      "matches": true
+    },
+    {
+      "asset": "figure-6",
+      "httpStatus": 200,
+      "thumbnailRgbRms": 0,
+      "matches": true
+    },
+    {
+      "asset": "original-cover",
+      "httpStatus": 200,
+      "thumbnailRgbRms": 5.014,
+      "matches": true
+    }
+  ],
+  "success": true
+}
